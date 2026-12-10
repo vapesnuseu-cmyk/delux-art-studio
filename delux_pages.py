@@ -22,19 +22,40 @@ def photo(media, i, caption, cls='', prefix='', eager=False):
     priority='fetchpriority="high"' if eager else 'loading="lazy"'
     return f'<figure class="{cls}"><a href="{src}" data-lightbox aria-label="Рассмотреть фото: {escape(caption,quote=True)}"><img {priority} decoding="async" width="{m["width"]}" height="{m["height"]}" src="{src}" alt="{alt}"></a><figcaption>{escape(caption)}</figcaption></figure>'
 
+def studio_album(media, prefix='', eager=False):
+    """Render the room viewer with one image request and browsable album metadata."""
+    photos = sorted(ROOMS, key=lambda room: room[0] != 7)
+    first, caption = photos[0]
+    m = media[first]
+    src = escape(prefix + m['src'], quote=True)
+    priority = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    entries = ''.join(
+        f'<li><a href="{escape(prefix + media[i]["src"], quote=True)}" data-description="{escape(media[i]["alt"], quote=True)}">{escape(label)}</a></li>'
+        for i, label in photos
+    )
+    return f'''<figure class="spread-photo studio-album-viewer" data-studio-album data-gallery aria-label="Фотоальбом мастерской">
+        <a class="studio-album-image" href="{src}" data-lightbox aria-label="Рассмотреть фото «{escape(caption)}»">
+        <img {priority} decoding="sync" width="{m['width']}" height="{m['height']}" src="{src}" alt="{escape(m['alt'],quote=True)}"></a>
+        <figcaption class="studio-album-toolbar">
+        <span class="studio-album-label" aria-live="polite" aria-atomic="true"><span data-album-caption>{escape(caption)}</span><small data-album-count>1 / {len(photos)}</small></span>
+        <span class="studio-album-controls" hidden>
+        <button type="button" data-album-prev aria-label="Предыдущее фото мастерской"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+        <button type="button" data-album-next aria-label="Следующее фото мастерской"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></span>
+        <noscript><a href="{escape(prefix, quote=True)}gallery/index.html#album">Все фото</a></noscript></figcaption>
+        <ul data-album-list hidden>{entries}</ul></figure>'''
+
 def crumbs(title):
     return f'<nav class="section-crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">{escape(title)}</span></nav>'
 
 def studio(media):
-    rooms=''.join(photo(media,i,t,prefix='../') for i,t in ((5,'Общий стол'),(2,'Детали у камина'),(9,'Вечерний свет')))
-    scene=photo(media,7,'Зал Delux Art Studio · Москва','contact-photo',prefix='../',eager=True)
+    album=studio_album(media,prefix='../',eager=True)
     return f'''<div class="page-tint"><div class="container">{crumbs('О студии')}
-    <section class="page-split"><div class="page-copy"><p class="eyebrow"><span class="dash"></span> О СТУДИИ</p><h1>За одним<br><i>столом</i></h1>
+    <section class="page-split studio-intro">{album}<div class="page-copy"><p class="eyebrow"><span class="dash"></span> О СТУДИИ</p><h1>За одним<br><i>столом</i></h1>
     <p class="page-lede">Delux Art Studio — творческая мастерская в Москве. Здесь пишут картины, создают ароматические свечи и проводят арт-вечеринки для компаний.</p>
     <div class="hero-actions"><a class="primary" href="../catalog/index.html">Выбрать мастер-класс</a><a class="textlink" href="../contacts/index.html">Как нас найти</a></div></div>
-    <div data-gallery>{scene}</div></section></div></div>
+    </section></div></div>
     <section class="container sub-section"><p class="eyebrow"><span class="dash"></span> МАСТЕРСКАЯ</p><div class="section-intro"><h2>Пространство <i>студии</i></h2><p>За общим столом пишут картины и делают свечи. Для компании можно выбрать занятие в закрытой студии.</p></div>
-    <div class="room-trio" data-gallery>{rooms}</div><div class="section-actions"><a class="textlink" href="../gallery/index.html#album">Смотреть альбом мастерской</a><a class="textlink" href="../kamila/index.html">Познакомиться с основательницей</a></div></section>'''
+    <div class="section-actions"><a class="textlink" href="../gallery/index.html#album">Все фотографии мастерской</a><a class="textlink" href="../kamila/index.html">Познакомиться с основательницей</a></div></section>'''
 
 def kamila(media):
     return f'''<div class="page-tint"><div class="container">{crumbs('Об основательнице')}<section class="page-split about-top">

@@ -5,7 +5,7 @@ import shutil
 import sys
 from html import escape
 from delux_common import shell
-from delux_pages import INTRO, photo as studio_photo, build as build_pages
+from delux_pages import photo as studio_photo, studio_album, build as build_pages
 from delux_blog import home_teaser, build as build_blog
 from delux_social import build as build_social
 from delux_video import build as build_video
@@ -24,10 +24,10 @@ hero='''<div class="hero-wrap"><section class="hero container"><div class="hero-
 
 gallery=f'''<section id="gallery" class="workgallery"><div class="container"><p class="eyebrow"><span class="dash"></span> ГАЛЕРЕЯ</p><div class="section-intro"><h2>Создано <i>руками</i></h2><p>Фактурный холст, мягкий воск и акрил. Рассмотрите детали работ из подборки студии.</p></div><div class="workgrid" data-gallery>
 {photo(25,'Зимние сюжеты','gallery-main')}{photo(12,'Цвет и фактура')}{photo(13,'Десертная свеча')}{photo(3,'Ночное небо')}{photo(16,'Фигура в цвете')}</div><a class="textlink section-link" href="gallery/index.html">Смотреть всю галерею</a></div></section>'''
-studio='''<div class="home-features">
+studio=f'''<div class="home-features">
 <section class="home-spread studio-spread" id="studio" aria-labelledby="home-studio-title"><div class="container spread-layout">
-<figure class="spread-photo"><img src="media/07.webp" width="1350" height="1800" loading="lazy" decoding="sync" alt="Длинный стол и диван у белой кирпичной стены в мастерской"><figcaption>Delux Art Studio · Москва</figcaption></figure>
-<div class="spread-copy"><p class="eyebrow"><span class="dash"></span> МАСТЕРСКАЯ</p><h2 id="home-studio-title">О СТУДИИ</h2><p>Загляните в зал, где пишут картины, делают свечи и собираются за общим столом.</p><a class="textlink" href="studio/index.html">Посмотреть мастерскую <span aria-hidden="true">↗</span></a></div>
+{studio_album(media,eager=True)}
+<div class="spread-copy"><p class="eyebrow"><span class="dash"></span> МАСТЕРСКАЯ</p><h2 id="home-studio-title">О СТУДИИ</h2><p>За этим столом мы пишем картины и делаем свечи. Полистайте фотографии, чтобы увидеть мастерскую при дневном свете и вечером, когда зажигаются огни у камина.</p><a class="textlink" href="studio/index.html">Посмотреть мастерскую <span aria-hidden="true">↗</span></a></div>
 </div></section>
 <section class="home-spread kamila-spread" id="kamila" aria-labelledby="home-kamila-title"><div class="container spread-layout">
 <figure class="spread-photo"><img src="media/founder.webp" width="876" height="1280" loading="lazy" decoding="sync" alt="Камила Рамазанова, основательница Delux Art Studio"><figcaption>Камила Рамазанова</figcaption></figure>

@@ -3,6 +3,37 @@
   function init() {
     const root = document.documentElement
     root.classList.add('delux-js')
+    const studioAlbums = new WeakMap()
+    for (const album of document.querySelectorAll('[data-studio-album]')) {
+      const entries = Array.from(album.querySelectorAll('[data-album-list] a'))
+      const link = album.querySelector('.studio-album-image')
+      const img = link?.querySelector('img')
+      const controls = album.querySelector('.studio-album-controls')
+      if (entries.length < 2 || !img || !controls) continue
+      let position = 0
+      function show(n) {
+        position = (n + entries.length) % entries.length
+        const entry = entries[position]
+        const caption = entry.textContent.trim()
+        link.href = entry.href
+        link.setAttribute('aria-label', 'Рассмотреть фото «' + caption + '»')
+        img.alt = entry.dataset.description || caption
+        img.src = entry.href
+        album.querySelector('[data-album-caption]').textContent = caption
+        album.querySelector('[data-album-count]').textContent = (position + 1) + ' / ' + entries.length
+      }
+      controls.hidden = false
+      album.querySelector('[data-album-prev]').addEventListener('click', () => show(position - 1))
+      album.querySelector('[data-album-next]').addEventListener('click', () => show(position + 1))
+      album.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+        const destination = {ArrowLeft: position - 1, ArrowRight: position + 1, Home: 0, End: entries.length - 1}[event.key]
+        if (typeof destination !== 'number') return
+        event.preventDefault()
+        show(destination)
+      })
+      studioAlbums.set(album, {entries, show, position: () => position})
+    }
     const header = document.querySelector('.masthead')
     function updateHeader() {
       if (header) header.toggleAttribute('data-scrolled',window.scrollY > 24)
@@ -149,7 +180,7 @@
       if (!items.length) return
       index = (index + step + items.length) % items.length
       const a = items[index]
-      const caption = a.querySelector('img')?.alt || a.getAttribute('aria-label') || 'Работа студии'
+      const caption = a.dataset.description || a.querySelector('img')?.alt || a.getAttribute('aria-label') || 'Работа студии'
       const img = dialog.querySelector('.delux-viewer-img')
       img.src = a.href
       img.alt = caption
@@ -158,8 +189,9 @@
     }
     function lightbox(trigger) {
       const gallery = trigger.closest('[data-gallery]') || document
-      items = [...gallery.querySelectorAll('a[data-lightbox][href]')].filter(a => !a.closest('[hidden]'))
-      index = items.indexOf(trigger)
+      const album = studioAlbums.get(gallery)
+      items = album ? album.entries : [...gallery.querySelectorAll('a[data-lightbox][href]')].filter(a => !a.closest('[hidden]'))
+      index = album ? album.position() : items.indexOf(trigger)
       if (index < 0) return
       dialog.className = 'delux-dialog delux-viewer'
       dialog.innerHTML = '<div class="delux-viewer-head"><span class="delux-dialog-label" id="delux-dialog-title">Галерея студии</span>' + closeButton() +
@@ -193,6 +225,10 @@
       }
     })
     dialog.addEventListener('close', () => {
+      if (items.length && opener) {
+        const album = studioAlbums.get(opener.closest('[data-studio-album]'))
+        if (album && album.entries === items && album.position() !== index) album.show(index)
+      }
       root.classList.remove('delux-dialog-visible')
       opener?.focus({preventScroll:true})
       items = []
