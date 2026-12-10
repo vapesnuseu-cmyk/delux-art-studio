@@ -224,6 +224,6 @@ def write_search_files(out):
     for path in sorted(out.rglob('index.html')):
         request='/'+path.relative_to(out).as_posix()
         config['redirects'].append({'source':request,'destination':request.removesuffix('index.html'),'permanent':True})
-    for pattern in ('/brandbook/:path*','/blog/istochniki/facts.json','/media/works/Delux-Art-Transparent-Works.zip'):
+    for pattern in ('/brandbook/','/brandbook/:path*','/blog/istochniki/facts.json','/media/works/Delux-Art-Transparent-Works.zip'):
         config['headers'].append({'source':pattern,'headers':[{'key':'X-Robots-Tag','value':'noindex, follow'}]})
     (out.parent/'vercel.json').write_text(json.dumps(config,indent=2)+'\n','utf-8')

@@ -401,6 +401,15 @@
       ]
     },
     {
+      "source": "/brandbook/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
       "source": "/brandbook/:path*",
       "headers": [
         {
