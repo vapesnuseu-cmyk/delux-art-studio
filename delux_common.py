@@ -1,9 +1,7 @@
 from html import escape
 
-MARK = '''<svg class="rosette" width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.25"><path d="M24 2c2.8 12.8 8.6 18.3 22 22-13.4 3.7-19.2 9.2-22 22C20.8 33.2 15.4 27.5 2 24 15.5 20.6 21.4 14.5 24 2Z"/><path d="M24 8c0 11.6-2 15.8-11 24 7.7-6.5 14.3-7.7 24-7.9-10-2.7-11-6.6-13-16.1Z"/><circle cx="24" cy="24" r="13"/></g></svg>'''
-
 def wordmark():
-    return MARK+'<span class="logotype">DELUX ART<small>STUDIO · МОСКВА</small></span>'
+    return '<span class="logotype">DELUX ART<small>STUDIO · МОСКВА</small></span>'
 
 def shell(title, inner, depth=0):
     p='../'*depth

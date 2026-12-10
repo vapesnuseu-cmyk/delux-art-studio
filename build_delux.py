@@ -4,7 +4,7 @@ import json
 import shutil
 import sys
 from html import escape
-from delux_common import shell, MARK
+from delux_common import shell
 from delux_catalog import home_section, build as build_catalog
 
 ROOT=Path(__file__).resolve().parent
@@ -31,5 +31,5 @@ faqs=''' <section class="faq container" id="faq"><div><p class="eyebrow"><span c
 (OUT/'index.html').write_text(shell('Творческие мастер-классы в Москве',hero+home_section()+gallery+studio+album+faqs),encoding='utf-8')
 for src,dst in [('delux_style.css','style.css'),('delux_ui.js','ui.js'),('delux_ui.css','ui.css')]:
     shutil.copyfile(ROOT/src,OUT/dst)
-(OUT/'mark.svg').write_text(MARK.replace('<svg class="rosette"','<svg xmlns="http://www.w3.org/2000/svg" color="#885a39"'),encoding='utf-8')
+shutil.copyfile(ROOT/'studio-icon.svg',OUT/'mark.svg')
 build_catalog(OUT)
