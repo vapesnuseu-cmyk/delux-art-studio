@@ -3,9 +3,39 @@
   function init() {
     const root = document.documentElement
     root.classList.add('delux-js')
+    const header = document.querySelector('.masthead')
+    function updateHeader() {
+      if (header) header.toggleAttribute('data-scrolled',window.scrollY > 24)
+    }
+    updateHeader()
+    window.addEventListener('scroll',updateHeader,{passive:true})
+    const film = document.getElementById('studio-diary')
+    if (film) {
+      const sound = document.getElementById('studio-diary-audio')
+      let activePlayer = film
+      for (const player of [film,sound].filter(Boolean)) {
+        player.addEventListener('play', () => {
+          activePlayer = player
+          const other = player === film ? sound : film
+          other?.pause()
+        })
+      }
+      document.querySelectorAll('button[data-seek]').forEach(control => {
+        control.addEventListener('click', () => {
+          const position = Number(control.dataset.seek)
+          if (!Number.isFinite(position)) return
+          const player = activePlayer
+          const jump = () => { player.currentTime = position }
+          if (player.readyState >= 1) jump()
+          else { player.addEventListener('loadedmetadata',jump,{once:true}); player.load() }
+          player.scrollIntoView({block:'center'})
+          player.focus({preventScroll:true})
+        })
+      })
+    }
     const menuButton = document.querySelector('[data-menu]')
     const nav = document.getElementById('main-nav')
-    const small = matchMedia('(max-width: 899px)')
+    const small = matchMedia('(max-width: 1099px)')
     let menuOpen = false
     function menuPosition() {
       if (!nav || !menuButton || !menuOpen) return

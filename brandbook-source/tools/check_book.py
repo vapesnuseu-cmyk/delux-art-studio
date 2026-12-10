@@ -2,7 +2,9 @@ from pathlib import Path
 import json
 from playwright.sync_api import sync_playwright
 from PIL import Image,ImageDraw
-ROOT=Path(__file__).resolve().parents[2]/'dist'/'brandbook'
+SOURCE=Path(__file__).resolve().parents[1]
+RELEASE=SOURCE.name=='brandbook-source' and (SOURCE.parent/'dist'/'brandbook').is_dir()
+ROOT=SOURCE.parent/'dist'/'brandbook' if RELEASE else SOURCE
 qa=ROOT/'_qa';qa.mkdir(exist_ok=True)
 items=json.loads((ROOT/'contents.json').read_text('utf-8')); problems=[]
 with sync_playwright() as pw:

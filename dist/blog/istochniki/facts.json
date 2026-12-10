@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "studio": "Delux Art Studio",
+  "locality": "Москва",
+  "checked_on": "2026-12-10",
+  "sources": [
+    {
+      "id": "ig-profile",
+      "platform": "Instagram",
+      "title": "ДЕЛЮКС АРТ | Арт-студия Москва",
+      "url": "https://www.instagram.com/delux_art_studio/",
+      "evidence": "Название, описание и числовые показатели, увиденные в открытом профиле студии."
+    },
+    {
+      "id": "ig-price",
+      "platform": "Instagram",
+      "title": "Прайс🤍",
+      "url": "https://www.instagram.com/stories/highlights/17982826014152816/",
+      "evidence": "Название и ссылка на актуальное подтверждены. Содержимое актуального здесь не транскрибировалось."
+    },
+    {
+      "id": "ig-reels",
+      "platform": "Instagram",
+      "title": "Сетка Reels в профиле студии",
+      "url": "https://www.instagram.com/delux_art_studio/reels/",
+      "evidence": "Сохранены адреса десяти публикаций из публично отображавшейся сетки и доступные подписи к превью. Полный текст и воспроизведение не проверялись."
+    },
+    {
+      "id": "tg-contact",
+      "platform": "Telegram",
+      "title": "Delux Art",
+      "url": "https://t.me/delux_art_studio",
+      "feed_url_checked": "https://t.me/s/delux_art_studio",
+      "evidence": "Публичная ссылка на ленту переходила к карточке контакта «Delux Art» с кнопкой отправки сообщения. Публичные записи не отображались."
+    },
+    {
+      "id": "vk-path",
+      "platform": "VK",
+      "title": "Адрес по имени аккаунта",
+      "url": "https://vk.com/delux_art_studio",
+      "evidence": "Открытая страница показывала служебное сообщение браузера. Содержимое и принадлежность страницы не подтверждены."
+    },
+    {
+      "id": "max-path",
+      "platform": "MAX",
+      "title": "Адрес по имени аккаунта",
+      "url": "https://max.ru/delux_art_studio",
+      "evidence": "Адрес по этому имени вернул HTTP 404. Публичную страницу и публикации подтвердить не удалось."
+    }
+  ],
+  "instagram": {
+    "source_id": "ig-profile",
+    "handle": "@delux_art_studio",
+    "display_name": "ДЕЛЮКС АРТ | Арт-студия Москва",
+    "snapshot_metrics": {
+      "followers": 90,
+      "following": 22,
+      "posts": 11
+    },
+    "street_address": {
+      "city": "Москва",
+      "street": "улица Крупской",
+      "building": "5",
+      "display": "Москва, улица Крупской, 5"
+    },
+    "bio_summary": "В профиле представлены творческие мастер-классы для начинающих и эстетика студии. Среди направлений упомянуты живопись, флюид-арт, смола и десертные свечи.",
+    "topics": [
+      "Живопись",
+      "Флюид-арт",
+      "Смола",
+      "Десертные свечи"
+    ],
+    "beginner_workshops": true,
+    "price_highlight_source_id": "ig-price",
+    "reels": [
+      {
+        "id": "DguOV_Qs9JW",
+        "permalink": "https://www.instagram.com/delux_art_studio/reel/DguOV_Qs9JW/",
+        "source_id": "ig-reels",
+        "grid_order": 1,
+        "displayed_preview_count": null,
+        "public_title": null,
+        "verified_topic": "Объявление об открытии студии",
+        "publication_date": "2026-12-09",
+        "full_caption_verified": false,
+        "playback_reviewed": false
+      },
+      {
+        "id": "Dghe-fbs7Xb",
+        "permalink": "https://www.instagram.com/delux_art_studio/reel/Dghe-fbs7Xb/",
+        "source_id": "ig-reels",
+        "grid_order": 2,
+        "displayed_preview_count": 375,
+        "public_title": null,
+        "verified_topic": null,
+        "publication_date": null,
+        "full_caption_verified": false,
+        "playback_reviewed": false
+      },
+      {
+        "id": "Dgdh0q6tgEC",
+        "permalink": "https://www.instagram.com/delux_art_studio/reel/Dgdh0q6tgEC/",
+        "source_id": "ig-reels",
+        "grid_order": 3,
+        "displayed_preview_count": 418,
+        "public_title": null,
+        "verified_topic": null,
+        "publication_date": null,
+        "full_caption_verified": false,
+        "playback_reviewed": false
+      },
+      {
+        "id": "DgYnWdyCSNE",
+        "permalink": "https://www.instagram.com/delux_art_studio/reel/DgYnWdyCSNE/",
+        "source_id": "ig-reels",
+        "grid_order": 4,
+        "displayed_preview_count": 588,
+        "public_title": null,
+        "verified_topic": null,
+        "publication_date": null,
+        "full_caption_verified": false,
+        "playback_reviewed": false
+      },
+      {
+        "id": "DgVjX1OBTVq",
+        "permalink": "https://www.instagram.com/delux_art_studio/reel/DgVjX1OBTVq/",
+        "source_id": "ig-reels",
+        "grid_order": 5,
+        "displayed_preview_count": 570,
+        "public_title": null,
+        "verified_topic": null,
+        "publication_date": null,
+        "full_caption_verified": false,
+        "playback_reviewed": false
+      },
+      {
+        "id": "DgT8HpJiUov",
+        "permalink": "https://www.instagram.com/delux_art_studio/reel/DgT8HpJiUov/",
+        "source_id": "ig-reels",
+        "grid_order": 6,
+        "displayed_preview_count": 461,
+        "public_title": null,
+        "verified_topic": null,
+        "publication_date": null,
+        "full_caption_verified": false,
+        "playback_reviewed": false
+      },
+      {
+        "id": "DgRYhAsCcqx",
+        "permalink": "https://www.instagram.com/delux_art_studio/reel/DgRYhAsCcqx/",
+        "source_id": "ig-reels",
+        "grid_order": 7,
+        "displayed_preview_count": 514,
+        "public_title": null,
+        "verified_topic": null,
+        "publication_date": null,
+        "full_caption_verified": false,
+        "playback_reviewed": false
+      },
+      {
+        "id": "DgJsjw_iRVP",
+        "permalink": "https://www.instagram.com/delux_art_studio/reel/DgJsjw_iRVP/",
+        "source_id": "ig-reels",
+        "grid_order": 8,
+        "displayed_preview_count": 682,
+        "public_title": null,
+        "verified_topic": null,
+        "publication_date": null,
+        "full_caption_verified": false,
+        "playback_reviewed": false
+      },
+      {
+        "id": "DgB6X6SihN9",
+        "permalink": "https://www.instagram.com/delux_art_studio/reel/DgB6X6SihN9/",
+        "source_id": "ig-reels",
+        "grid_order": 9,
+        "displayed_preview_count": 1138,
+        "public_title": null,
+        "verified_topic": null,
+        "publication_date": null,
+        "full_caption_verified": false,
+        "playback_reviewed": false
+      },
+      {
+        "id": "DNn_XxbsJ_h",
+        "permalink": "https://www.instagram.com/delux_art_studio/reel/DNn_XxbsJ_h/",
+        "source_id": "ig-reels",
+        "grid_order": 10,
+        "displayed_preview_count": 702,
+        "public_title": null,
+        "verified_topic": null,
+        "publication_date": null,
+        "full_caption_verified": false,
+        "playback_reviewed": false
+      }
+    ]
+  },
+  "telegram": {
+    "source_id": "tg-contact",
+    "handle": "@delux_art_studio",
+    "observed_contact_name": "Delux Art",
+    "send_message_action_visible": true,
+    "public_feed_observed": false,
+    "post_count": null
+  },
+  "vk": {
+    "source_id": "vk-path",
+    "owner_supplied_handle": "delux_art_studio",
+    "account_identity_verified": false,
+    "public_feed_observed": false
+  },
+  "max": {
+    "source_id": "max-path",
+    "owner_supplied_handle": "delux_art_studio",
+    "observed_http_status": 404,
+    "account_identity_verified": false,
+    "public_feed_observed": false
+  },
+  "studio_supplied": {
+    "provenance": "Сведения и материалы, предоставленные для сайта студии. Эти данные собраны отдельно от наблюдений в открытых профилях.",
+    "same_handle_claim": "Студия указывает одинаковое имя аккаунта delux_art_studio в Instagram, Telegram, VK и MAX.",
+    "founder_owner": "Камила Рамазанова",
+    "phone_display": "+7 999 477-99-93",
+    "catalog_formats": [
+      "Интерьерная живопись",
+      "Ароматические свечи",
+      "Живопись акрилом",
+      "Правополушарное рисование",
+      "Арт-вечеринки"
+    ]
+  }
+}

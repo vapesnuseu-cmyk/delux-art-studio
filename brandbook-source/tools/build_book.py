@@ -4,8 +4,10 @@ from pathlib import Path
 from PIL import ImageFont
 from functools import lru_cache
 
-ROOT=Path(__file__).resolve().parents[2]/'dist'/'brandbook'
-SITE=ROOT.parent/'deluxart'
+SOURCE=Path(__file__).resolve().parents[1]
+RELEASE=SOURCE.name=='brandbook-source' and (SOURCE.parent/'dist'/'brandbook').is_dir()
+ROOT=SOURCE.parent/'dist'/'brandbook' if RELEASE else SOURCE
+SITE=SOURCE.parent if RELEASE else ROOT.parent/'deluxart'
 PAGES=ROOT/'pages'
 W,H=840,934
 INK='#39291F'; MID='#715C49'; GOLD='#936B44'; LINE='#D6C6B0'; PAPER='#F8F2E8'; WHITE='#FFFAF2'; DARK='#3E2D22'; LIGHT='#F6EAD8'
@@ -62,7 +64,9 @@ def add(slug,title,body,dark=False,cover=False):
     f=f'{n:02}-{slug}.svg';(PAGES/f).write_text(svg,encoding='utf-8');pages.append((f,title))
 def make():
     PAGES.mkdir(parents=True,exist_ok=True)
-    for f in (SITE/'logos').glob('*.svg'):shutil.copyfile(f,ROOT/'assets/logos'/f.name)
+    for name in ['delux-art-full.svg','delux-art-transparent.svg']:
+        f=SITE/'logos'/name
+        if f.is_file():shutil.copyfile(f,ROOT/'assets/logos'/name)
     # Cover has a gilt line and an inset key visual, as on the supplied price sheets.
     b=lab(52,62,'МОСКВА   ·   АРТ-СТУДИЯ',True)+t(52,145,'Delux Art Studio',70,LIGHT,'display')+t(54,199,'Руководство по стилю',35,'#DFC4A1','display italic')
     b+=r(52,240,736,556,'#503B2C',19,'#9F7D55')+l(100,299,100,737,'#96734F')+l(740,299,740,737,'#96734F')+media(24,150,248,540,540,fit='meet',rad=12)+t(54,841,'Фирменный знак, мастерская и коллекция мастер-классов',20,LIGHT)
@@ -72,13 +76,13 @@ def make():
     b+=l(52,752,788,752)+note(52,784,'КАК ЧИТАТЬ КНИГУ','Знак и цвет 03–06   ·   Текст и фотографии 07–09   ·   Носители 10–12   ·   Продукты и контакты 13–15',730)
     add('studio','Студия и основательница',b)
     b=header('Идентика / Мастер-знак','Скульптура в золотом круге','У полного знака есть фон. У вырезанной версии прозрачны углы и просветы вокруг силуэта. Обе версии сохраняют исходную надпись «Делюкс Арт».')
-    b+=r(52,304,456,450,WHITE,20,LINE)+brand('transparent',66,319,427,421)
+    b+=r(52,304,456,450,WHITE,20,LINE)+brand('transparent-display',66,319,427,421)
     for y,k,desc in [(347,'КОНТУР','Золотое кольцо удерживает композицию и остаётся видимым целиком.'),(500,'ПРЕДМЕТЫ','Кисти и палитра связывают скульптурный образ с занятиями в студии.'),(651,'ПОДПИСЬ','На плашке сохранены три строки. Не набирать их поверх готового знака.')]:
         b+=l(536,y-18,788,y-18)+note(536,y,k,desc,246)
     b+=para(52,817,'Исходный знак художественный. Векторная версия передаёт блики и тональные переходы цветными контурами.',716,18)
     add('master-mark','Фирменный знак',b)
     b=header('Идентика / Применение','Дайте знаку место','На карточке с фирменной иллюстрацией оставьте поля. На небольших носителях используйте текстовое имя студии, если подпись в иллюстрации трудно прочитать.')
-    b+=r(52,300,355,233,WHITE,22,LINE)+r(433,300,355,233,DARK,22)+media(24,131,318,197,197,fit='meet',rad=0)+brand('transparent',507,312,211,211)
+    b+=r(52,300,355,233,WHITE,22,LINE)+r(433,300,355,233,DARK,22)+media(24,131,318,197,197,fit='meet',rad=0)+brand('transparent-display',507,312,211,211)
     b+=note(52,574,'ПОЛНЫЙ ЗНАК','Сохраняйте квадрат и кольцо. Оставляйте свободное поле от 8% ширины знака.',344)+note(433,574,'БЕЗ ФОНА','На однотонной поверхности проверьте контур кольца и светлые края плашки.',344)
     b+=l(52,682,788,682)+brand('web-icon',52,715,64,64)+lab(137,726,'ПРОБА · 64 PX')+para(137,758,'Вкладка сайта использует миниатюру знака. Мелкий текст здесь не читается.',235,17)+l(399,711,399,841)+t(426,748,'Delux Art Studio',29,INK,'display')+para(426,787,'Для узкой шапки и визитки используйте текстовое имя. Перед печатью проверьте пробу в реальном размере.',355,17)
     add('logo-placement','Применение знака',b)

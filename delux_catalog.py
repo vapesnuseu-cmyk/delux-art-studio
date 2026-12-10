@@ -254,12 +254,12 @@ def build(out: Path):
     dest = out / "catalog"
     dest.mkdir(parents=True, exist_ok=True)
     (out/"catalog.css").write_text(CSS,encoding="utf-8")
-    (dest/"index.html").write_text(shell("Мастер-классы",_section(index=True)+_directory(),depth=1),encoding="utf-8")
+    (dest/"index.html").write_text(shell("Мастер-классы",_section(index=True)+_directory(),depth=1,section="catalog"),encoding="utf-8")
     for f in FORMATS:
         folder = dest/f.slug
         folder.mkdir(exist_ok=True)
-        (folder/"index.html").write_text(shell(f.title,detail(f),depth=2),encoding="utf-8")
+        (folder/"index.html").write_text(shell(f.title,detail(f),depth=2,section="catalog"),encoding="utf-8")
         for item in _items(f):
             page = folder/item[0]
             page.mkdir(exist_ok=True)
-            (page/"index.html").write_text(shell(item[2],product(f,item),depth=3),encoding="utf-8")
+            (page/"index.html").write_text(shell(item[2],product(f,item),depth=3,section="catalog"),encoding="utf-8")
