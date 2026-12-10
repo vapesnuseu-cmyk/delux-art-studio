@@ -4,24 +4,27 @@ from urllib.parse import quote
 
 from delux_common import shell
 from delux_channels import links as social_links
-from delux_works import COLLECTIONS, frames, frame_for, photo_for
+from delux_works import COLLECTIONS, SUPPLIED_PAINTINGS, frames, frame_for, photo_for, supplied_photo
 from delux_profile import detail as founder_profile
 
 INTRO = 'Привет, я Камила! Мне 18 лет, и я изучаю дизайн и архитектуру в университете. С детства люблю рисовать и делать что-то своими руками. Я открыла Delux Art Studio в Москве. Приходите ко мне в мастерскую — будем творить вместе!'
 PROFILE = 'https://www.instagram.com/delux_art_studio/'
 ADDRESS = 'Москва, улица Крупской, 5'
-WORKS = ((25,'Зимние сюжеты в рамках'),(3,'Ночное небо'),(23,'Рельефные картины'),
+WORKS = ((25,'Зимние сюжеты в рамках'),(3,'Картина с жемчугом «Ночное небо»'),(23,'Рельефные картины'),
          (12,'Эпоксидная смола'),(16,'Флюид-арт'),(13,'Десертная свеча с ягодами'),
          (15,'Шоколадная свеча'),(6,'Две десертные свечи'),(4,'Праздничная открытка'))
-ROOMS = ((5,'Стол для занятий'),(7,'Зал мастерской'),(1,'Декоративный камин'),
-         (2,'Детали у камина'),(4,'Праздничная открытка'),(8,'Зимние гномы'),
+ROOMS = ((5,'Стол для занятий'),(7,'Зал мастерской'),
          (9,'Столик в вечернем свете'),(10,'Уголок с диваном'),(11,'Свет на кирпичной стене'),
          (14,'Вход в мастерскую'))
 
 def photo(media, i, caption, cls='', prefix='', eager=False, context='room'):
     if context == 'work' and isinstance(i, str):
-        view=frame_for(i, prefix)
-        caption=caption or frames()[i]['title']
+        if i in SUPPLIED_PAINTINGS:
+            view=supplied_photo(i,prefix)
+            caption=caption or SUPPLIED_PAINTINGS[i][0]
+        else:
+            view=frame_for(i, prefix)
+            caption=caption or frames()[i]['title']
     else:
         view=photo_for(media[i], context=context, prefix=prefix)
         if context == 'work' and not caption:
@@ -72,6 +75,7 @@ def gallery(media):
     # Keep both framing collections individually browsable and show the group photographs separately.
     works_list=[(i,t) for i,t in WORKS if i not in COLLECTIONS]
     works_list.extend((item['id'],item['title']) for item in frames().values())
+    works_list.extend((key,painting[0]) for key,painting in SUPPLIED_PAINTINGS.items())
     works=''.join(photo(media,i,t,prefix='../',eager=n==0,context='work') for n,(i,t) in enumerate(works_list))
     originals=''.join(f'<a class="textlink" data-lightbox data-description="{escape(media[i]["alt"],quote=True)}" href="../{escape(media[i]["src"],quote=True)}">{label}</a>' for i,label in ((23,'Пять золотистых рельефов'),(25,'Шесть зимних сюжетов')))
     rooms=''.join(photo(media,i,t,prefix='../') for i,t in ROOMS)

@@ -26,7 +26,7 @@ hero='''<div class="hero-wrap"><section class="hero container"><div class="hero-
 <div class="artstrip"><div class="container stripinner"><a href="catalog/interior/index.html">Интерьерная живопись</a><b aria-hidden="true">✧</b><a href="catalog/candles/index.html">Ароматические свечи</a><b aria-hidden="true">✧</b><a href="catalog/art-events/index.html">Арт-вечеринки</a></div></div>'''
 
 gallery=f'''<section id="gallery" class="workgallery" data-home-page="gallery/index.html"><div class="container"><p class="eyebrow"><span class="dash"></span> ГАЛЕРЕЯ</p><div class="section-intro"><h2>Создано <i>руками</i></h2><p>Фактурный холст, мягкий воск и акрил. Рассмотрите детали работ из подборки студии.</p></div><div class="workgrid" data-gallery>
-{photo('25-05','','gallery-main')}{photo(12,'')}{photo(13,'Десертная свеча')}{photo('23-04','')}{photo(16,'')}</div><a class="textlink section-link" href="gallery/index.html#works">Смотреть все 18 работ</a></div></section>'''
+{photo('25-05','','gallery-main')}{photo(12,'')}{photo(13,'Десертная свеча')}{photo('23-04','')}{photo(16,'')}</div><a class="textlink section-link" href="gallery/index.html#works">Смотреть все работы</a></div></section>'''
 studio=f'''<div class="home-features">
 <section class="home-spread studio-spread" id="studio" data-home-page="studio/index.html" aria-labelledby="home-studio-title"><div class="container spread-layout">
 {studio_album(media,eager=True)}
@@ -52,3 +52,7 @@ build_pages(OUT,media)
 build_blog(OUT)
 build_social(OUT)
 build_video(OUT)
+from delux_diaries import build as build_diaries
+from delux_search import write_search_files
+build_diaries(OUT)
+write_search_files(OUT)

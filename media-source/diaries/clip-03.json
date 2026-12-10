@@ -1,0 +1,123 @@
+{
+  "id": "clip-03",
+  "source": "27736dc411a3447fbf5599e820b6f96d.mp4",
+  "sha256": "94477ca77ef3fc35cd50c6460db9455e3d101186255d9057ced8cdbdd7f1ae8e",
+  "slug": "snezhnoe-utro-i-pokraska-stupeney",
+  "title_ru": "Снежное утро и покраска ступеней",
+  "title_en": "A snowy morning and a fresh coat of paint for the steps",
+  "summary_ru": "За окном выпал снег. Камила встречается с подругой в мастерской, снимает скотч с пола и показывает, как выглядят подкрашенные ступени рядом с диваном.",
+  "summary_en": "There’s snow outside. Kamila meets a friend at the studio, scrapes tape off the floor and shows the freshly painted steps beside the sofa.",
+  "width": 464,
+  "height": 848,
+  "duration": 74.7,
+  "audio_duration": 72.861,
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 3.33,
+      "text": "Утром я просыпаюсь и вижу — лежит снег.",
+      "en": "I wake up in the morning and see snow on the ground."
+    },
+    {
+      "start": 3.67,
+      "end": 7.95,
+      "text": "Представляете, уже лежит снег! Вот теперь я чувствую зиму.",
+      "en": "Can you believe it? There’s already snow on the ground! Now it feels like winter."
+    },
+    {
+      "start": 8.58,
+      "end": 12.16,
+      "text": "Но какая бы погода ни была, студия не ждёт.",
+      "en": "But whatever the weather, the studio won’t wait."
+    },
+    {
+      "start": 12.17,
+      "end": 15.62,
+      "text": "Поэтому быстро собралась и пошла видеться с подругой,",
+      "en": "So I got ready quickly and went to meet my friend"
+    },
+    {
+      "start": 15.63,
+      "end": 18.52,
+      "text": "чтобы докрасить маленькие детали в студии.",
+      "en": "to finish painting the little details in the studio."
+    },
+    {
+      "start": 21.92,
+      "end": 22.84,
+      "text": "Видели это чудо?",
+      "en": "Did you see that marvel?"
+    },
+    {
+      "start": 24.05,
+      "end": 27.32,
+      "text": "Я ведьма.",
+      "en": "I’m a witch."
+    },
+    {
+      "start": 28.14,
+      "end": 31.9,
+      "text": "Тут все дружно красят маленькие детальки, а я",
+      "en": "Everyone here is painting the little details together, while I’m"
+    },
+    {
+      "start": 31.91,
+      "end": 34.64,
+      "text": "отшкрабываю от пола скотч.",
+      "en": "scraping tape off the floor."
+    },
+    {
+      "start": 46.06,
+      "end": 50.72,
+      "text": "Также сегодня я решила закрасить эти ступеньки и, в принципе, все бордюрчики.",
+      "en": "Today I also decided to paint these steps and, really, all the little edges."
+    },
+    {
+      "start": 53.99,
+      "end": 55.55,
+      "text": "Как вам такой переход?",
+      "en": "How do you like that transition?"
+    },
+    {
+      "start": 57.66,
+      "end": 59.94,
+      "text": "На улице уже стемнело, пора домой.",
+      "en": "It’s dark outside already. Time to head home."
+    },
+    {
+      "start": 60.72,
+      "end": 63.8,
+      "text": "На районе почему-то у меня так мигал свет странно.",
+      "en": "For some reason the lights in my neighbourhood were flickering in such a strange way."
+    },
+    {
+      "start": 64.36,
+      "end": 65.42,
+      "text": "Ну что я могу сказать?",
+      "en": "Well, what can I say?"
+    },
+    {
+      "start": 66.18,
+      "end": 69.06,
+      "text": "Запись уже открыта на новые новогодние мастер-классы.",
+      "en": "Bookings are already open for the new New Year workshops."
+    },
+    {
+      "start": 69.14,
+      "end": 70,
+      "text": "Поэтому всех жду.",
+      "en": "I hope to see you all there."
+    }
+  ],
+  "on_screen_ru": [
+    "На заставке — «Создаем студию своей мечты», «5/12 день».",
+    "Скидка 20% в честь открытия на заставке и запись на новогодние занятия в конце ролика относятся ко времени съёмки.",
+    "В конце появляется надпись «Delux art» с сердцем."
+  ],
+  "on_screen_en": [
+    "The opening title reads “Creating the studio of our dreams”, followed by “Day 5 of 12”.",
+    "The 20% opening discount on the title card and the mention of New Year workshop bookings in the closing remarks refer to the time of filming.",
+    "The closing shot reads “Delux art” with a heart."
+  ],
+  "day": 5
+}

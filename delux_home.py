@@ -4,6 +4,7 @@ from delux_blog import STORIES,href,story_view
 from delux_channels import links
 from delux_pages import ROOMS,ADDRESS,photo
 from delux_video import feature, SLUG
+from delux_diaries import series
 
 def jumpnav():
     parts=[('formats','Мастер-классы'),('gallery','Работы'),('album','Альбом мастерской'),('studio','О студии'),
@@ -23,7 +24,7 @@ def journal():
     return f'''<section id="blog" class="container home-section home-journal" data-home-page="blog/index.html"><p class="eyebrow"><span class="dash"></span> БЛОГ</p>
       <div class="section-intro"><h2>Из <i>мастерской</i></h2><a class="textlink" href="blog/index.html">Весь блог</a></div>
       <div data-home-page="blog/{SLUG}/index.html">{feature(root='',inside_blog=False)}</div>
-      <div class="journal-grid">{articles}</div>
+      {series('')}<div class="journal-grid">{articles}</div>
       <article class="home-source-guide" data-home-page="blog/istochniki/index.html"><div><p class="eyebrow">ССЫЛКИ СТУДИИ</p><h3>Студия в соцсетях</h3>
       <p>Профиль мастерской, подборка Reels и ссылки, по которым можно связаться со студией.</p></div><a class="textlink" href="blog/istochniki/index.html">Открыть подборку</a></article></section>'''
 

@@ -37,6 +37,7 @@
 .home-offer-group:last-child{padding-bottom:0}
 .home-offer-intro h3{margin:0 0 12px;font:500 clamp(27px,2.4vw,38px)/1.06 var(--serif);letter-spacing:-.025em}
 .home-offer-intro p,.home-offer>p{font-size:.94rem}
+.home-offer-intro .home-offer-minimum{margin-top:9px;font-weight:600;color:var(--ink)}
 .home-offer-intro h3 a,.home-offer h4 a{color:inherit;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#b29883;text-decoration-thickness:1px}
 .home-offer-intro h3 a:hover,.home-offer h4 a:hover{text-decoration-color:currentColor}
 .home-offer-intro a:focus-visible,.home-offer a:focus-visible{outline:2px solid currentColor;outline-offset:3px}

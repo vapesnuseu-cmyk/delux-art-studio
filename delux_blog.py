@@ -5,6 +5,7 @@ from pathlib import Path
 from delux_common import shell
 from delux_works import MEDIA, photo_for
 from delux_video import feature as diary_feature, CSS as DIARY_CSS
+from delux_diaries import series
 
 @dataclass(frozen=True)
 class Story:
@@ -59,7 +60,7 @@ def index():
       <header class="journal-mast"><p class="eyebrow"><span class="dash"></span> DELUX ART STUDIO</p><h1>Блог <i>мастерской</i></h1>
       <p class="journal-lede">О материалах, работах и встречах за общим столом.</p></header>
       {diary_feature()}
-      <section class="journal-more" aria-labelledby="more-stories"><h2 id="more-stories">Ещё в блоге</h2><div class="journal-grid">{cards}</div></section>
+      {series('../')}<section class="journal-more" aria-labelledby="more-stories"><h2 id="more-stories">Ещё в блоге</h2><div class="journal-grid">{cards}</div></section>
       <aside class="journal-read-next"><p class="journal-label">Профиль мастерской</p><h2><a href="istochniki/index.html">Студия в соцсетях</a></h2>
       <p>Профиль Delux Art Studio, подборка роликов и контакты мастерской.</p><a class="textlink" href="istochniki/index.html">Открыть подборку</a></aside></div>'''
 

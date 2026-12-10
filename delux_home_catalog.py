@@ -1,7 +1,7 @@
 """Homepage summaries of the studio catalog, using the same records as the detail pages."""
 
 from html import escape
-from delux_catalog import FORMATS, ITEMS
+from delux_catalog import FORMATS, ITEMS, format_price
 
 
 def overview():
@@ -18,17 +18,17 @@ def overview():
             offers.append(f'''<article class="home-offer" data-home-page="{route}" aria-labelledby="{item_id}">
 <h4 id="{item_id}"><a href="{route}">{escape(name)} <span aria-hidden="true">↗</span></a></h4>
 <p>{escape(description)}</p>
-<div class="home-offer-meta"><span class="home-offer-price"><span class="home-visually-hidden">Стоимость по прайсу </span>{escape(price)}</span>{time}</div></article>''')
+<div class="home-offer-meta"><span class="home-offer-price"><span class="home-visually-hidden">Стоимость по прайсу </span>{escape(format_price(price))}</span>{time}</div></article>''')
 
         route = escape(group + 'index.html', quote=True)
         heading = escape(f'home-offers-{fmt.slug}', quote=True)
         groups.append(f'''<section class="home-offer-group" data-home-page="{route}" aria-labelledby="{heading}">
 <div class="home-offer-intro"><h3 id="{heading}"><a href="{route}">{escape(fmt.title)} <span aria-hidden="true">↗</span></a></h3>
-<p>{escape(fmt.intro)}</p></div><div class="home-offer-list">{''.join(offers)}</div></section>''')
+<p>{escape(fmt.intro)}</p><p class="home-offer-minimum">Занятия от {escape(format_price(fmt.minimum))}</p></div><div class="home-offer-list">{''.join(offers)}</div></section>''')
     return f'''<section class="home-price-guide" id="home-prices" aria-labelledby="home-prices-heading">
 <div class="dc-container"><header class="home-price-heading"><p class="dc-eyebrow">Прайс мастерской</p>
 <h2 id="home-prices-heading">Занятия и цены</h2><p>Выберите занятие по материалам, длительности и стоимости.</p></header>
-{''.join(groups)}</div></section>'''
+{''.join(groups)}<a class="textlink" href="catalog/index.html#techniques">Техники и занятия по запросу</a></div></section>'''
 
 
 CSS = """
@@ -40,6 +40,7 @@ CSS = """
 .home-offer-group:last-child{padding-bottom:0}
 .home-offer-intro h3{margin:0 0 12px;font:500 clamp(27px,2.4vw,38px)/1.06 var(--serif);letter-spacing:-.025em}
 .home-offer-intro p,.home-offer>p{font-size:.94rem}
+.home-offer-intro .home-offer-minimum{margin-top:9px;font-weight:600;color:var(--ink)}
 .home-offer-intro h3 a,.home-offer h4 a{color:inherit;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#b29883;text-decoration-thickness:1px}
 .home-offer-intro h3 a:hover,.home-offer h4 a:hover{text-decoration-color:currentColor}
 .home-offer-intro a:focus-visible,.home-offer a:focus-visible{outline:2px solid currentColor;outline-offset:3px}

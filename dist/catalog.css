@@ -77,3 +77,26 @@
 .dc-directory-group{border-radius:18px;background:#fffaf5;border:1px solid var(--line);padding:clamp(16px,2.1vw,28px)}
 .dc-directory-group ul{margin-bottom:0}.dc-directory-group li:first-child{border-top:0}
 .dc-crumbs a,.dc-card-detail,.dc-back,.dc-view{text-underline-offset:4px;color:#705246}.dc-crumbs{font-size:14px}.dc-product-figure figcaption{color:var(--muted)}
+.dc-directory-group li a{flex-wrap:wrap}.dc-directory-group li strong{white-space:normal}
+.dc-section .dc-grid,.dc-technique-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,30px)}
+.dc-section .dc-grid .dc-card,.dc-section .dc-grid:has(.dc-card[hidden]) .dc-card{grid-column:auto}
+.dc-section .dc-card .dc-card-media{aspect-ratio:1.55}
+.dc-card-media{position:relative}
+.dc-photo-credit{position:absolute;bottom:5px;left:6px;border-radius:4px;padding:2px 6px;background:#fff9efeb;color:#403733;font:500 11px/1.4 system-ui,sans-serif}
+.dc-card-media img.dc-native-art,.dc-detail-media img.dc-native-art,.archive-grid img.dc-native-art,.dc-technique-sample img.dc-native-art,.delux-viewer-img[src*="/media/workshops/"]{object-fit:scale-down;background:#f3ece3}
+.archive-grid img.dc-native-art{padding:10px 10px 36px;box-sizing:border-box}
+.dc-card-link:has(img.dc-native-art):hover img{transform:none}
+.dc-techniques{padding:0 0 clamp(44px,6vw,80px)}
+.dc-techniques h2{margin-bottom:12px}.dc-techniques>p:not(.dc-eyebrow){max-width:660px;color:var(--muted)}
+.dc-technique-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px}
+.dc-technique-note{display:grid;grid-template-columns:minmax(105px,.62fr) minmax(0,1.38fr);align-items:start;gap:16px;padding:clamp(16px,2vw,28px);border:1px solid var(--line);border-radius:18px;background:#fffaf4}
+.dc-technique-note figure{margin:0;min-width:0}
+.dc-technique-sample{display:block;width:100%;aspect-ratio:3/4;position:relative;overflow:hidden;border-radius:12px;background:#f3ece3}
+.dc-technique-sample img{display:block;width:100%;height:100%;box-sizing:border-box;object-fit:contain;padding:7px 7px 32px}
+.dc-technique-sample .work-original-hint{left:4px;right:4px;text-align:center;padding:4px 5px}
+.dc-technique-note h3{margin:0 0 10px;font:500 clamp(25px,2.5vw,36px)/1.08 var(--serif)}
+.dc-technique-note p{color:var(--muted);margin:0 0 10px}
+.dc-technique-note:target{border-color:#a38262}
+@media(max-width:850px){.dc-section .dc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dc-section .dc-grid,.dc-technique-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.dc-technique-note{grid-template-columns:minmax(0,1fr)}.dc-technique-sample{max-width:180px;aspect-ratio:1.04}}

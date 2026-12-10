@@ -57,6 +57,18 @@
 @media(max-width:899px){.delux-js #main-nav[data-menu-open]{background:#fffcf8;border-radius:0 0 20px 20px;box-shadow:0 16px 27px -18px #3b251759}#main-nav[data-menu-open] a{border-color:#e9dfd6}}
 .delux-booking .booking-preview a{color:var(--dialog-gold);text-decoration:underline;text-underline-offset:3px}
 .page-jump .textlink{display:inline-flex;align-items:center;padding:7px 15px}
+.diary-series{margin-block:clamp(36px,6vw,72px)}
+.diary-series-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:clamp(14px,2vw,28px);align-items:start}
+.diary-series-grid .journal-card{min-width:0}.diary-series-grid .journal-card h3{font-size:clamp(23px,2vw,32px)}
+.diary-series-grid .journal-card-body{padding:14px 0 0}.diary-series-grid .journal-card-body>p:last-child{font-size:14px;line-height:1.5}
+.diary-series-grid .diary-thumbnail{max-width:250px}.diary-series-grid .diary-play{left:10px;bottom:10px;width:32px;height:32px}.diary-series-grid .diary-runtime{right:10px;bottom:10px;font-size:12px}
+@media(max-width:550px){.diary-series-grid{grid-template-columns:1fr 1fr}.diary-series-grid .journal-card-body>p:last-child{display:none}.diary-series-grid .journal-label{font-size:10px}.diary-series-grid .diary-thumbnail{border-radius:14px}}
+.mast-inner .language-switch{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:0 6px;flex-shrink:0;text-decoration:none;border:1px solid #ba9f885c;border-radius:999px;color:var(--ink);background:#fffaf269;font:650 13px/1 system-ui,sans-serif;letter-spacing:.07em}
+.mast-inner .language-switch:hover,.mast-inner .language-switch:focus-visible{background:#fffcf5;color:#64432f;outline:2px solid #ae846b;outline-offset:2px}
+@media(min-width:1100px) and (max-width:1300px){.mast-inner{gap:10px}.mast-inner #main-nav{gap:12px;padding-inline:12px}}
+@media(max-width:440px){header .mast-inner{width:calc(100% - 20px);gap:4px}header .mast-inner .book{padding-inline:10px;min-height:44px}header .mast-inner .menu-button{width:44px;min-width:44px}}
+@media(max-width:350px){header .mast-inner .logotype{font-size:17px}header .mast-inner .book{padding-inline:7px;font-size:13px}header .mast-inner{gap:3px}}
+@media(min-width:1100px) and (max-width:1250px){header .mast-inner .book{white-space:nowrap;padding-inline:12px}header .mast-inner #main-nav{gap:9px;padding-inline:10px}header .mast-inner #main-nav a{font-size:14px}}
 @media(max-width:680px){
   .page-jump{gap:9px}
   .page-jump .textlink,.dc-section .dc-filter{min-height:44px}

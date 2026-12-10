@@ -23,6 +23,24 @@ WORK_ALTS = {
     25: 'Шесть зимних картин в рамках с ёлками, оленем, снеговиком и украшениями.',
 }
 COLLECTIONS = {23: 5, 25: 6}
+SUPPLIED_PAINTINGS = {
+    'oil-lemons': ('Лимоны и листья · масло',
+                   'Живопись маслом. Жёлтые лимоны, зелёные листья и розовые цветы на голубом фоне.', 193, 248),
+    'acrylic-rabbit': ('Кролик среди цветов · акрил',
+                       'Картина акрилом. Коричневый кролик сидит среди ромашек и оранжевых цветов.', 198, 281),
+    'textured-mountains': ('Горный пейзаж · текстурная живопись',
+                           'Текстурный пейзаж с рельефными горными хребтами, елями и светлой рекой.', 233, 313),
+    'right-brain-abstract': ('Абстракция · правополушарное рисование',
+                             'Абстрактная картина для правополушарного рисования с крупными светлыми, бирюзовыми и красными мазками.', 232, 299),
+}
+SUPPLIED_REFERENCES = {
+    **SUPPLIED_PAINTINGS,
+    'scented-candle': ('Ароматические свечи с пряностями',
+                       'Две свечи в стеклянных стаканах с дольками апельсина, корицей и бадьяном. Фото @li.candle.', 232, 317),
+}
+
+def supplied_image(key):
+    return (f'media/workshops/{key}.png', SUPPLIED_REFERENCES[key][1])
 
 @lru_cache(maxsize=1)
 def frames():
@@ -51,18 +69,19 @@ class Photo:
     height: int
     cutout: bool
     individual: bool = False
+    native_crop: bool = False
 
     def img(self, eager=False):
         loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
-        cls = ' class="delux-work-image"' if self.cutout else ''
+        cls = ' class="dc-native-art"' if self.native_crop else (' class="delux-work-image"' if self.cutout else '')
         return (f'<img{cls} src="{escape(self.src,quote=True)}" alt="{escape(self.alt,quote=True)}" '
                 f'width="{self.width}" height="{self.height}" {loading} decoding="async">')
 
     def link(self, label, cls='', eager=False, show_label=None):
         """One link per preview, so lightbox navigation never duplicates a photo."""
-        visible = self.cutout if show_label is None else show_label
+        visible = (self.cutout or self.native_crop) if show_label is None else show_label
         classes = ' '.join(filter(None, (cls, 'work-original' if visible else '')))
-        hint_text = 'Рассмотреть' if self.individual else 'Открыть оригинал'
+        hint_text = 'Рассмотреть' if self.individual or self.native_crop else 'Открыть оригинал'
         hint = f'<span class="work-original-hint" aria-hidden="true">{hint_text}</span>' if visible else ''
         return (f'<a class="{escape(classes,quote=True)}" href="{escape(self.original,quote=True)}" data-lightbox '
                 f'data-description="{escape(self.original_alt,quote=True)}" aria-label="{escape(label,quote=True)}">'
@@ -74,6 +93,11 @@ def frame_for(frame_id, prefix=''):
     preview = item.get('preview_src') or str(Path(detail).with_suffix('.webp').as_posix())
     return Photo(prefix+preview, prefix+detail, item['alt'], item['alt'],
                  item['width'], item['height'], True, individual=True)
+
+def supplied_photo(key, prefix=''):
+    path, alt = supplied_image(key)
+    _,_,width,height = SUPPLIED_REFERENCES[key]
+    return Photo(prefix+path,prefix+path,alt,alt,width,height,False,individual=True,native_crop=True)
 
 def photo_for(record, *, context, prefix=''):
     if context not in ('work', 'room'):
@@ -110,6 +134,11 @@ def build_assets(out):
     """Keep alpha at original resolution and export derivatives only when needed."""
     dest = Path(out) / 'media' / 'works'
     dest.mkdir(parents=True, exist_ok=True)
+    # Native canvas-only excerpts from studio-supplied photos; no chat UI or timestamps.
+    workshop_dir = Path(out) / 'media' / 'workshops'
+    workshop_dir.mkdir(parents=True,exist_ok=True)
+    for key in SUPPLIED_REFERENCES:
+        shutil.copyfile(ROOT/'media-source'/(key+'.png'),workshop_dir/(key+'.png'))
     for i in WORK_ALTS:
         export_webp(CUTOUTS / f'{i:02}.png', dest / f'{i:02}.webp')
     shutil.copyfile(ROOT / 'delux_works.css', Path(out) / 'works.css')

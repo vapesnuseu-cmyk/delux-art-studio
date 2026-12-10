@@ -1,0 +1,137 @@
+{
+  "id": "clip-01",
+  "source": "f65fc50cc1e94bb2919bdfc2eba6197e.mp4",
+  "sha256": "f644cd2d0f97faac555517ac01cef16003dc15a0c32610ae3de7fb3c01c214c7",
+  "slug": "za-dekorom-na-sadovod",
+  "title_ru": "За декором на «Садовод»",
+  "title_en": "Shopping for studio decorations at Sadovod market",
+  "summary_ru": "Камила проходит по рядам с новогодними украшениями на «Садоводе», едет за воскоплавами и возвращается наводить порядок в ещё пустой мастерской.",
+  "summary_en": "Kamila browses the New Year decorations at Sadovod market, collects wax melters and returns to tidy the still-empty studio.",
+  "width": 464,
+  "height": 848,
+  "duration": 95.3,
+  "audio_duration": 93.483,
+  "segments": [
+    {
+      "start": 0.34,
+      "end": 4.34,
+      "text": "В восемь подъём, в девять выхожу из дома. Впереди много дел.",
+      "en": "Up at eight, out of the house at nine. I’ve got a lot to do."
+    },
+    {
+      "start": 4.74,
+      "end": 7.94,
+      "text": "Сегодня отправляемся на «Садовод» за декором для студии.",
+      "en": "Today we’re off to Sadovod market to get decorations for the studio."
+    },
+    {
+      "start": 12.46,
+      "end": 17.34,
+      "text": "Там я нашла очень много разных классных магазинчиков с декором и много чего накупила.",
+      "en": "I found all these great little shops selling decorations and came away with quite a haul."
+    },
+    {
+      "start": 17.9,
+      "end": 18.44,
+      "text": "Вот этот пакетик.",
+      "en": "This little bag here."
+    },
+    {
+      "start": 19.2,
+      "end": 19.92,
+      "text": "Накупили.",
+      "en": "We bought quite a bit."
+    },
+    {
+      "start": 22.26,
+      "end": 23.04,
+      "text": "Вот этот пакетик.",
+      "en": "This little bag here."
+    },
+    {
+      "start": 26.18,
+      "end": 27.56,
+      "text": "Проголодались ужасно.",
+      "en": "We’re absolutely starving."
+    },
+    {
+      "start": 28.18,
+      "end": 29.24,
+      "text": "[Короткая реплика неразборчива.]",
+      "en": "[A brief remark is unclear.]"
+    },
+    {
+      "start": 47.85,
+      "end": 51.43,
+      "text": "После покупок на «Садоводе» для будущих мастер-классов,",
+      "en": "After shopping at Sadovod for the upcoming workshops,"
+    },
+    {
+      "start": 51.45,
+      "end": 55.31,
+      "text": "чтобы они были не только творческими, но и по-настоящему эстетичными,",
+      "en": "so that they’d be creative and really beautiful too,"
+    },
+    {
+      "start": 55.81,
+      "end": 61.17,
+      "text": "я отправилась домой, быстренько переоделась и поехала за воскоплавами.",
+      "en": "I went home, changed quickly, then went to pick up the wax melters."
+    },
+    {
+      "start": 61.55,
+      "end": 63.65,
+      "text": "А после этого — на студию.",
+      "en": "And after that, off to the studio."
+    },
+    {
+      "start": 64.21,
+      "end": 67.25,
+      "text": "Убираю, навожу порядок и понемногу превращаю",
+      "en": "I’m cleaning and tidying up, and little by little I’m turning"
+    },
+    {
+      "start": 67.26,
+      "end": 71.67,
+      "text": "пустое помещение в место, где каждый сможет попробовать себя в творчестве.",
+      "en": "this empty room into a place where anyone can try something creative,"
+    },
+    {
+      "start": 71.68,
+      "end": 75.47,
+      "text": "Даже если никогда раньше не держал кисточку в руках.",
+      "en": "even if they’ve never held a paintbrush before."
+    },
+    {
+      "start": 76.97,
+      "end": 79.13,
+      "text": "Сегодня выдался продуктивный день.",
+      "en": "It’s been a productive day."
+    },
+    {
+      "start": 79.71,
+      "end": 83.41,
+      "text": "Напоминаю, что записи на мастер-класс уже открыты.",
+      "en": "A reminder that bookings for the workshop are now open."
+    },
+    {
+      "start": 84.35,
+      "end": 87.33,
+      "text": "Ну что, ждём завтрашний день. Поэтому всем пока!",
+      "en": "Well, let’s see what tomorrow brings. Bye, everyone!"
+    }
+  ],
+  "on_screen_ru": [
+    "На заставке — «Создаем студию своей мечты», «2/12 день».",
+    "Надпись о скидке 20% в честь открытия и слова о записи в конце ролика относятся ко времени съёмки.",
+    "Над кадрами с новогодними украшениями появляется надпись «Немного новогоднего настроения вам)».",
+    "В конце — «Скоро открытие!» и имя профиля @delux_art_studio."
+  ],
+  "on_screen_en": [
+    "The opening title reads “Creating the studio of our dreams”, followed by “Day 2 of 12”.",
+    "The on-screen 20% opening discount and the closing remark about bookings refer to the time of filming.",
+    "Text over the market decorations reads “A little New Year cheer for you”.",
+    "The closing card reads “Opening soon!” and shows the studio’s handle, @delux_art_studio."
+  ],
+  "day": 2
+}

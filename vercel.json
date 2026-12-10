@@ -5,14 +5,426 @@
   "buildCommand": null,
   "installCommand": null,
   "cleanUrls": false,
-  "git": { "deploymentEnabled": false },
+  "trailingSlash": true,
+  "git": {
+    "deploymentEnabled": false
+  },
+  "redirects": [
+    {
+      "source": "/blog/bantiki-na-stene/index.html",
+      "destination": "/blog/bantiki-na-stene/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/desertnye-svechi/index.html",
+      "destination": "/blog/desertnye-svechi/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dnevnik-podgotovki-studii/index.html",
+      "destination": "/blog/dnevnik-podgotovki-studii/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index.html",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/istochniki/index.html",
+      "destination": "/blog/istochniki/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pervyi-holst/index.html",
+      "destination": "/blog/pervyi-holst/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pokraska-potolka/index.html",
+      "destination": "/blog/pokraska-potolka/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/snezhnoe-utro-i-pokraska-stupeney/index.html",
+      "destination": "/blog/snezhnoe-utro-i-pokraska-stupeney/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sobiraem-mebel-v-masterskoy/index.html",
+      "destination": "/blog/sobiraem-mebel-v-masterskoy/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/vecher-v-studii/index.html",
+      "destination": "/blog/vecher-v-studii/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/za-dekorom-na-sadovod/index.html",
+      "destination": "/blog/za-dekorom-na-sadovod/",
+      "permanent": true
+    },
+    {
+      "source": "/brandbook/index.html",
+      "destination": "/brandbook/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/acrylic/index.html",
+      "destination": "/catalog/acrylic/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/acrylic/l/index.html",
+      "destination": "/catalog/acrylic/l/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/acrylic/m/index.html",
+      "destination": "/catalog/acrylic/m/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/art-events/bachelorette/index.html",
+      "destination": "/catalog/art-events/bachelorette/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/art-events/date/index.html",
+      "destination": "/catalog/art-events/date/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/art-events/index.html",
+      "destination": "/catalog/art-events/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/art-events/kids/index.html",
+      "destination": "/catalog/art-events/kids/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/art-events/party/index.html",
+      "destination": "/catalog/art-events/party/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/candles/dessert-m/index.html",
+      "destination": "/catalog/candles/dessert-m/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/candles/dessert-s/index.html",
+      "destination": "/catalog/candles/dessert-s/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/candles/index.html",
+      "destination": "/catalog/candles/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/candles/m/index.html",
+      "destination": "/catalog/candles/m/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/index.html",
+      "destination": "/catalog/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/interior/index.html",
+      "destination": "/catalog/interior/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/interior/l/index.html",
+      "destination": "/catalog/interior/l/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/interior/m/index.html",
+      "destination": "/catalog/interior/m/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/interior/pro/index.html",
+      "destination": "/catalog/interior/pro/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/intuitive-painting/index.html",
+      "destination": "/catalog/intuitive-painting/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/intuitive-painting/l/index.html",
+      "destination": "/catalog/intuitive-painting/l/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/intuitive-painting/m/index.html",
+      "destination": "/catalog/intuitive-painting/m/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/intuitive-painting/pro/index.html",
+      "destination": "/catalog/intuitive-painting/pro/",
+      "permanent": true
+    },
+    {
+      "source": "/contacts/index.html",
+      "destination": "/contacts/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/bantiki-na-stene/index.html",
+      "destination": "/en/blog/bantiki-na-stene/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/desertnye-svechi/index.html",
+      "destination": "/en/blog/desertnye-svechi/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/dnevnik-podgotovki-studii/index.html",
+      "destination": "/en/blog/dnevnik-podgotovki-studii/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/index.html",
+      "destination": "/en/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/istochniki/index.html",
+      "destination": "/en/blog/istochniki/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/pervyi-holst/index.html",
+      "destination": "/en/blog/pervyi-holst/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/pokraska-potolka/index.html",
+      "destination": "/en/blog/pokraska-potolka/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/snezhnoe-utro-i-pokraska-stupeney/index.html",
+      "destination": "/en/blog/snezhnoe-utro-i-pokraska-stupeney/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/sobiraem-mebel-v-masterskoy/index.html",
+      "destination": "/en/blog/sobiraem-mebel-v-masterskoy/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/vecher-v-studii/index.html",
+      "destination": "/en/blog/vecher-v-studii/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/za-dekorom-na-sadovod/index.html",
+      "destination": "/en/blog/za-dekorom-na-sadovod/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/acrylic/index.html",
+      "destination": "/en/catalog/acrylic/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/acrylic/l/index.html",
+      "destination": "/en/catalog/acrylic/l/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/acrylic/m/index.html",
+      "destination": "/en/catalog/acrylic/m/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/art-events/bachelorette/index.html",
+      "destination": "/en/catalog/art-events/bachelorette/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/art-events/date/index.html",
+      "destination": "/en/catalog/art-events/date/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/art-events/index.html",
+      "destination": "/en/catalog/art-events/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/art-events/kids/index.html",
+      "destination": "/en/catalog/art-events/kids/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/art-events/party/index.html",
+      "destination": "/en/catalog/art-events/party/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/candles/dessert-m/index.html",
+      "destination": "/en/catalog/candles/dessert-m/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/candles/dessert-s/index.html",
+      "destination": "/en/catalog/candles/dessert-s/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/candles/index.html",
+      "destination": "/en/catalog/candles/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/candles/m/index.html",
+      "destination": "/en/catalog/candles/m/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/index.html",
+      "destination": "/en/catalog/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/interior/index.html",
+      "destination": "/en/catalog/interior/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/interior/l/index.html",
+      "destination": "/en/catalog/interior/l/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/interior/m/index.html",
+      "destination": "/en/catalog/interior/m/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/interior/pro/index.html",
+      "destination": "/en/catalog/interior/pro/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/intuitive-painting/index.html",
+      "destination": "/en/catalog/intuitive-painting/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/intuitive-painting/l/index.html",
+      "destination": "/en/catalog/intuitive-painting/l/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/intuitive-painting/m/index.html",
+      "destination": "/en/catalog/intuitive-painting/m/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/intuitive-painting/pro/index.html",
+      "destination": "/en/catalog/intuitive-painting/pro/",
+      "permanent": true
+    },
+    {
+      "source": "/en/contacts/index.html",
+      "destination": "/en/contacts/",
+      "permanent": true
+    },
+    {
+      "source": "/en/gallery/index.html",
+      "destination": "/en/gallery/",
+      "permanent": true
+    },
+    {
+      "source": "/en/index.html",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/kamila/index.html",
+      "destination": "/en/kamila/",
+      "permanent": true
+    },
+    {
+      "source": "/en/studio/index.html",
+      "destination": "/en/studio/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/index.html",
+      "destination": "/gallery/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/kamila/index.html",
+      "destination": "/kamila/",
+      "permanent": true
+    },
+    {
+      "source": "/studio/index.html",
+      "destination": "/studio/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/brandbook/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/blog/istochniki/facts.json",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/media/works/Delux-Art-Transparent-Works.zip",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
       ]
     }
   ]

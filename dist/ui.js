@@ -3,6 +3,12 @@
   function init() {
     const root = document.documentElement
     root.classList.add('delux-js')
+    const languageSwitch = document.querySelector('[data-language-switch]')
+    if (languageSwitch) {
+      const keepSection = () => { languageSwitch.hash = location.hash }
+      keepSection()
+      window.addEventListener('hashchange', keepSection)
+    }
     const studioAlbums = new WeakMap()
     for (const album of document.querySelectorAll('[data-studio-album]')) {
       const entries = Array.from(album.querySelectorAll('[data-album-list] a'))
@@ -134,6 +140,15 @@
       }
       filter(buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.filter || 'all',false)
       buttons.forEach(b => b.addEventListener('click', e => { e.preventDefault(); filter(b.dataset.filter,true) }))
+      buttons.forEach((b, index) => b.addEventListener('keydown', e => {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+        const next = {ArrowRight: (index + 1) % buttons.length, ArrowLeft: (index + buttons.length - 1) % buttons.length,
+                      Home: 0, End: buttons.length - 1}[e.key]
+        if (next === undefined) return
+        e.preventDefault()
+        buttons[next].focus()
+        filter(buttons[next].dataset.filter,true)
+      }))
     }
 
     const dialog = document.createElement('dialog')
