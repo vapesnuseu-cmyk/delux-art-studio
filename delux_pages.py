@@ -11,7 +11,7 @@ INTRO = 'Привет, я Камила! Мне 18 лет, и я изучаю д�
 PROFILE = 'https://www.instagram.com/delux_art_studio/'
 ADDRESS = 'Москва, улица Крупской, 5'
 WORKS = ((25,'Зимние сюжеты в рамках'),(3,'Ночное небо'),(23,'Рельефные картины'),
-         (12,'Бирюза и золото'),(16,'Фигурка медведя'),(13,'Десертная свеча с ягодами'),
+         (12,'Эпоксидная смола'),(16,'Флюид-арт'),(13,'Десертная свеча с ягодами'),
          (15,'Шоколадная свеча'),(6,'Две десертные свечи'),(4,'Праздничная открытка'))
 ROOMS = ((5,'Стол для занятий'),(7,'Зал мастерской'),(1,'Декоративный камин'),
          (2,'Детали у камина'),(4,'Праздничная открытка'),(8,'Зимние гномы'),
@@ -24,6 +24,8 @@ def photo(media, i, caption, cls='', prefix='', eager=False, context='room'):
         caption=caption or frames()[i]['title']
     else:
         view=photo_for(media[i], context=context, prefix=prefix)
+        if context == 'work' and not caption:
+            caption=dict(WORKS)[i]
     action='Рассмотреть картину' if view.individual else ('Открыть оригинал фотографии' if view.cutout else 'Рассмотреть фото')
     link=view.link(f'{action} «{caption}»', eager=eager)
     return f'<figure class="{escape(cls,quote=True)}">{link}<figcaption>{escape(caption)}</figcaption></figure>'
