@@ -86,8 +86,20 @@
     }
     if (nav && menuButton) {
       menu(false)
-      menuButton.addEventListener('click', () => menu(!menuOpen))
+      menuButton.addEventListener('click', event => {
+        menu(!menuOpen)
+        if (menuOpen && event.detail === 0) nav.querySelector('a[href]')?.focus({preventScroll:true})
+      })
+      menuButton.addEventListener('keydown', event => {
+        if (menuOpen && event.key === 'Tab' && !event.shiftKey) {
+          event.preventDefault()
+          nav.querySelector('a[href]')?.focus({preventScroll:true})
+        }
+      })
       nav.addEventListener('click', e => { if (e.target.closest('a')) menu(false) })
+      document.addEventListener('focusin', e => {
+        if (menuOpen && !menuButton.contains(e.target) && !nav.contains(e.target)) menu(false)
+      })
       document.addEventListener('click', e => {
         if (menuOpen && !menuButton.contains(e.target) && !nav.contains(e.target)) menu(false)
       })
@@ -150,7 +162,7 @@
       dialog.innerHTML = closeButton() + `
         <p class="delux-dialog-label">Delux Art Studio</p>
         <h2 id="delux-dialog-title">Запись на мастер-класс</h2>
-        <p class="booking-preview" id="booking-note">Предварительный просмотр формы. Введённые данные не отправляются и не сохраняются.</p>
+        <p class="booking-preview" id="booking-note">Предварительный просмотр формы. Данные не отправляются и не сохраняются. Для записи <a href="tel:+79994779993">позвоните в студию</a>.</p>
         <form method="dialog" autocomplete="off" aria-describedby="booking-note">
           <label>Имя<input id="booking-person" type="text" maxlength="100" placeholder="Как к вам обращаться?"></label>
           <label>Телефон<input type="tel" inputmode="tel" maxlength="30" placeholder="+7 999 000-00-00"></label>

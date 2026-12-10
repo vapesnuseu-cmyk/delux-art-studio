@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "coordinate_system": "Original group PNG coordinates in pixels, from the top left. Rectangles use x, y, width, height.",
+  "export_method": "Lossless RGBA row copies. One 8-connected nonzero-alpha frame per crop with up to 7 px of clearance. Nearby frames share the available gap. No resampling, regenerated pixels, masking or retouching.",
+  "groups": [
+    {
+      "source_id": 23,
+      "file": "23.png",
+      "width": 1199,
+      "height": 1312,
+      "sha256": "a8b01d702e34cae54583c222804407103aed659fcf3d8d383bfa8eca3ad57cb4",
+      "count": 5
+    },
+    {
+      "source_id": 25,
+      "file": "25.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "780034150ecd3687c092290c57f9b6d9742efdfbbd9f4708e6b4dc76a6fa9fb2",
+      "count": 6
+    }
+  ],
+  "items": [
+    {
+      "id": "23-01",
+      "source_id": 23,
+      "order": 1,
+      "title": "Ёлка с жемчужинами",
+      "alt": "Светлая рельефная ёлка с золотой звездой и жемчужинами в золотой раме.",
+      "width": 418,
+      "height": 582,
+      "source_bounds": {
+        "x": 131,
+        "y": 45,
+        "width": 404,
+        "height": 568
+      },
+      "crop_bounds": {
+        "x": 124,
+        "y": 38,
+        "width": 418,
+        "height": 582
+      },
+      "file": "frames/23-01.png",
+      "src": "media/works/frames/23-01.png",
+      "bytes": 513361,
+      "sha256": "d39735acfa2486ad1e7bc67dd2d7441b7fb4b6287416c35e6ec8b1934d308888",
+      "preview_src": "media/works/frames/23-01.webp",
+      "preview_bytes": 336230,
+      "preview_sha256": "45815f6c23fe7ff8d0c7f72a87d721445fe64be9802da1be0588317325b5e1f0"
+    },
+    {
+      "id": "23-02",
+      "source_id": 23,
+      "order": 2,
+      "title": "Олень в прыжке",
+      "alt": "Белый олень в прыжке среди золотых звёзд и рельефных мазков.",
+      "width": 541,
+      "height": 534,
+      "source_bounds": {
+        "x": 630,
+        "y": 60,
+        "width": 527,
+        "height": 520
+      },
+      "crop_bounds": {
+        "x": 623,
+        "y": 53,
+        "width": 541,
+        "height": 534
+      },
+      "file": "frames/23-02.png",
+      "src": "media/works/frames/23-02.png",
+      "bytes": 546802,
+      "sha256": "d496381895851a111511f622ab404d2718c3d268db9e0ac0b2f25a94940bb525",
+      "preview_src": "media/works/frames/23-02.webp",
+      "preview_bytes": 357866,
+      "preview_sha256": "40e359b03e0772b67bfdc236ad156ee474ba5409fe25bbb9daf65dabaed29784"
+    },
+    {
+      "id": "23-03",
+      "source_id": 23,
+      "order": 3,
+      "title": "Снеговик в золотистом шарфе",
+      "alt": "Рельефный снеговик в шапке и золотистом шарфе рядом с маленькой ёлкой.",
+      "width": 387,
+      "height": 564,
+      "source_bounds": {
+        "x": 31,
+        "y": 668,
+        "width": 373,
+        "height": 550
+      },
+      "crop_bounds": {
+        "x": 24,
+        "y": 661,
+        "width": 387,
+        "height": 564
+      },
+      "file": "frames/23-03.png",
+      "src": "media/works/frames/23-03.png",
+      "bytes": 444694,
+      "sha256": "e0c78640419c88f61eabf482d844b56ca4d24eefac99bbc040e9b523e38d2f4f",
+      "preview_src": "media/works/frames/23-03.webp",
+      "preview_bytes": 296496,
+      "preview_sha256": "56994fab7de9df5c80456fbe3b535d63ac7569b054248370a2b4589805b2fe02"
+    },
+    {
+      "id": "23-04",
+      "source_id": 23,
+      "order": 4,
+      "title": "Птица на жемчужной ветке",
+      "alt": "Небольшая птица с оранжевой грудкой на ветке с белыми бусинами.",
+      "width": 361,
+      "height": 598,
+      "source_bounds": {
+        "x": 433,
+        "y": 664,
+        "width": 347,
+        "height": 584
+      },
+      "crop_bounds": {
+        "x": 426,
+        "y": 657,
+        "width": 361,
+        "height": 598
+      },
+      "file": "frames/23-04.png",
+      "src": "media/works/frames/23-04.png",
+      "bytes": 435870,
+      "sha256": "8977d41fc6fc0141102dba060017c678fab53b4bbe8296f5406ac8d79698a109",
+      "preview_src": "media/works/frames/23-04.webp",
+      "preview_bytes": 286918,
+      "preview_sha256": "12dbae6825e7966c30e9d6d7e5d9244389b3f60e9159e498b089d43a05bbf00e"
+    },
+    {
+      "id": "23-05",
+      "source_id": 23,
+      "order": 5,
+      "title": "Два бокала",
+      "alt": "Два тонких бокала с золотистыми деталями, украшенные светлым бантом.",
+      "width": 349,
+      "height": 559,
+      "source_bounds": {
+        "x": 840,
+        "y": 687,
+        "width": 335,
+        "height": 545
+      },
+      "crop_bounds": {
+        "x": 833,
+        "y": 680,
+        "width": 349,
+        "height": 559
+      },
+      "file": "frames/23-05.png",
+      "src": "media/works/frames/23-05.png",
+      "bytes": 393985,
+      "sha256": "df4ae7e1cd7ca72deabed256598de0482fe90104ea857087411c3d4c36765329",
+      "preview_src": "media/works/frames/23-05.webp",
+      "preview_bytes": 263778,
+      "preview_sha256": "59b6b1c2aead6f1c3dc1d1c1f2abf4c30ab9d59ab312987863ba2701041b320f"
+    },
+    {
+      "id": "25-01",
+      "source_id": 25,
+      "order": 1,
+      "title": "Заснеженная ель",
+      "alt": "Зелёная ель под снегом с большой золотой звездой на верхушке.",
+      "width": 388,
+      "height": 581,
+      "source_bounds": {
+        "x": 46,
+        "y": 46,
+        "width": 375,
+        "height": 567
+      },
+      "crop_bounds": {
+        "x": 39,
+        "y": 39,
+        "width": 388,
+        "height": 581
+      },
+      "file": "frames/25-01.png",
+      "src": "media/works/frames/25-01.png",
+      "bytes": 478167,
+      "sha256": "fda719fabb75b95c5c267f38853390cc2c41b9d93873c746c7c423abb376a6d3",
+      "preview_src": "media/works/frames/25-01.webp",
+      "preview_bytes": 312858,
+      "preview_sha256": "8253a46142d7c31d8db0edd46c6104a6969189cc9f24efcd0dc9fb0f8fbfb0db"
+    },
+    {
+      "id": "25-02",
+      "source_id": 25,
+      "order": 2,
+      "title": "Белый олень",
+      "alt": "Профиль белого оленя с длинными золотыми рогами.",
+      "width": 402,
+      "height": 583,
+      "source_bounds": {
+        "x": 432,
+        "y": 46,
+        "width": 395,
+        "height": 569
+      },
+      "crop_bounds": {
+        "x": 427,
+        "y": 39,
+        "width": 402,
+        "height": 583
+      },
+      "file": "frames/25-02.png",
+      "src": "media/works/frames/25-02.png",
+      "bytes": 459233,
+      "sha256": "72373b9f59cbfab9623d25b2f555939983ea4f6dd7fe88d16a574f853d4bbed8",
+      "preview_src": "media/works/frames/25-02.webp",
+      "preview_bytes": 304920,
+      "preview_sha256": "33637e0f57d2b01a1aee5c4e298a478066b4fae383eee0b0d5e2c57480df445e"
+    },
+    {
+      "id": "25-03",
+      "source_id": 25,
+      "order": 3,
+      "title": "Ёлочные шары",
+      "alt": "Три рельефных ёлочных шара розового, шалфейного и кремового цвета.",
+      "width": 387,
+      "height": 581,
+      "source_bounds": {
+        "x": 831,
+        "y": 46,
+        "width": 378,
+        "height": 567
+      },
+      "crop_bounds": {
+        "x": 829,
+        "y": 39,
+        "width": 387,
+        "height": 581
+      },
+      "file": "frames/25-03.png",
+      "src": "media/works/frames/25-03.png",
+      "bytes": 438218,
+      "sha256": "47a79063b49421806a9abb1190d454f38bfb67fec162df23dc2564392167198e",
+      "preview_src": "media/works/frames/25-03.webp",
+      "preview_bytes": 288814,
+      "preview_sha256": "e9ba07090c062207f743e541f06f2f959962a118ae63cd8e02dfd0075512566d"
+    },
+    {
+      "id": "25-04",
+      "source_id": 25,
+      "order": 4,
+      "title": "Снеговик в вязаной шапке",
+      "alt": "Снеговик с морковным носом в шалфейной шапке и шарфе.",
+      "width": 388,
+      "height": 567,
+      "source_bounds": {
+        "x": 46,
+        "y": 641,
+        "width": 375,
+        "height": 553
+      },
+      "crop_bounds": {
+        "x": 39,
+        "y": 634,
+        "width": 388,
+        "height": 567
+      },
+      "file": "frames/25-04.png",
+      "src": "media/works/frames/25-04.png",
+      "bytes": 469941,
+      "sha256": "e15bf3041e6e93fa75c67e90f8f19a081035152da7718d8bcfc5376451a299fd",
+      "preview_src": "media/works/frames/25-04.webp",
+      "preview_bytes": 313680,
+      "preview_sha256": "d64b152a476869c18deecab1cf1a95fa4a13e434de0ded19112f19f88dc71d5f"
+    },
+    {
+      "id": "25-05",
+      "source_id": 25,
+      "order": 5,
+      "title": "Пуансеттия",
+      "alt": "Рельефная красная пуансеттия со светлыми лепестками и золотистой серединой.",
+      "width": 403,
+      "height": 564,
+      "source_bounds": {
+        "x": 433,
+        "y": 641,
+        "width": 392,
+        "height": 550
+      },
+      "crop_bounds": {
+        "x": 427,
+        "y": 634,
+        "width": 403,
+        "height": 564
+      },
+      "file": "frames/25-05.png",
+      "src": "media/works/frames/25-05.png",
+      "bytes": 463932,
+      "sha256": "69095711f820bb275ff03c1513b2540d69cd4d7e1a0938cae3db44bf12604b78",
+      "preview_src": "media/works/frames/25-05.webp",
+      "preview_bytes": 319380,
+      "preview_sha256": "63ef038d36270e36152e8954d1b0455cd249710061c29fc546b479a02935c1ca"
+    },
+    {
+      "id": "25-06",
+      "source_id": 25,
+      "order": 6,
+      "title": "Зимний дом",
+      "alt": "Заснеженный дом с освещёнными окнами, елями и золотистой луной.",
+      "width": 386,
+      "height": 565,
+      "source_bounds": {
+        "x": 834,
+        "y": 641,
+        "width": 375,
+        "height": 551
+      },
+      "crop_bounds": {
+        "x": 830,
+        "y": 634,
+        "width": 386,
+        "height": 565
+      },
+      "file": "frames/25-06.png",
+      "src": "media/works/frames/25-06.png",
+      "bytes": 455493,
+      "sha256": "b4a572ff54ce1ff095894c7927a2b5e2e6906c8e31007f35dee77c42f89cf9a1",
+      "preview_src": "media/works/frames/25-06.webp",
+      "preview_bytes": 296942,
+      "preview_sha256": "fbeec33293875d854cbb52d7a194ec6f3df1a729c618057f84c78ce5fa1c9750"
+    }
+  ]
+}

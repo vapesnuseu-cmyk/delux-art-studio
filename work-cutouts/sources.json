@@ -1,0 +1,141 @@
+{
+  "method": "ImageGen background-removal edits of the studio originals. Model-rendered details and framing can differ from the original photos. Site previews keep the edit resolution and embedded alpha, converted to WebP at quality 91.",
+  "original_directory": "Pictures/deluxart",
+  "works": [
+    {
+      "id": 3,
+      "original_jpeg": "WhatsApp Image 2026-12-10 at 2.14.48 PM (1).jpeg",
+      "original_sha256": "8425e8169c5421bea2ad3a1044fd3a87c12780b27c50947530790c6e45a2fbfa",
+      "original_site_image": "media/03.webp",
+      "generated_png": "03.png",
+      "generated_png_sha256": "ee8916608366b17cd9687659aa5579a06c86cd57b14c933bf2eb29dcc6535cd4",
+      "prompt_file": "03.prompt.txt",
+      "prompt_sha256": "286727bf247f2c9e6c1eaf5a18364fa02fa4d2c845fb69c9b9c1bbcf0f53cde7",
+      "site_preview": "media/works/03.webp",
+      "dimensions": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": 4,
+      "original_jpeg": "WhatsApp Image 2026-12-10 at 2.14.48 PM.jpeg",
+      "original_sha256": "7190a98b9e70944d1a0ad06a9db46baed4067713908a4048c9e01650d96e8090",
+      "original_site_image": "media/04.webp",
+      "generated_png": "04.png",
+      "generated_png_sha256": "cd4bd0e2c17c01d718857c3b91eaeafcbb612a7b209e3aad2dedc17f3a29be6f",
+      "prompt_file": "04.prompt.txt",
+      "prompt_sha256": "44f04b1e1b2f0476a44f219b384666395e80e7f7a9acc8554f2049bee6e0fac3",
+      "site_preview": "media/works/04.webp",
+      "dimensions": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": 6,
+      "original_jpeg": "WhatsApp Image 2026-12-10 at 2.14.51 PM (1).jpeg",
+      "original_sha256": "cbef34fa038b39f606ebc48ceed3116d994ee868a475f4b0a1efe0b0cf4a0454",
+      "original_site_image": "media/06.webp",
+      "generated_png": "06.png",
+      "generated_png_sha256": "ce27c803422e62c89dd09b8e041cc0ad6b0764d7dc9432cf18f3eb84a3d4fece",
+      "prompt_file": "06.prompt.txt",
+      "prompt_sha256": "4d23d8347d23a9dad184e129d0779ba2808d84503a9068637f1ece68c35f9f83",
+      "site_preview": "media/works/06.webp",
+      "dimensions": [
+        1433,
+        1098
+      ]
+    },
+    {
+      "id": 12,
+      "original_jpeg": "WhatsApp Image 2026-12-10 at 2.14.56 PM (1).jpeg",
+      "original_sha256": "f75378ded8189425adc151c5b3ff15c793735a1c9977cb774e22a6edeed717b3",
+      "original_site_image": "media/12.webp",
+      "generated_png": "12.png",
+      "generated_png_sha256": "68759ef7260c7270cc6e8e1f7838514909ae4c042dc8b6ebbefe273e6ce50f36",
+      "prompt_file": "12.prompt.txt",
+      "prompt_sha256": "244780eb993a0068df8eba95d30d81d8bd8c2c87ec3aba78ed88c1e949fd3c23",
+      "site_preview": "media/works/12.webp",
+      "dimensions": [
+        1292,
+        1218
+      ]
+    },
+    {
+      "id": 13,
+      "original_jpeg": "WhatsApp Image 2026-12-10 at 2.14.56 PM (2).jpeg",
+      "original_sha256": "50e9875a699d1757881397531f9ecc345df2b1ce8cc911d77bbd296313f76661",
+      "original_site_image": "media/13.webp",
+      "generated_png": "13.png",
+      "generated_png_sha256": "8b4c86f72e134180af4c95be336a452ae74aab4aaeecaaac93baf29866da27cf",
+      "prompt_file": "13.prompt.txt",
+      "prompt_sha256": "7644d1e7c3e3e6f2b5a84ba0bc569bd333efa1deb3acf845c71288f2974f24bb",
+      "site_preview": "media/works/13.webp",
+      "dimensions": [
+        1322,
+        1190
+      ]
+    },
+    {
+      "id": 15,
+      "original_jpeg": "WhatsApp Image 2026-12-10 at 2.14.57 PM.jpeg",
+      "original_sha256": "a5d26f93eccada4c265177c96c85a4e2b89973b80e4f4f79fa206118ffeb65d8",
+      "original_site_image": "media/15.webp",
+      "generated_png": "15.png",
+      "generated_png_sha256": "a8a4c028ff05854cfed1a14077e94344e0d930492bdc3407f38d5bd0a4c270e7",
+      "prompt_file": "15.prompt.txt",
+      "prompt_sha256": "aa5a8c366a23baa242e0322f159f61818d6fdc3e134b178087c0924b745b6349",
+      "site_preview": "media/works/15.webp",
+      "dimensions": [
+        1144,
+        1375
+      ]
+    },
+    {
+      "id": 16,
+      "original_jpeg": "WhatsApp Image 2026-12-10 at 2.14.58 PM.jpeg",
+      "original_sha256": "850344ec16dbd78e192e05fea2813da3a23f66a372283391e70199f3dfe25fdd",
+      "original_site_image": "media/16.webp",
+      "generated_png": "16.png",
+      "generated_png_sha256": "4880da3c8c2178c3406b3e6b181be14f855f40dfcbdc179fca51acb9f903a5d1",
+      "prompt_file": "16.prompt.txt",
+      "prompt_sha256": "b2bed75000d20ac8a5d37baa331f6dec6de1e27c3966fd59672f6faacaa4e1e1",
+      "site_preview": "media/works/16.webp",
+      "dimensions": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": 23,
+      "original_jpeg": "WhatsApp Image 2026-12-10 at 2.19.46 PM (2).jpeg",
+      "original_sha256": "054dffc23074dae85c2de969dc4aadd00f6b18898a88009834081d58ecc53558",
+      "original_site_image": "media/23.webp",
+      "generated_png": "23.png",
+      "generated_png_sha256": "a8b01d702e34cae54583c222804407103aed659fcf3d8d383bfa8eca3ad57cb4",
+      "prompt_file": "23.prompt.txt",
+      "prompt_sha256": "2a0d72e99a343f66ba606967795767674a6e0bc60eb4b745c4a578a71e37009b",
+      "site_preview": "media/works/23.webp",
+      "dimensions": [
+        1199,
+        1312
+      ]
+    },
+    {
+      "id": 25,
+      "original_jpeg": "WhatsApp Image 2026-12-10 at 2.19.46 PM.jpeg",
+      "original_sha256": "af47c89ee145eda8bc9469460ffde5d1a2368fca842b96ca6d9369d44dc5cb76",
+      "original_site_image": "media/25.webp",
+      "generated_png": "25.png",
+      "generated_png_sha256": "780034150ecd3687c092290c57f9b6d9742efdfbbd9f4708e6b4dc76a6fa9fb2",
+      "prompt_file": "25.prompt.txt",
+      "prompt_sha256": "be8c4afef431db221eb9c64606fe81503523ef9b43d3b23c9c0752a3a6362ec7",
+      "site_preview": "media/works/25.webp",
+      "dimensions": [
+        1254,
+        1254
+      ]
+    }
+  ]
+}

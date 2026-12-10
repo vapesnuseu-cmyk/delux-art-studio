@@ -55,3 +55,10 @@
 .delux-contact{border-radius:999px;background:var(--studio-button);border-color:transparent;padding-inline:1.4rem}
 .delux-viewer-controls button,.delux-dialog .delux-close{border-radius:100%}
 @media(max-width:899px){.delux-js #main-nav[data-menu-open]{background:#fffcf8;border-radius:0 0 20px 20px;box-shadow:0 16px 27px -18px #3b251759}#main-nav[data-menu-open] a{border-color:#e9dfd6}}
+.delux-booking .booking-preview a{color:var(--dialog-gold);text-decoration:underline;text-underline-offset:3px}
+.page-jump .textlink{display:inline-flex;align-items:center;padding:7px 15px}
+@media(max-width:680px){
+  .page-jump{gap:9px}
+  .page-jump .textlink,.dc-section .dc-filter{min-height:44px}
+  .section-crumbs a,.dc-crumbs a,.journal-crumb a,.src-guide .src-crumb a,.src-guide .src-reels li>a,.dc-directory-group .dc-back,.dc-detail>.dc-back{display:inline-flex;align-items:center;min-height:32px}
+}

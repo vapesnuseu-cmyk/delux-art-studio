@@ -3,7 +3,8 @@ from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 from delux_common import shell
-from delux_video import feature as diary_feature, CSS as DIARY_CSS, TITLE as DIARY_TITLE, SLUG as DIARY_SLUG
+from delux_works import MEDIA, photo_for
+from delux_video import feature as diary_feature, CSS as DIARY_CSS
 
 @dataclass(frozen=True)
 class Story:
@@ -29,7 +30,7 @@ STORIES = (
     Story('pervyi-holst', 'Как выбрать холст для первого занятия', 'Живопись',
           'У двух картин может быть одинаковый размер, но разная основа. Что означают картон и подрамник в студийном прайсе.',
           3, 'Тёмно-синяя картина с луной и белыми точками на мольберте',
-          'Работа на мольберте в студии. Фотография служит примером сюжета.', 'acrylic', 'Посмотреть занятия акрилом',
+          'Картина из мастерской. Работа служит примером сюжета.', 'acrylic', 'Посмотреть занятия акрилом',
           (('Один размер, две основы', 'В обоих форматах «Акрил» указан холст 30 × 40. В версии M он закреплён на картоне, в версии L натянут на подрамник. У первого жёсткая плоская основа, у второго за полотном спрятана деревянная рама.'),
            ('Подумайте о сюжете', 'Если у вас уже есть задумка для картины, в описании «Акрил L» указан любой сюжет. Можно сохранить одну фотографию, по которой легко объяснить композицию или цветовую гамму. Для «Акрил M» карточка студии указывает более сложный сюжет. Какой именно можно выбрать, уточните при записи.'),
            ('Оставьте время на работу', '«Акрил M» занимает два часа, «Акрил L» — три. Если выбираете занятие между другими планами, проверьте продолжительность вместе с размером холста. В каталоге они приведены отдельно для каждого формата.'))),
@@ -44,16 +45,15 @@ STORIES = (
 
 def href(story): return story.slug + '/index.html'
 
-def image(story, root, eager=False):
-    load='fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-    return f'<img src="{root}media/{story.img:02}.webp" alt="{escape(story.alt)}" width="1350" height="1800" {load}>'
+def story_view(story, root):
+    return photo_for(MEDIA[story.img], context='room' if story.catalog == 'art-events' else 'work', prefix=root)
 
 def crumb(root, current=None):
     return f'<nav class="journal-crumb" aria-label="Хлебные крошки"><a href="{root}index.html">Главная</a><span aria-hidden="true">/</span>'+(f'<a href="../index.html">Блог</a><span aria-hidden="true">/</span><span>{escape(current)}</span>' if current else '<span aria-current="page">Блог</span>')+'</nav>'
 
 def index():
     cards=''.join(f'''<article class="journal-card"><a class="journal-card-link" href="{href(s)}">
-      <div class="journal-frame">{image(s,'../')}</div><div class="journal-card-body"><p class="journal-label">{s.section}</p>
+      <div class="journal-frame">{story_view(s,'../').img()}</div><div class="journal-card-body"><p class="journal-label">{s.section}</p>
       <h3>{s.title}</h3><p>{s.summary}</p></div></a></article>''' for s in STORIES)
     return f'''<div class="journal container">{crumb('../')}
       <header class="journal-mast"><p class="eyebrow"><span class="dash"></span> DELUX ART STUDIO</p><h1>Блог <i>мастерской</i></h1>
@@ -64,22 +64,22 @@ def index():
       <p>Профиль Delux Art Studio, подборка роликов и контакты мастерской.</p><a class="textlink" href="istochniki/index.html">Открыть подборку</a></aside></div>'''
 
 def article(story):
+    view=story_view(story, '../../')
+    frame=view.link(f'Открыть оригинал фотографии «{story.title}»', 'journal-frame', eager=True) if view.cutout else f'<div class="journal-frame">{view.img(eager=True)}</div>'
     paragraphs=''.join(f'<section><h2>{escape(title)}</h2><p>{escape(body)}</p></section>' for title,body in story.body)
     other=STORIES[(STORIES.index(story)+1)%len(STORIES)]
     return f'''<article class="journal journal-article container">{crumb('../../',story.section)}
       <header class="journal-mast"><p class="eyebrow"><span class="dash"></span> {story.section.upper()}</p>
       <h1>{story.title}</h1><p class="journal-lede">{story.summary}</p></header>
-      <div class="journal-layout"><figure class="journal-figure"><div class="journal-frame">{image(story,'../../',True)}</div>
+      <div class="journal-layout"><figure class="journal-figure" data-gallery>{frame}
       <figcaption>{escape(story.caption)}</figcaption></figure><div class="journal-prose">{paragraphs}
       <a class="textlink" href="../../catalog/{story.catalog}/index.html">{story.cta}</a></div></div>
       <aside class="journal-read-next"><p class="journal-label">Дальше в блоге</p><h2><a href="../{href(other)}">{other.title}</a></h2>
       <a class="textlink" href="../index.html">Все статьи</a></aside></article>'''
 
 def home_teaser():
-    return f'''<section class="journal-teaser container" aria-labelledby="home-journal"><div>
-      <p class="eyebrow"><span class="dash"></span> ВИДЕО ИЗ БЛОГА</p><h2 id="home-journal">{DIARY_TITLE}</h2>
-      <p>Белая кирпичная стена, уборка и распаковка материалов. Загляните за кулисы мастерской до её открытия.</p><div class="journal-teaser-links"><a class="textlink" href="blog/{DIARY_SLUG}/index.html">Смотреть видеодневник</a>
-      <a href="blog/index.html">Весь блог</a></div></div><a class="journal-frame" href="blog/{DIARY_SLUG}/index.html" aria-label="{DIARY_TITLE}"><img src="media/blog-video/poster.webp" alt="Кадр из видеодневника мастерской" loading="lazy" decoding="async"></a></section>'''
+    return f'''<section class="container" aria-label="Видео из блога">
+      {diary_feature(root='',inside_blog=False)}<a class="textlink" href="blog/index.html">Весь блог</a></section>'''
 
 CSS='''
 .journal{padding-bottom:clamp(54px,7vw,100px)}.journal-crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);padding-top:25px}.journal-crumb a:hover,.journal-read-next a:hover{text-decoration:underline;text-underline-offset:4px}

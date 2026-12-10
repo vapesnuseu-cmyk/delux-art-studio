@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 from html import escape
-import json
+from delux_works import MEDIA, photo_for, build_assets
 
 
 @dataclass(frozen=True)
@@ -71,7 +71,9 @@ ITEMS = {
     "intuitive-painting": (("m", 3), ("l", 4), ("pro", 5)),
     "art-events": (("party", 7), ("date", 9), ("bachelorette", 5), ("kids", 8)),
 }
-MEDIA = {m["id"]: m for m in json.loads(Path(__file__).with_name("delux_media.json").read_text("utf-8-sig"))}
+
+def _view(fmt, photo_id, prefix):
+    return photo_for(MEDIA[photo_id], context='room' if fmt.category == 'events' else 'work', prefix=prefix)
 
 
 def _items(fmt):
@@ -101,7 +103,7 @@ def _section(index=False):
         href = f'{catalog}{f.slug}/index.html'
         cards.append(f'''<article class="dc-card" data-category="{f.category}">
 <a href="{href}" class="dc-card-link">
-<div class="dc-card-media"><img loading="lazy" decoding="async" src="{root}media/{f.cover:02}.webp" alt="{escape(f.alt)}"></div>
+<div class="dc-card-media">{_view(f, f.cover, root).img()}</div>
 <div class="dc-card-foot"><div class="dc-card-category">{CATEGORIES[f.category]}</div><h3>{f.title}</h3>
 <span class="dc-price">от {f.minimum}</span><span class="dc-card-detail">Подробнее</span></div></a></article>''')
     heading = "h1" if index else "h2"
@@ -119,6 +121,8 @@ def home_section():
 
 
 def detail(f):
+    view = _view(f, f.cover, '../../')
+    cover = view.link(f'Открыть оригинал фотографии «{f.title}»', 'dc-detail-media', eager=True) if view.cutout else f'<div class="dc-detail-media">{view.img(eager=True)}</div>'
     rows = []
     for slug, _, title, price, description, duration in _items(f):
         meta = f'<span class="dc-duration">{duration}</span>' if duration else ''
@@ -130,7 +134,7 @@ def detail(f):
     return f'''<section class="dc-detail dc-container">
 <nav class="dc-crumbs" aria-label="Навигация по каталогу"><a href="../../index.html">Главная</a>
 <span aria-hidden="true">/</span><a href="../index.html">Мастер-классы</a></nav>
-<div class="dc-detail-grid"><div class="dc-detail-media"><img src="../../media/{f.cover:02}.webp" alt="{escape(f.alt)}"></div>
+<div class="dc-detail-grid">{cover}
 <div class="dc-detail-copy"><p class="dc-eyebrow">{CATEGORIES[f.category]}</p><h1>{f.title}</h1>
 <p class="dc-summary">{f.intro}</p><p class="dc-detail-from">от {f.minimum}</p>
 <button type="button" class="dc-cta" data-inquiry="{escape(f.title)}">Записаться в студию</button></div></div>
@@ -143,7 +147,8 @@ def detail(f):
 def product(f, item):
     slug, photo, title, price, desc, duration = item
     title = escape(title)
-    m = MEDIA[photo]
+    view = _view(f, photo, '../../../')
+    cover = view.link(f'Открыть оригинал фотографии «{item[2]}»', 'dc-detail-media', eager=True, show_label=True)
     duration_markup = f'<p class="dc-product-duration">{duration}</p>' if duration else ''
     boards = "".join(
         f'<figure><a href="../../../media/{i:02}.webp" data-lightbox><img loading="lazy" decoding="async" src="../../../media/{i:02}.webp" alt="{escape(MEDIA[i]["alt"])}"></a></figure>'
@@ -154,8 +159,7 @@ def product(f, item):
     return f'''<article class="dc-detail dc-container dc-product">
 <nav class="dc-crumbs" aria-label="Навигация по каталогу"><a href="../../index.html#products">Каталог</a>
 <span aria-hidden="true">/</span><a href="../index.html">{f.title}</a></nav>
-<div class="dc-detail-grid"><figure class="dc-product-figure" data-gallery><a class="dc-detail-media" href="../../../{m["src"]}" data-lightbox>
-<img src="../../../{m["src"]}" alt="{escape(m["alt"])}"></a><figcaption>Из коллекции студии</figcaption></figure>
+<div class="dc-detail-grid"><figure class="dc-product-figure" data-gallery>{cover}<figcaption>Из коллекции студии</figcaption></figure>
 <div class="dc-detail-copy"><p class="dc-eyebrow">{f.title}</p><h1>{title}</h1>
 {duration_markup}<p class="dc-summary">{escape(desc)}</p>
 <p class="dc-product-price"><span>Стоимость по прайсу</span>{price}</p>
@@ -251,6 +255,7 @@ CSS = """
 def build(out: Path):
     from delux_common import shell
     out = Path(out)
+    build_assets(out)
     dest = out / "catalog"
     dest.mkdir(parents=True, exist_ok=True)
     (out/"catalog.css").write_text(CSS,encoding="utf-8")

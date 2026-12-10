@@ -12,7 +12,9 @@ python serve_delux.py --port 8138
 
 ## Edit and rebuild
 
-Run `python build_delux.py` from this directory after editing the Python templates, style sheets or interaction script. No third-party Python packages are needed for the build. The optimized WebP images remain in `dist/media`. Their original names and descriptions are listed in `delux_media.json`.
+Run `python build_delux.py` from this directory after editing the Python templates, style sheets or interaction script. Install Pillow if you need to export the transparent artwork images again. The optimized images remain in `dist/media`. Their original names and descriptions are listed in `delux_media.json`.
+
+The homepage pairs the studio's ten-photo room album with a separate founder profile. Kamila's dedicated page includes her original portrait and first-person story. The `work-cutouts/` folder holds nine transparent artwork PNGs and their editing prompts. The website pairs these display images with access to the studio's original photographs for close examination.
 
 The opening diary at `dist/blog/dnevnik-podgotovki-studii/index.html` includes the studio's video, its original audio as a separate M4A, Russian captions and a timed transcript. Its source text is in `media-source/video-transcript.json` and the playable files are in `dist/media/blog-video/`. Dated public social profile observations and their sources are in `social-source/facts.json` and `dist/blog/istochniki/index.html`.
 

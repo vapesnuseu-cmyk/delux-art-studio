@@ -1,0 +1,32 @@
+/* Only finished works use a neutral display surface. Room photographs keep their crop. */
+.workgrid img.delux-work-image,
+.archive-grid img.delux-work-image,
+.dc-card-media img.delux-work-image,
+.dc-detail-media img.delux-work-image,
+.journal-frame img.delux-work-image {
+  box-sizing: border-box;
+  width: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: clamp(10px, 3%, 24px);
+  background: #f3ece3;
+}
+.archive-grid img.delux-work-image { aspect-ratio: 4/5; }
+.work-original { display: block; position: relative; }
+.work-original img.delux-work-image { padding-bottom: max(34px, 3%); }
+.work-original-hint {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  padding: 5px 10px;
+  border: 1px solid #d6c6b8;
+  border-radius: 999px;
+  background: #fffaf4;
+  color: #4a332e;
+  font: 500 12px/1.3 "Segoe UI", Arial, sans-serif;
+}
+.work-original:hover .work-original-hint,
+.work-original:focus-visible .work-original-hint { text-decoration: underline; text-underline-offset: 2px; }
+.work-collection-sources { margin-top: clamp(26px,4vw,48px); }
+.work-collection-sources p { margin: 0 0 7px; color: var(--muted); font-size: .9rem; }
+.work-collection-sources div { display: flex; flex-wrap: wrap; gap: 8px 22px; }
