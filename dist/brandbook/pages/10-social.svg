@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="934" viewBox="0 0 840 934" role="img"><title>Публикации — Delux Art Studio</title><style>text{font-family:Arial,sans-serif}.display{font-family:Georgia,serif}.italic{font-style:italic}.label{letter-spacing:2px}.number{font-variant-numeric:tabular-nums}</style><rect x="0" y="0" width="840" height="934" rx="0" fill="#F8F2E8"/><text x="52" y="45" fill="#39291F" font-size="14" class="label" font-weight="600" text-anchor="start">DELUX ART STUDIO</text><text x="788" y="45" fill="#39291F" font-size="12" class="label" font-weight="400" text-anchor="end">РУКОВОДСТВО ПО СТИЛЮ</text><path d="M52 62L788 62" fill="none" stroke="#D6C6B0"/><text x="52" y="110" fill="#936B44" font-size="13" class="label" font-weight="600" text-anchor="start">НОСИТЕЛИ / СОЦИАЛЬНЫЕ СЕТИ</text><text x="52" y="180" fill="#39291F" font-size="53" class="display" font-weight="400" text-anchor="start">Карточка мастер-класса</text><text x="52" y="228" fill="#715C49" font-size="20" class="" font-weight="400" text-anchor="start">В публикации оставьте одно действие. К названию добавьте цену и</text><text x="52" y="256" fill="#715C49" font-size="20" class="" font-weight="400" text-anchor="start">длительность из действующего прайса.</text><rect x="52" y="298" width="410" height="514" rx="18" fill="#E7D9C6"/><defs><clipPath id="v14_clip"><rect x="68" y="314" width="378" height="482" rx="0" fill="white"/></clipPath></defs><g clip-path="url(#v14_clip)"><svg x="68" y="314" width="378" height="482" viewBox="0 0 1080 1350" preserveAspectRatio="xMidYMid meet">
+  <title id="v14_title">Delux Art Studio — мастер-класс по ароматическим свечам</title>
+  <desc id="v14_description">Редактируемый макет публикации 1080 × 1350 пикселей. Название, описание, цена и контакты находятся в текстовых слоях.</desc>
+  <rect id="v14_paper" width="1080" height="1350" fill="#F5EBDD"/>
+  <g id="v14_header" fill="#39291F">
+    <text x="64" y="83" font-family="Georgia, serif" font-size="54">Delux Art Studio</text>
+    <text x="1016" y="77" text-anchor="end" font-family="Arial, sans-serif" font-size="22" letter-spacing="3">МОСКВА</text>
+    <path d="M65 112H1015" fill="none" stroke="#A78762" stroke-width="1.5"/>
+  </g>
+  <g id="v14_workshop-title" fill="#39291F">
+    <text x="64" y="180" font-family="Arial, sans-serif" font-size="22" letter-spacing="3.5">ТВОРЧЕСКИЙ МАСТЕР-КЛАСС</text>
+    <text x="59" y="325" font-family="Georgia, serif" font-size="109">Десертные</text>
+    <text x="60" y="441" font-family="Georgia, serif" font-size="127" font-style="italic">свечи S</text>
+  </g>
+  <g id="v14_workshop-illustration">
+    <rect x="64" y="498" width="952" height="548" rx="3" fill="#493225"/>
+    <g fill="none" stroke="#C9A573">
+      <circle cx="548" cy="770" r="217" stroke-width="3"/><circle cx="548" cy="770" r="227" stroke-width="1"/>
+      <path d="M213 887C339 914 416 956 552 958S811 917 873 861M236 908C345 931 458 970 552 970S766 946 836 903" stroke-width="1.5"/>
+    </g>
+    <g id="v14_candle">
+      <path d="M435 751C435 733 486 718 548 718S661 733 661 751L649 886C647 908 604 923 548 923S448 908 446 886Z" fill="#C2A078" stroke="#F0DBB5" stroke-width="2"/>
+      <path d="M470 764Q483 768 499 772L505 915Q486 912 477 907Z" fill="#D9BB92"/><path d="M590 773Q618 771 643 761L634 895Q615 907 584 914Z" fill="#A98760"/>
+      <ellipse cx="548" cy="751" rx="111" ry="31" fill="#C5A276" stroke="#EBD8BA" stroke-width="3"/>
+      <ellipse cx="548" cy="753" rx="101" ry="22" fill="#F4E8D2"/>
+      <path d="M550 749C551 738 547 729 543 716" fill="none" stroke="#65432E" stroke-width="4" stroke-linecap="round"/>
+      <path d="M543 720C525 713 523 694 526 679C530 660 546 645 547 620C569 653 577 677 564 702C559 710 552 716 543 720Z" fill="#EDC788"/>
+      <path d="M545 713C536 699 541 683 548 671C555 688 559 700 545 713Z" fill="#FFECB8"/>
+      <path d="M463 782L468 877M635 781L630 871" stroke="#FBEDCF" opacity=".8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M469 893Q535 923 628 892" fill="none" stroke="#84603D" stroke-width="2"/>
+    </g>
+    <path d="M197 650C202 671 206 675 227 680C205 685 202 690 197 711C192 690 188 685 168 680C188 675 192 671 197 650ZM876 594C879 607 881 610 894 613C881 616 879 619 876 632C873 619 871 616 858 613C871 610 873 607 876 594Z" fill="#D6B684"/>
+  </g>
+  <g id="v14_offer-copy" fill="#39291F">
+    <text x="64" y="1128" font-family="Georgia, serif" font-size="40">Аромасвеча в баночке</text>
+    <text x="66" y="1181" font-family="Arial, sans-serif" font-size="26">1,5 часа</text>
+    <text x="1016" y="1160" text-anchor="end" font-family="Georgia, serif" font-size="50">1 600</text>
+  </g>
+  <g id="v14_contacts" fill="#39291F">
+    <path d="M65 1231H1015" fill="none" stroke="#A78762" stroke-width="1.5"/>
+    <text x="64" y="1290" font-family="Arial, sans-serif" font-size="25">@delux_art_studio</text>
+    <text x="1016" y="1290" text-anchor="end" font-family="Arial, sans-serif" font-size="25">+7 999 477-99-93</text>
+  </g>
+</svg></g><text x="509" y="345" fill="#936B44" font-size="13" class="label" font-weight="600" text-anchor="start">ФОРМАТ</text><text x="509" y="378" fill="#715C49" font-size="18" class="" font-weight="400" text-anchor="start">Вертикальная публикация 1080</text><text x="509" y="403" fill="#715C49" font-size="18" class="" font-weight="400" text-anchor="start">× 1350. Сохраняйте поля для</text><text x="509" y="428" fill="#715C49" font-size="18" class="" font-weight="400" text-anchor="start">заголовка и подписи.</text><text x="509" y="516" fill="#936B44" font-size="13" class="label" font-weight="600" text-anchor="start">ПРИМЕР</text><text x="509" y="549" fill="#715C49" font-size="18" class="" font-weight="400" text-anchor="start">Для свечей показывайте воск,</text><text x="509" y="574" fill="#715C49" font-size="18" class="" font-weight="400" text-anchor="start">форму ёмкости и декор.</text><text x="509" y="599" fill="#715C49" font-size="18" class="" font-weight="400" text-anchor="start">Заголовок должен совпадать с</text><text x="509" y="624" fill="#715C49" font-size="18" class="" font-weight="400" text-anchor="start">именем в каталоге.</text><text x="509" y="700" fill="#936B44" font-size="13" class="label" font-weight="600" text-anchor="start">ИСХОДНИК</text><text x="509" y="733" fill="#715C49" font-size="18" class="" font-weight="400" text-anchor="start">social-post.svg содержит</text><text x="509" y="758" fill="#715C49" font-size="18" class="" font-weight="400" text-anchor="start">редактируемые надписи и</text><text x="509" y="783" fill="#715C49" font-size="18" class="" font-weight="400" text-anchor="start">векторные элементы.</text><path d="M52 877L788 877" fill="none" stroke="#D6C6B0"/><text x="52" y="904" fill="#39291F" font-size="12" class="label" font-weight="400" text-anchor="start">МОСКВА   /   ИЗДАНИЕ 01</text><text x="788" y="904" fill="#39291F" font-size="14" class="number" font-weight="400" text-anchor="end">10 / 15</text></svg>

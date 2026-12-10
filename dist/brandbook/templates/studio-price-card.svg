@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148mm" height="210mm" viewBox="0 0 740 1050" role="img" aria-labelledby="title description">
+  <title id="title">Delux Art Studio — мастер-классы и цены</title>
+  <desc id="description">Редактируемый прайс формата A5 для печати в масштабе 100 процентов. Текст, цены и элементы оформления находятся в отдельных слоях. Размер указан по линии реза.</desc>
+  <rect id="paper" width="740" height="1050" fill="#F5EBDD"/>
+  <g id="header" fill="#39291F">
+    <text x="48" y="83" font-family="Georgia, serif" font-size="43">Delux Art Studio</text>
+    <text x="691" y="76" text-anchor="end" font-family="Arial, sans-serif" font-size="16" letter-spacing="2">МОСКВА</text>
+    <path d="M49 105H691" stroke="#A48256" stroke-width="1.2"/>
+  </g>
+  <g id="headline" fill="#39291F">
+    <text x="46" y="226" font-family="Georgia, serif" font-size="65">Мастер-классы</text>
+    <text x="49" y="285" font-family="Georgia, serif" font-size="47" font-style="italic">и арт-вечеринки</text>
+    <path d="M579 241C603 236 638 207 652 174M594 245C618 234 646 214 660 193" fill="none" stroke="#B38D5F" stroke-width="1.2"/>
+    <path d="M634 197C650 180 662 165 666 144C667 169 663 183 644 201L634 205Z" fill="#AE8451"/>
+  </g>
+  <g id="price-list" fill="#39291F" font-family="Georgia, serif" font-size="29">
+    <g fill="#685343" font-family="Arial, sans-serif" font-size="14" letter-spacing="1.9"><text x="49" y="357">ФОРМАТ</text><text x="692" y="357" text-anchor="end">СТОИМОСТЬ</text></g>
+    <path d="M49 374H692M49 461H692M49 548H692M49 635H692M49 722H692M49 809H692" fill="none" stroke="#C9B89D" stroke-width="1"/>
+    <g id="interior"><text x="48" y="430">Интерьерная живопись</text><text x="692" y="430" text-anchor="end">от 2 000</text></g>
+    <g id="candles"><text x="48" y="517">Ароматические свечи</text><text x="692" y="517" text-anchor="end">от 1 600</text></g>
+    <g id="acrylic"><text x="48" y="604">Живопись акрилом</text><text x="692" y="604" text-anchor="end">от 2 000</text></g>
+    <g id="intuitive"><text x="48" y="691">Правополушарное рисование</text><text x="692" y="691" text-anchor="end">от 2 000</text></g>
+    <g id="events"><text x="48" y="778">Арт-вечеринки</text><text x="692" y="778" text-anchor="end">от 2 700</text></g>
+  </g>
+  <text id="price-note" x="48" y="854" fill="#685343" font-family="Arial, sans-serif" font-size="17">Цена зависит от выбранного формата.</text>
+  <g id="footer">
+    <rect x="0" y="908" width="740" height="142" fill="#39291F"/>
+    <text x="48" y="963" fill="#F5EBDD" font-family="Georgia, serif" font-size="28">Запись в студию</text>
+    <g fill="#F5EBDD" font-family="Arial, sans-serif" font-size="19"><text x="49" y="1005">@delux_art_studio</text><text x="692" y="1005" text-anchor="end">+7 999 477-99-93</text></g>
+  </g>
+</svg>
