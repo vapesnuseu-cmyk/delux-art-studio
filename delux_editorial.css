@@ -1,0 +1,174 @@
+/* The gallery, studio visit and founder's letter on the homepage. */
+.atelier-gallery.workgallery {
+  padding-block:clamp(34px,4.6vw,72px); border:0; color:#442730; background:#f3e8db;
+}
+.atelier-gallery .section-intro,.home-journal .home-journal-heading {
+  display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+  gap:4px 20px; margin:0 0 clamp(16px,2.1vw,30px);
+}
+.atelier-gallery h2,.home-journal .home-journal-heading h2 {
+  line-height:1; font-size:clamp(36px,4.8vw,72px); letter-spacing:-.05em;
+}
+.atelier-gallery .textlink,.home-journal .textlink,.home-contact .textlink {
+  display:inline-flex; align-items:center; gap:9px; min-height:40px;
+}
+.atelier-gallery .gallery-wall {
+  position:relative; isolation:isolate; display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,.96fr) minmax(0,.78fr); grid-template-rows:minmax(0,1fr);
+  gap:clamp(13px,3vw,54px); align-items:stretch; height:clamp(300px,32vw,460px);
+  padding:clamp(17px,2.7vw,42px); overflow:hidden; border-radius:clamp(13px,1.5vw,25px);
+  background-color:#d6bda3;
+  background-image:linear-gradient(116deg,#b9937942 9%,#fce9c988 32%,#dec4a800 48%,#8c695139 48.5%,#dbc1a60a 54%,#fff0d77a 76%,#c49d7d33 100%),
+                   linear-gradient(0deg,#c1a58d,#e0c9b0 28%,#e0cbb8 82%,#ead5c0);
+}
+.atelier-gallery .gallery-wall figure { display:grid; min-height:0; grid-template-rows:minmax(0,1fr) auto; align-items:stretch; }
+.atelier-gallery .gallery-wall .work-original {
+  display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); place-items:center; height:100%; min-width:0; min-height:0;
+  border:0; outline-offset:-3px; border-radius:4px; background:transparent; overflow:visible;
+}
+.atelier-gallery .gallery-wall img {
+  display:block; min-width:0; min-height:0; width:100%; height:100%; padding:0;
+  object-fit:contain; aspect-ratio:auto; background:transparent;
+}
+.gallery-wall .gallery-canvas img { max-width:81%; max-height:95%; transform:rotate(-3deg); filter:drop-shadow(5px 8px 4px #4f362865); }
+.gallery-wall .gallery-resin img { max-width:77%; max-height:68%; transform:rotate(11deg); filter:drop-shadow(3px 7px 3px #553d275c); }
+.gallery-wall .gallery-figure img { max-width:73%; max-height:81%; transform:rotate(4deg); filter:drop-shadow(5px 6px 3px #5136285c); }
+.atelier-gallery .gallery-wall figcaption {
+  margin:7px 0 0; line-height:1.13; text-align:center; font-size:clamp(16px,1.4vw,23px); color:#503a32;
+}
+.home-features { background:#fbf5eb; }
+.home-features .studio-spread {
+  background:linear-gradient(110deg,#3b2730,#502b33 58%,#38262a); color:#fff5e3;
+  padding-block:clamp(36px,5.3vw,85px);
+}
+.home-features .studio-spread .spread-layout {
+  grid-template-columns:minmax(0,.78fr) minmax(0,1.3fr); gap:clamp(30px,7vw,105px);
+}
+.home-features .studio-spread .spread-copy { max-width:32rem; }
+.home-features .studio-spread .spread-copy h2 {
+  margin:0 0 18px; font-size:clamp(35px,4.6vw,74px); line-height:1;
+  font-weight:500; color:#fff2df; text-transform:lowercase;
+}
+.home-features .studio-spread .spread-copy h2::first-letter { text-transform:uppercase; }
+.home-features .studio-spread .spread-copy>p {
+  margin:0; max-width:36ch; font-size:clamp(16px,1.3vw,21px); color:#efdcd4;
+}
+.home-features .studio-spread .textlink {
+  display:inline-flex; gap:8px; align-items:center; min-height:44px; margin-top:17px;
+  color:#fff0dd; border-color:#c49b86;
+}
+.home-features .studio-spread #album { min-width:0; }
+.home-features .studio-album-viewer {
+  margin:0; height:clamp(275px,29vw,440px); border:0; border-radius:clamp(13px,1.5vw,22px);
+  background:#67463f; box-shadow:0 16px 40px -27px #14070d;
+}
+.home-features .studio-album-image img { border-radius:inherit; }
+.home-features .studio-album-label,.home-features .studio-album-controls {
+  color:#402a29; background:#fff7eaf0; border-color:#fff2e3; border-radius:10px;
+}
+.home-features .studio-album-controls button { border-radius:9px; }
+.home-features .kamila-spread { padding-block:clamp(36px,5.3vw,85px); background:#f7ecdd; }
+.home-features .kamila-spread .profile-layout {
+  grid-template-columns:minmax(200px,30%) minmax(0,31rem); grid-template-rows:auto auto;
+  column-gap:clamp(40px,7vw,125px); align-content:center; justify-content:center;
+}
+.home-features .kamila-spread .founder-profile-card { grid-area:1/1/3/2; display:block; width:100%; }
+.home-features .kamila-spread .profile-photo {
+  position:relative; max-width:100%; border-radius:50% 50% 9px 9px / 22% 22% 9px 9px;
+  background:#d9cbb9; box-shadow:0 16px 25px -21px #513832;
+}
+.home-features .kamila-spread .profile-photo img {
+  display:block; width:100%; height:auto; aspect-ratio:4/4.55; object-position:50% 62%; border-radius:0;
+}
+.home-features .kamila-spread .profile-name {
+  margin:12px 0 0; font:500 clamp(26px,2.45vw,38px)/1.07 var(--serif); color:#522c32;
+}
+.home-features .kamila-spread .profile-role {
+  max-width:34ch; font-size:clamp(14px,1.1vw,16px); line-height:1.42; margin:6px 0 0; color:#665047;
+}
+.home-features .kamila-spread .profile-rule { display:none; }
+.home-features .kamila-spread .profile-main-heading {
+  grid-area:1/2/2/3; align-self:end; margin:0 0 15px; color:#795349;
+  font:650 12px/1.5 "Segoe UI",sans-serif; text-transform:uppercase; letter-spacing:.14em;
+}
+.home-features .kamila-spread .profile-story { grid-area:2/2/3/3; margin:0; }
+.home-features .kamila-spread .profile-story p {
+  display:block; max-width:30ch; margin:0 0 13px;
+  font:italic 500 clamp(27px,2.75vw,45px)/1.12 var(--serif); letter-spacing:-.025em; color:#512b35;
+}
+.home-features .kamila-spread .profile-story .textlink { display:inline-flex; align-items:center; gap:6px; min-height:44px; }
+.home-journal.container { padding-block:clamp(35px,4.7vw,70px) clamp(24px,3.8vw,58px); color:#442730; }
+.home-journal .home-diary-link {
+  display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr) auto;
+  gap:clamp(18px,4vw,70px); align-items:center; padding:0; background:none; border-radius:0;
+}
+.home-journal .home-diary-image { position:relative; display:block; overflow:hidden; border-radius:13px; }
+.home-journal .home-diary-image img {
+  display:block; width:100%; height:clamp(140px,16vw,224px); aspect-ratio:auto;
+  object-fit:cover; object-position:center 61%; border-radius:0;
+}
+.home-journal .home-diary-play {
+  position:absolute; bottom:10px; left:10px; display:grid; place-items:center; width:35px; height:35px;
+  border:1px solid #fff3e3b0; border-radius:50%; background:#3c2531ab;
+}
+.home-journal .home-diary-play::after { content:""; margin-left:3px; border-block:5px solid transparent; border-left:8px solid #fff6e8; }
+.home-journal .home-diary-title small { font-size:12px; color:#785747; letter-spacing:.07em; text-transform:uppercase; }
+.home-journal .home-diary-title strong { max-width:25ch; color:#472732; font-size:clamp(26px,3.35vw,53px); line-height:1.04; letter-spacing:-.035em; }
+.home-journal .home-diary-arrow {
+  display:grid; place-items:center; width:48px; height:48px; border:1px solid #cbb7a5; border-radius:50%;
+  font:400 25px/1 Georgia,serif; color:#603843;
+}
+.home-faq.container { padding-bottom:clamp(28px,4vw,64px); }
+.home-faq .home-faq-fold { border-color:#d6c6b5; }
+.home-faq .home-faq-fold>summary { min-height:60px; }
+.home-faq .home-faq-fold>summary h2 { font-size:clamp(24px,2.45vw,36px); color:#4d3436; }
+.home-contact { color:#fff0da; background:#43232d; padding-block:clamp(32px,4.4vw,65px); }
+.home-contact .home-contact-inner { align-items:center; }
+.home-contact h2 { color:#fff0df; font-size:clamp(32px,4.3vw,59px); }
+.home-contact address { color:#ebd4c7; }
+.home-contact .home-contact-actions { display:grid; justify-items:start; gap:6px; }
+.home-contact .home-contact-actions>a:first-child {
+  padding:0; font:500 clamp(27px,3.2vw,49px)/1.05 var(--serif); color:#fff1df; letter-spacing:-.035em;
+}
+.home-contact .textlink { padding:2px 0; color:#efdac8; border-color:#ba9886; }
+body:has(.atelier-gallery) .studio-footer { background:#331922; color:#fff2de; padding-block:16px; }
+body:has(.atelier-gallery) .studio-footer-inner>a { color:#f0d9ca; }
+body:has(.atelier-gallery) .studio-footer .wordmark { color:#ffefdd; }
+@media(max-width:700px) {
+  .atelier-gallery.workgallery { padding-block:32px; }
+  .atelier-gallery .section-intro,.home-journal .home-journal-heading { margin-bottom:13px; }
+  .atelier-gallery .gallery-wall {
+    grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr); grid-template-rows:repeat(2,minmax(0,1fr));
+    gap:10px 12px; height:clamp(287px,77vw,365px); padding:15px 11px;
+  }
+  .atelier-gallery .gallery-canvas { grid-row:1/3; }
+  .atelier-gallery .gallery-canvas .work-original { align-items:end; }
+  .gallery-wall .gallery-canvas img { max-width:92%; max-height:82%; margin-bottom:8px; }
+  .gallery-wall .gallery-resin img { max-height:86%; max-width:81%; }
+  .gallery-wall .gallery-figure img { max-height:94%; }
+  .atelier-gallery .gallery-wall figcaption { margin-top:4px; font-size:15px; }
+  .home-features .studio-spread,.home-features .kamila-spread { padding-block:32px; }
+  .home-features .studio-spread .spread-layout { grid-template-columns:minmax(0,1fr); gap:19px; }
+  .home-features .studio-spread .spread-copy h2 { margin-bottom:10px; font-size:42px; }
+  .home-features .studio-spread .spread-copy>p { font-size:16px; line-height:1.45; }
+  .home-features .studio-spread .textlink { margin-top:6px; }
+  .home-features .studio-album-viewer { height:clamp(210px,61vw,330px); }
+  .home-features .kamila-spread .profile-layout { width:min(520px,calc(100% - 36px)); grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto; gap:0; }
+  .home-features .kamila-spread .profile-main-heading { grid-area:1/1; margin:0 0 12px; }
+  .home-features .kamila-spread .founder-profile-card {
+    grid-area:2/1; display:grid; grid-template-columns:37% minmax(0,1fr); gap:5px 17px; align-items:center;
+  }
+  .home-features .kamila-spread .profile-photo { grid-area:1/1/3/2; }
+  .home-features .kamila-spread .profile-photo img { aspect-ratio:3/3.9; }
+  .home-features .kamila-spread .profile-name { align-self:end; margin:0; font-size:clamp(25px,6.8vw,32px); }
+  .home-features .kamila-spread .profile-role { align-self:start; margin:0; font-size:14px; }
+  .home-features .kamila-spread .profile-story { grid-area:3/1; margin-top:18px; }
+  .home-features .kamila-spread .profile-story p { margin-bottom:3px; font-size:clamp(23px,5.8vw,28px); }
+  .home-journal .home-diary-link { grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr); gap:14px; }
+  .home-journal .home-diary-image img { height:clamp(112px,29vw,159px); }
+  .home-journal .home-diary-title strong { font-size:clamp(23px,5.5vw,31px); }
+  .home-journal .home-diary-title small { font-size:10px; letter-spacing:.05em; }
+  .home-journal .home-diary-arrow { display:none; }
+  .home-contact .home-contact-inner { align-items:flex-start; flex-direction:column; gap:16px; }
+  .home-contact .home-contact-actions { gap:2px; }
+}

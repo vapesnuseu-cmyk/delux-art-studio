@@ -153,10 +153,10 @@ def featured_candle():
     candles = next(fmt for fmt in FORMATS if fmt.slug == 'candles')
     slug, cover, _, price, _, duration = next(item for item in _items(candles) if item[0] == 'dessert-s')
     return f'''<a class="atelier-feature pick-card" href="catalog/candles/{slug}/index.html">
-    <span class="atelier-object">{_view(candles,cover,'').img(eager=True)}</span>
+    <span class="atelier-print"><span class="atelier-object">{_view(candles,cover,'').img(eager=True)}</span></span>
     <span class="atelier-caption"><span class="atelier-name">Десертная свеча</span>
-    <span class="pick-meta"><strong>{format_price(price)}</strong><span>{duration}</span></span></span>
-    <span class="atelier-open" aria-hidden="true">↗</span></a>'''
+    <span class="pick-meta"><strong>{format_price(price)}</strong><span>{duration}</span></span>
+    <span class="atelier-open" aria-hidden="true">↗</span></span></a>'''
 
 def home_section():
     cards = []
@@ -168,7 +168,7 @@ def home_section():
         <div class="dc-card-media">{_view(fmt,cover,'').img()}{credit}</div><div class="pick-info"><h3>{headline}</h3>
         <div class="pick-meta"><strong>{format_price(price)}</strong><span>{duration}</span>{group_price_note(fmt,slug)}</div></div></a>''')
     return f'''<section data-catalog id="formats" class="dc-section home-picks"><span id="catalog"></span><div class="dc-container">
-    <div class="pick-heading"><h2>Что вы хотите сделать?</h2><a class="textlink pick-more" href="catalog/index.html#products">Все занятия и цены <span aria-hidden="true">→</span></a></div>
+    <div class="pick-heading"><h2>Мастер-классы</h2><a class="textlink pick-more" href="catalog/index.html#products">Весь каталог <span aria-hidden="true">→</span></a></div>
     <div class="pick-grid">{''.join(cards)}</div></div></section>'''
 
 def _technique_details():

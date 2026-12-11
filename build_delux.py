@@ -22,16 +22,18 @@ def photo(i, caption, cls=''):
 
 hero=f'''<section class="atelier-cover"><div class="atelier-layout container">
 <div class="atelier-copy"><p class="atelier-location">МОСКВА · КРУПСКОЙ, 5</p>
-<h1>Творческие <i>мастер-классы</i></h1>
-<p class="atelier-intro">Свечи ручной работы, живопись и арт-вечеринки в мастерской Камилы Рамазановой.</p>
-<a class="atelier-cta" href="catalog/index.html#products">Выбрать занятие <span aria-hidden="true">→</span></a></div>
+<h1>Искусство <i>своими руками</i></h1>
+<div class="atelier-invitation"><p class="atelier-intro">Мастер-классы по живописи и созданию свечей в студии Камилы Рамазановой.</p>
+<a class="atelier-cta" href="catalog/index.html#products">Выбрать занятие <span aria-hidden="true">→</span></a></div></div>
 {featured_candle()}</div></section>'''
-gallery=f'''<section id="gallery" class="workgallery" data-home-page="gallery/index.html"><div class="container"><div class="section-intro"><h2>Примеры работ</h2><a class="textlink" href="gallery/index.html#works">Смотреть все работы</a></div><div class="home-work-samples" data-gallery>
-{photo(3,'Картина с жемчугом')}{photo(12,'Эпоксидная смола')}{photo(16,'Флюид-арт')}</div></div></section>'''
+gallery=f'''<section id="gallery" class="workgallery atelier-gallery" data-home-page="gallery/index.html" aria-labelledby="gallery-title"><div class="container">
+<div class="section-intro"><h2 id="gallery-title">Примеры работ</h2><a class="textlink" href="gallery/index.html#works">Смотреть все работы <span aria-hidden="true">↗</span></a></div>
+<div class="home-work-samples gallery-wall" data-gallery>{photo(3,'Картина с жемчугом','gallery-canvas')}{photo(12,'Эпоксидная смола','gallery-resin')}{photo(16,'Флюид-арт','gallery-figure')}</div>
+</div></section>'''
 studio=f'''<div class="home-features">
 <section class="home-spread studio-spread" id="studio" data-home-page="studio/index.html" aria-labelledby="home-studio-title"><div class="container spread-layout">
-<div id="album">{studio_album(media)}</div>
 <div class="spread-copy"><h2 id="home-studio-title">О СТУДИИ</h2><p>Длинный стол для занятий, белая кирпичная стена и диван у камина. Так выглядит наша мастерская на улице Крупской.</p><a class="textlink" href="studio/index.html">Посмотреть мастерскую <span aria-hidden="true">↗</span></a></div>
+<div id="album">{studio_album(media)}</div>
 </div></section>
 {founder_home()}</div>'''
 
@@ -47,8 +49,9 @@ main=opening+catalog_intro+gallery+studio+home_journal()+faqs+home_contact()
 (OUT/'index.html').write_text(shell('Творческие мастер-классы в Москве',main),encoding='utf-8')
 shutil.copyfile(ROOT/'delux_home.css',OUT/'home.css')
 (OUT/'media').mkdir(exist_ok=True)
-shutil.copyfile(ROOT/'media-source/atelier-light.webp',OUT/'media/atelier-light.webp')
-for src,dst in [('delux_style.css','style.css'),('delux_ui.js','ui.js'),('delux_ui.css','ui.css'),('delux_glass.css','glass.css')]:
+shutil.copyfile(ROOT/'media-source/atelier-daylight.webp',OUT/'media/atelier-daylight.webp')
+for src,dst in [('delux_style.css','style.css'),('delux_ui.js','ui.js'),('delux_ui.css','ui.css'),('delux_glass.css','glass.css'),
+                ('delux_editorial.css','editorial.css'),('delux_navigation.css','navigation.css')]:
     shutil.copyfile(ROOT/src,OUT/dst)
 shutil.copyfile(ROOT/'studio-icon.svg',OUT/'mark.svg')
 build_catalog(OUT)
