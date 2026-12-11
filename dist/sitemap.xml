@@ -486,13 +486,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://delux-art-studio.vercel.app/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://delux-art-studio.vercel.app/" />
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/05.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/works/13.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/workshops/acrylic-rabbit.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://delux-art-studio.vercel.app/media/workshops/scented-candle.png</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/workshops/right-brain-abstract.png</image:loc>
@@ -502,6 +502,9 @@
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/works/03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://delux-art-studio.vercel.app/media/works/12.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/works/16.webp</image:loc>
@@ -1017,13 +1020,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://delux-art-studio.vercel.app/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://delux-art-studio.vercel.app/" />
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/05.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/works/13.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/workshops/acrylic-rabbit.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://delux-art-studio.vercel.app/media/workshops/scented-candle.png</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/workshops/right-brain-abstract.png</image:loc>
@@ -1033,6 +1036,9 @@
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/works/03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://delux-art-studio.vercel.app/media/works/12.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/works/16.webp</image:loc>

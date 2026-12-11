@@ -11,7 +11,7 @@ from delux_blog import build as build_blog
 from delux_home import journal as home_journal, contact as home_contact
 from delux_social import build as build_social
 from delux_video import build as build_video
-from delux_catalog import home_section, build as build_catalog
+from delux_catalog import featured_candle, home_section, build as build_catalog
 
 ROOT=Path(__file__).resolve().parent
 OUT=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'dist'
@@ -20,10 +20,14 @@ media={m['id']:m for m in json.loads((ROOT/'delux_media.json').read_text('utf-8-
 def photo(i, caption, cls=''):
     return studio_photo(media,i,caption,cls,context='work')
 
-hero='''<div class="hero-wrap"><section class="hero container"><div class="hero-copy"><p class="eyebrow"><span class="dash"></span> МОСКВА · КРУПСКОЙ, 5</p><h1>Мастер-классы</h1><p class="hero-lede">Сделайте свечу или напишите картину в студии. Занятия от 1 600 ₽.</p><div class="hero-actions"><a class="primary" href="catalog/index.html#products">Посмотреть цены на занятия</a></div></div>
-<figure class="hero-art"><div class="hero-crop"><img class="studio-hero-photo" src="media/05.webp" fetchpriority="high" alt="Общий деревянный стол и красные стулья в Delux Art Studio"></div></figure></section></div>'''
+hero=f'''<section class="atelier-cover"><div class="atelier-layout container">
+<div class="atelier-copy"><p class="atelier-location">МОСКВА · КРУПСКОЙ, 5</p>
+<h1>Творческие <i>мастер-классы</i></h1>
+<p class="atelier-intro">Свечи ручной работы, живопись и арт-вечеринки в мастерской Камилы Рамазановой.</p>
+<a class="atelier-cta" href="catalog/index.html#products">Выбрать занятие <span aria-hidden="true">→</span></a></div>
+{featured_candle()}</div></section>'''
 gallery=f'''<section id="gallery" class="workgallery" data-home-page="gallery/index.html"><div class="container"><div class="section-intro"><h2>Примеры работ</h2><a class="textlink" href="gallery/index.html#works">Смотреть все работы</a></div><div class="home-work-samples" data-gallery>
-{photo(3,'Картина с жемчугом')}{photo(13,'Десертная свеча')}{photo(16,'Флюид-арт')}</div></div></section>'''
+{photo(3,'Картина с жемчугом')}{photo(12,'Эпоксидная смола')}{photo(16,'Флюид-арт')}</div></div></section>'''
 studio=f'''<div class="home-features">
 <section class="home-spread studio-spread" id="studio" data-home-page="studio/index.html" aria-labelledby="home-studio-title"><div class="container spread-layout">
 <div id="album">{studio_album(media)}</div>
@@ -42,6 +46,8 @@ catalog_intro=home_section().replace('<section data-catalog','<section data-home
 main=opening+catalog_intro+gallery+studio+home_journal()+faqs+home_contact()
 (OUT/'index.html').write_text(shell('Творческие мастер-классы в Москве',main),encoding='utf-8')
 shutil.copyfile(ROOT/'delux_home.css',OUT/'home.css')
+(OUT/'media').mkdir(exist_ok=True)
+shutil.copyfile(ROOT/'media-source/atelier-light.webp',OUT/'media/atelier-light.webp')
 for src,dst in [('delux_style.css','style.css'),('delux_ui.js','ui.js'),('delux_ui.css','ui.css'),('delux_glass.css','glass.css')]:
     shutil.copyfile(ROOT/src,OUT/dst)
 shutil.copyfile(ROOT/'studio-icon.svg',OUT/'mark.svg')

@@ -131,10 +131,10 @@ def _items(fmt):
 
 # Every homepage example links to the exact workshop whose price and duration it shows.
 PICKS = {
-    'candles': ('dessert-s', 'Сделать десертную свечу'),
-    'acrylic': ('m', 'Написать картину акрилом'),
-    'intuitive-painting': ('m', 'Нарисовать картину по интуиции'),
-    'art-events': ('party', 'Устроить арт-вечеринку'),
+    'acrylic': ('m', 'Живопись акрилом'),
+    'candles': ('m', 'Ароматическая свеча'),
+    'intuitive-painting': ('m', 'Правополушарное рисование'),
+    'art-events': ('party', 'Арт-вечеринка'),
 }
 EXPLANATIONS = {
     'candles': 'Сделайте одну ароматическую свечу в баночке.',
@@ -149,17 +149,27 @@ def group_price_note(fmt, slug):
         return '<small class="group-price-note">Итоговую цену для группы уточнит студия.</small>'
     return ''
 
+def featured_candle():
+    candles = next(fmt for fmt in FORMATS if fmt.slug == 'candles')
+    slug, cover, _, price, _, duration = next(item for item in _items(candles) if item[0] == 'dessert-s')
+    return f'''<a class="atelier-feature pick-card" href="catalog/candles/{slug}/index.html">
+    <span class="atelier-object">{_view(candles,cover,'').img(eager=True)}</span>
+    <span class="atelier-caption"><span class="atelier-name">Десертная свеча</span>
+    <span class="pick-meta"><strong>{format_price(price)}</strong><span>{duration}</span></span></span>
+    <span class="atelier-open" aria-hidden="true">↗</span></a>'''
+
 def home_section():
     cards = []
-    for fmt in FORMATS:
-        slug, headline = PICKS[fmt.slug]
-        _, cover, _, price, description, duration = next(item for item in _items(fmt) if item[0] == slug)
+    for key, (slug, headline) in PICKS.items():
+        fmt = next(f for f in FORMATS if f.slug == key)
+        _, cover, _, price, _, duration = next(item for item in _items(fmt) if item[0] == slug)
+        credit = '<small class="pick-credit">Фото @li.candle</small>' if cover == SCENTED else ''
         cards.append(f'''<a class="pick-card" href="catalog/{fmt.slug}/{slug}/index.html">
-        <div class="dc-card-media">{_view(fmt,cover,'').img()}</div><div class="pick-info"><h3>{headline}</h3>
-        <p>{escape(description)}</p><div class="pick-meta"><strong>{format_price(price)}</strong><span>{duration}</span>{group_price_note(fmt,slug)}</div></div></a>''')
+        <div class="dc-card-media">{_view(fmt,cover,'').img()}{credit}</div><div class="pick-info"><h3>{headline}</h3>
+        <div class="pick-meta"><strong>{format_price(price)}</strong><span>{duration}</span>{group_price_note(fmt,slug)}</div></div></a>''')
     return f'''<section data-catalog id="formats" class="dc-section home-picks"><span id="catalog"></span><div class="dc-container">
-    <div class="pick-heading"><h2>Что вы хотите сделать?</h2></div>
-    <div class="pick-grid">{''.join(cards)}</div><a class="textlink pick-more" href="catalog/index.html#products">Все занятия и цены</a></div></section>'''
+    <div class="pick-heading"><h2>Что вы хотите сделать?</h2><a class="textlink pick-more" href="catalog/index.html#products">Все занятия и цены <span aria-hidden="true">→</span></a></div>
+    <div class="pick-grid">{''.join(cards)}</div></div></section>'''
 
 def _technique_details():
     cards=[]
@@ -393,6 +403,102 @@ CSS = """
 .dc-shop .dc-technique-note{grid-template-columns:68px minmax(0,1fr);gap:10px}}
 @media(max-width:370px){.pick-grid{grid-template-columns:1fr}.pick-card{display:grid;grid-template-columns:75px minmax(0,1fr)}.pick-card .dc-card-media{aspect-ratio:auto;height:100%}.pick-info p{margin:4px 0 6px}}
 
+/* Standalone workshop catalogue and workshop sheets. */
+.dc-shop,.dc-detail {
+  --atelier-wine: #612e38;
+  --atelier-walnut: #493129;
+  --atelier-rule: #d7c6b6;
+  --atelier-mat: #f1e9dd;
+}
+.dc-shop.dc-section { padding-top:clamp(16px,2.4vw,36px); }
+.dc-shop .shop-header {
+  padding:clamp(28px,3vw,48px) clamp(28px,4.7vw,72px); margin-bottom:clamp(28px,3.8vw,56px);
+  color:#fff9ed; border-radius:clamp(14px,2vw,26px);
+  background-color:#4d3433; background-size:cover;
+  background-image:linear-gradient(90deg,rgba(49,26,34,.97) 0%,rgba(55,31,34,.88) 43%,rgba(61,36,32,.21) 83%),url("media/responsive/05-960.webp");
+  background-position:center,center 56%;
+}
+.dc-shop .shop-header h1 { max-width:18ch; color:#fff8eb; font-size:clamp(39px,5.1vw,72px); line-height:.97; }
+.dc-shop .shop-header p { max-width:36ch; margin:14px 0 20px; color:#f4e3d3; }
+.dc-shop .shop-filter { font-size:14px; color:#fff6e8; }
+.dc-shop .shop-filter select { color:#3e2b27; background:#fff8eb; border:1px solid #e6d4bb; border-radius:8px; }
+.dc-shop .choice-grid { gap:clamp(35px,4.6vw,66px); }
+.dc-shop .choice-group,.dc-shop .dc-technique-note {
+  border:0; border-top:1px solid var(--atelier-rule); border-radius:0; background:transparent;
+}
+.dc-shop .choice-group { padding:16px 0 0; }
+.dc-shop .choice-group h2 { font-size:clamp(29px,3.2vw,45px); }
+.dc-shop .choice-group h2 a { color:var(--atelier-walnut); text-decoration:none; }
+.dc-shop .choice-group h2 a:hover { text-decoration:underline; text-decoration-thickness:1px; }
+.dc-shop .choice-group>p { max-width:55ch; margin:8px 0 16px; }
+.dc-shop .offer-choice {
+  grid-template-columns:clamp(76px,7vw,99px) minmax(0,1fr) 22px;
+  gap:clamp(12px,1.3vw,20px); padding:14px 0; border-color:#e6d9cd;
+}
+.dc-shop .choice-image {
+  display:grid; height:auto; aspect-ratio:1 / 1.05; background:var(--atelier-mat);
+  border-radius:10px; outline:1px solid #a48d7129; outline-offset:-1px;
+}
+.dc-shop .choice-image img { display:block; min-height:0; min-width:0; }
+.dc-shop .choice-text h3 { color:var(--atelier-walnut); font-size:clamp(22px,1.85vw,29px); }
+.dc-shop .choice-text p { margin:5px 0 8px; line-height:1.42; }
+.dc-shop .pick-meta strong { color:var(--atelier-wine); }
+.dc-shop .pick-meta span:not(.group-price-note),
+.dc-detail .product-meta span:not(.group-price-note) { border-left:1px solid #bfaa98; padding-left:10px; }
+.dc-shop .choice-arrow { color:var(--atelier-wine); font-size:20px; font-weight:400; }
+.dc-shop .offer-credit { font-size:12px; }
+.dc-shop .dc-techniques { margin-top:clamp(32px,5vw,70px); padding:0; }
+.dc-shop .dc-technique-grid { gap:8px clamp(32px,4.6vw,66px); }
+.dc-shop .dc-technique-note { grid-template-columns:clamp(90px,9vw,125px) minmax(0,1fr); gap:18px; padding:16px 0; }
+.dc-shop .dc-technique-sample { background:var(--atelier-mat); }
+.dc-shop .dc-technique-note h3 { color:var(--atelier-walnut); }
+.dc-detail .dc-detail-grid { gap:clamp(25px,5vw,76px); }
+.dc-detail .dc-detail-copy h1 { color:var(--atelier-walnut); line-height:1.01; text-wrap:balance; }
+.dc-detail .dc-detail-media {
+  display:block; max-height:460px; position:relative; border-radius:clamp(13px,1.7vw,22px);
+  background:var(--atelier-mat); outline:1px solid #ab947840; outline-offset:-1px;
+}
+.dc-detail .dc-product-figure figcaption { color:#735f51; font-family:var(--serif); font-style:italic; font-size:16px; }
+.dc-detail.dc-product .product-meta { column-gap:12px; }
+.dc-detail.dc-product .product-meta strong,.dc-detail .dc-detail-from { color:var(--atelier-wine); font-size:clamp(32px,3.5vw,48px); }
+.dc-detail .mobile-book-actions .telegram-book,.dc-detail .dc-cta {
+  background:var(--atelier-wine); color:#fff7ef; border-color:var(--atelier-wine);
+}
+.dc-detail .mobile-book-actions .telegram-book:hover,.dc-detail .dc-cta:hover { background:#47202b; }
+.dc-detail .mobile-book-actions .call-studio { border-color:#ad907f; color:var(--atelier-walnut); }
+.dc-detail .dc-product-notes .dc-directory-group { border:0; border-radius:0; background:transparent; padding:0; }
+.dc-detail .dc-product-notes h2 { color:var(--atelier-walnut); margin-bottom:14px; }
+.dc-detail .dc-directory-group li { border-top:1px solid var(--atelier-rule); }
+.dc-detail .dc-price-board { border-block:1px solid var(--atelier-rule); margin:clamp(23px,3.6vw,52px) 0; }
+.dc-detail .dc-price-board summary { padding:14px 1px; color:var(--atelier-walnut); text-decoration:none; }
+.dc-detail .dc-price-board summary:hover { text-decoration:underline; }
+.dc-detail .dc-offer-title span { white-space:nowrap; color:var(--atelier-wine); }
+.dc-shop :is(a,select):focus-visible,.dc-detail :is(a,summary):focus-visible { outline:2px solid #91562f; outline-offset:3px; }
+@media(max-width:640px) {
+  .dc-shop.dc-section { padding-top:10px; }
+  .dc-shop .shop-header { padding:17px; margin-bottom:21px; background-position:center,61% center; }
+  .dc-shop .shop-header h1 { font-size:clamp(35px,9vw,48px); }
+  .dc-shop .shop-header p { max-width:32ch; margin:7px 0 10px; font-size:15px; }
+  .dc-shop .shop-filter { gap:6px 10px; }
+  .dc-shop .shop-filter select { min-width:0; min-height:44px; font-size:16px; }
+  .dc-shop .choice-group { padding-top:12px; }
+  .dc-shop .offer-choice { grid-template-columns:clamp(64px,18vw,82px) minmax(0,1fr) 12px; gap:9px; padding:12px 0; }
+  .dc-shop .choice-arrow { font-size:15px; }
+  .dc-shop .choice-text h3 { font-size:22px; }
+  .dc-shop .dc-technique-note { grid-template-columns:76px minmax(0,1fr); gap:13px; }
+  .dc-detail { padding-top:12px; }
+  .dc-detail .dc-crumbs { margin-bottom:12px; }
+  .dc-detail .dc-detail-grid { gap:12px; }
+  .dc-detail.dc-product .product-meta { margin:4px 0 0; }
+  .dc-detail.dc-product .mobile-book-actions { gap:8px; }
+  .dc-detail.dc-product .mobile-book-actions a { padding-inline:13px; }
+}
+@media(max-width:360px) {
+  .dc-shop .shop-header { padding:13px 15px; margin-bottom:15px; }
+  .dc-shop .choice-group { padding-top:9px; }
+  .dc-shop .choice-group>p { margin:5px 0 9px; }
+  .dc-shop .offer-choice { padding:10px 0; }
+}
 """
 
 
