@@ -51,7 +51,8 @@ shutil.copyfile(ROOT/'delux_home.css',OUT/'home.css')
 (OUT/'media').mkdir(exist_ok=True)
 shutil.copyfile(ROOT/'media-source/atelier-daylight.webp',OUT/'media/atelier-daylight.webp')
 for src,dst in [('delux_style.css','style.css'),('delux_ui.js','ui.js'),('delux_ui.css','ui.css'),('delux_glass.css','glass.css'),
-                ('delux_editorial.css','editorial.css'),('delux_navigation.css','navigation.css')]:
+                ('delux_editorial.css','editorial.css'),('delux_navigation.css','navigation.css'),
+                ('delux_collection.css','collection.css'),('delux_categories.css','categories.css'),('delux_product.css','product.css')]:
     shutil.copyfile(ROOT/src,OUT/dst)
 shutil.copyfile(ROOT/'studio-icon.svg',OUT/'mark.svg')
 build_catalog(OUT)

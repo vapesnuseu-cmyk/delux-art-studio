@@ -15,4 +15,4 @@ def contact():
     return f'''<section id="contacts" class="home-contact" data-home-page="contacts/index.html" aria-labelledby="contact-title">
       <div class="container home-contact-inner"><div class="home-contact-address"><h2 id="contact-title">Контакты</h2><address>{ADDRESS}</address></div>
       <div class="home-contact-actions"><a href="tel:+79994779993">+7 999 477-99-93</a>
-      <a class="textlink" href="contacts/index.html">Контакты и карта <span aria-hidden="true">↗</span></a></div></div></section>'''
+      <a class="textlink" href="contacts/index.html#map">Контакты и карта <span aria-hidden="true">↗</span></a></div></div></section>'''

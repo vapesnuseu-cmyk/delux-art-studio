@@ -1,6 +1,6 @@
 """Primary studio pages. The supplied photo library and studio biography are shared with the home page."""
 from html import escape
-from urllib.parse import quote
+from urllib.parse import urlencode
 
 from delux_common import shell
 from delux_channels import links as social_links, booking_actions
@@ -83,12 +83,19 @@ def gallery(media):
     <section id="album" class="album-section"><div class="container sub-section"><p class="eyebrow"><span class="dash"></span> ЗА КАДРОМ</p><div class="section-intro"><h2>Альбом <i>мастерской</i></h2><p>Зал, свет и небольшие детали, которые создают настроение в студии.</p></div><div class="archive-grid room-archive" data-gallery>{rooms}</div></div></section>'''
 
 def contacts(media):
-    route='https://yandex.ru/maps/?text='+quote(ADDRESS)
+    route = 'https://yandex.ru/maps/213/moscow/house/Z04YcwVnQUIBQFtvfXp5cH5qYQ==/'
+    point = '37.527876,55.681295'
+    widget = 'https://yandex.ru/map-widget/v1/?' + urlencode({
+        'll': point, 'mode': 'whatshere', 'whatshere[point]': point,
+        'whatshere[zoom]': '17', 'z': '17', 'lang': 'ru_RU',
+    })
     return f'''<div class="container contact-page">{crumbs('Контакты')}<header class="journal-mast" id="booking"><h1>Запись в студию</h1>
     <p class="journal-lede">Назовите Камиле занятие и удобный день. Она подскажет свободное время и подтвердит запись.</p>
     {booking_actions()}<p class="booking-number">+7 999 477-99-93</p></header>
-    <section class="contact-info"><div><h2>Как нас найти</h2><address>{ADDRESS}</address>
-    <a class="textlink" href="{route}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a></div>
+    <section class="contact-info"><div id="map"><h2>Как нас найти</h2><address>{ADDRESS}</address>
+    <a class="textlink" href="{route}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>
+    <iframe data-yandex-map class="studio-location-map" title="Яндекс Карты — Москва, улица Крупской, 5" loading="lazy"
+      width="560" height="340" referrerpolicy="strict-origin-when-cross-origin" src="{escape(widget,quote=True)}"></iframe></div>
     <div id="social"><h2>Соцсети студии</h2>{social_links(exclude=('Telegram',))}</div></section>
     <button type="button" class="textlink form-trigger booking-demo" data-inquiry>Посмотреть пример формы записи</button></div>'''
 

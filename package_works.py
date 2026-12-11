@@ -1,4 +1,4 @@
-"""Rebuild the public PNG kit with the individual paintings and their source notes."""
+"""Build the visitor download from the finished transparent PNG files."""
 from pathlib import Path
 import hashlib
 import json
@@ -10,8 +10,7 @@ source=root/'work-cutouts'
 def build(out=None):
     dest=Path(out) if out else root/'dist/media/works/Delux-Art-Transparent-Works.zip'
     dest.parent.mkdir(parents=True,exist_ok=True)
-    paths=[source/'README.md',source/'sources.json',source/'frames.json',
-           *sorted(source.glob('*.png')),*sorted(source.glob('*.prompt.txt'))]
+    paths=sorted(source.glob('*.png'))
     frames=json.loads((source/'frames.json').read_text('utf-8-sig'))['items']
     if len(frames)!=11:raise ValueError('Expected eleven framed artworks')
     for item in frames:

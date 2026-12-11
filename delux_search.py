@@ -122,6 +122,8 @@ def compile_page(route,lang,out,src,routes,d,diary):
             h=doc.body.find('h1');h.clear();h.append('Studio ');i=doc.new_tag('i');i.string='journal';h.append(i)
         book=doc.select_one('.mast-inner .book')
         book.string='Book';book['aria-label']='Contact the studio to book'
+        for iframe in doc.select('iframe[data-yandex-map]'):
+            iframe['src'] = iframe['src'].replace('lang=ru_RU', 'lang=en_RU')
     for action in doc.select('a[data-booking-workshop]'):
         workshop = action['data-booking-workshop']
         if lang == 'en':

@@ -186,72 +186,95 @@ def catalog_page():
     for fmt in FORMATS:
         rows=[]
         for slug, cover, title, price, description, duration in _items(fmt):
-            photo=_view(fmt,cover,'../').img()
-            rows.append(f'''<li><a class="offer-choice" href="{fmt.slug}/{slug}/index.html">
-            <div class="choice-image">{photo}</div><div class="choice-text"><h3>{escape(_PRODUCT_HEADINGS[fmt.slug,slug])}</h3><p>{escape(description)}</p>
-            <div class="pick-meta"><strong>{format_price(price)}</strong><span>{duration or DURATION_ON_REQUEST}</span>{group_price_note(fmt,slug)}</div></div>
-            <span class="choice-arrow" aria-hidden="true">↗</span></a></li>''')
-        credit = f'<small class="offer-credit">{SCENTED_CREDIT}</small>' if fmt.cover == SCENTED else ''
-        groups.append(f'''<section data-category="{FORMAT_FILTERS[fmt.slug]}" class="choice-group">
-        <h2><a href="{fmt.slug}/index.html">{fmt.title}</a></h2><p>{EXPLANATIONS[fmt.slug]}</p>
-        <ul>{''.join(rows)}</ul>{credit}</section>''')
+            photo=_view(fmt,cover,'../').img(eager=(fmt.slug=='candles' and slug=='dessert-s'))
+            credit='<small class="pick-credit">Фото @li.candle</small>' if cover==SCENTED else ''
+            rows.append(f'''<li class="collection-piece">
+            <a class="offer-choice" href="{fmt.slug}/{slug}/index.html">
+            <div class="choice-image piece-{fmt.slug}-{slug}">{photo}{credit}</div>
+            <div class="choice-text"><h3>{escape(_PRODUCT_HEADINGS[fmt.slug,slug])}</h3>
+            <div class="pick-meta"><strong>{format_price(price)}</strong><span>{duration or DURATION_ON_REQUEST}</span></div></div></a>
+            {group_price_note(fmt,slug)}
+            <a class="choice-book" data-booking-workshop="{escape(title,quote=True)}" href="{escape(urls['tg-contact'],quote=True)}">Записаться в Telegram <span aria-hidden="true">↗</span></a>
+            <p class="piece-outcome">{escape(description)}</p></li>''')
+        groups.append(f'''<section data-category="{FORMAT_FILTERS[fmt.slug]}" class="choice-group" aria-labelledby="formats-{fmt.slug}">
+        <h2 id="formats-{fmt.slug}"><a href="{fmt.slug}/index.html">{fmt.title} <span aria-hidden="true">↗</span></a></h2>
+        <ul>{''.join(rows)}</ul></section>''')
     options=''.join(f'<option data-filter="{key}" value="{key}">{name}</option>' for key,name in CATEGORIES.items())
     return f'''<div id="formats" class="dc-section dc-shop" data-catalog><div class="dc-container" id="catalog">
-    <header id="products" class="shop-header"><h1>Мастер-классы в Москве</h1>
-    <p>Выберите занятие в мастерской на улице Крупской, 5.</p>
+    <header id="products" class="shop-header"><h1>Мастер-классы <i>в Москве</i></h1>
     <label class="shop-filter" hidden>Вид занятия <select data-offer-filter>{options}</select></label></header>
     <div class="choice-grid" data-result-section>{''.join(groups)}</div>{_technique_details()}</div></div>'''
 
 def detail(f):
-    view = _view(f, f.cover, '../../')
-    cover = view.link(f'Открыть оригинал фотографии «{f.title}»', 'dc-detail-media', eager=True, show_label=True) if view.cutout or view.native_crop else f'<div class="dc-detail-media">{view.img(eager=True)}</div>'
-    if f.cover == SCENTED:
-        cover=f'<figure class="dc-product-figure" data-gallery>{cover}<figcaption>{SCENTED_CREDIT}</figcaption></figure>'
+    introductions = {
+        'candles': 'Залейте ароматическую свечу в баночке. Выберите украшения или сделайте декор в виде десерта.',
+        'acrylic': 'Напишите картину 30 × 40 см. Выберите холст на картоне или на подрамнике.',
+        'intuitive-painting': 'Нарисуйте картину на прямоугольном или квадратном холсте. Индивидуальные занятия проходят в будни.',
+        'art-events': 'Выберите творческую встречу для двоих, друзей или детей. Итоговую цену для группы уточнит студия.',
+    }
+    cover = _view(f, 6 if f.slug == 'candles' else f.cover, '../../')
+    cover_link = cover.link(f'Открыть оригинал фотографии «{f.title}»', 'collection-image', eager=True, show_label=False)
     rows = []
     for slug, _, title, price, description, duration in _items(f):
-        meta = f'<span class="dc-duration">{duration}</span>' if duration else ''
-        rows.append(f'''<li class="dc-offer"><a class="dc-offer-link" href="{slug}/index.html"><div class="dc-offer-title"><h3>{escape(_PRODUCT_HEADINGS[f.slug,slug])}</h3><span>{format_price(price)}</span></div>
-<p>{description}</p>{meta}{group_price_note(f,slug)}<span class="dc-view">Подробнее о занятии</span></a></li>''')
-    boards = "".join(
-        f'<a href="../../media/{i:02}.webp"><img loading="lazy" decoding="async" src="../../media/{i:02}.webp" alt="Прайс студии — {f.title}, лист {n+1}"></a>'
-        for n,i in enumerate(f.boards))
-    return f'''<section class="dc-detail dc-container">
-<nav class="dc-crumbs" aria-label="Навигация по каталогу"><a href="../../index.html">Главная</a>
-<span aria-hidden="true">/</span><a href="../index.html">Мастер-классы</a></nav>
-<div class="dc-detail-grid">{cover}
-<div class="dc-detail-copy"><h1>{escape(_FORMAT_HEADINGS.get(f.slug,f.title))}</h1>
-<p class="dc-summary">{f.intro}</p><p class="dc-detail-from">от {format_price(f.minimum)}</p>
-<a class="dc-cta" href="#variants">Сравнить варианты</a></div></div>
-<div class="dc-offer-group" id="variants"><div><h2>Варианты участия</h2></div>
-<ul class="dc-offers">{''.join(rows)}</ul></div>
-<details class="dc-price-board"><summary>Посмотреть оригинальный прайс</summary><div>{boards}</div></details>
-<a class="dc-back" href="../index.html">Все мастер-классы</a></section>'''
+        rows.append(f'''<li><a class="dc-offer-link collection-option" href="{slug}/index.html">
+        <h3>{escape(title)}</h3><p>{escape(description)}</p>
+        <div class="collection-rate"><strong>{format_price(price)}</strong><small>{duration or DURATION_ON_REQUEST}</small></div>
+        <span class="collection-arrow" aria-hidden="true">→</span></a></li>''')
+    boards = ''.join(
+        f'<a href="../../media/{i:02}.webp" data-lightbox><img loading="lazy" decoding="async" src="../../media/{i:02}.webp" '
+        f'width="{MEDIA[i]["width"]}" height="{MEDIA[i]["height"]}" alt="{escape(MEDIA[i]["alt"],quote=True)}"></a>'
+        for i in f.boards)
+    return f'''<article class="workshop-collection collection-{f.slug} dc-container">
+    <nav class="collection-breadcrumbs" aria-label="Навигация по каталогу"><a href="../../index.html">Главная</a>
+    <span aria-hidden="true">/</span><a href="../index.html#products">Мастер-классы</a></nav>
+    <header class="collection-cover"><h1>{escape(f.title)}</h1>
+    <div class="collection-lead"><p class="collection-start">от {format_price(f.minimum)}</p>
+    <p class="collection-intro">{introductions[f.slug]}</p>
+    <a class="collection-jump" href="#variants">Выбрать занятие <span aria-hidden="true">↓</span></a></div>
+    <figure class="collection-plate" data-gallery>{cover_link}</figure></header>
+    <section class="collection-options" id="variants" aria-labelledby="variant-heading">
+    <h2 id="variant-heading">Варианты и запись</h2><ul>{''.join(rows)}</ul></section>
+    <details class="dc-price-board collection-board"><summary>Посмотреть оригинальный прайс</summary><div data-gallery>{boards}</div></details>
+    </article>'''
 
 
 def product(f, item):
     slug, photo, title, price, desc, duration = item
-    title = escape(title)
     view = _view(f, photo, '../../../')
-    cover = view.link(f'Открыть оригинал фотографии «{item[2]}»', 'dc-detail-media', eager=True, show_label=True)
-    caption = SCENTED_CREDIT if photo == SCENTED else ('Пример работы в этой технике' if view.native_crop else 'Из коллекции студии')
-    duration_markup = f'<span>{duration or DURATION_ON_REQUEST}</span>'
+    media_style = 'print'
+    caption = 'Пример работы в этой технике'
+    if photo == SCENTED:
+        caption = SCENTED_CREDIT
+    elif f.category == 'events':
+        media_style, caption = 'room', 'Мастерская Delux Art Studio'
+    elif view.cutout:
+        media_style, caption = 'still-life', 'Из коллекции студии'
+    cover = view.link(f'Открыть оригинал фотографии «{title}»', 'dc-detail-media', eager=True, show_label=False)
     boards = "".join(
         f'<figure><a href="../../../media/{i:02}.webp" data-lightbox><img loading="lazy" decoding="async" src="../../../media/{i:02}.webp" alt="{escape(MEDIA[i]["alt"])}"></a></figure>'
         for i in f.boards)
-    siblings = "".join(
-        f'<li><a href="../{other}/index.html"><span>{name}</span><strong>{format_price(cost)}</strong></a></li>'
-        for other, _, name, cost, _, _ in _items(f) if other != slug)
-    return f'''<article class="dc-detail dc-container dc-product">
+    related = []
+    for other, other_photo, _, cost, _, other_duration in _items(f):
+        if other == slug:
+            continue
+        picture = ''
+        if other_photo != photo:
+            picture = f'<span class="related-work-image" aria-hidden="true">{_view(f, other_photo, "../../../").img()}</span>'
+        related.append(f'''<li><a href="../{other}/index.html">{picture}<span class="related-work-copy">
+        <span class="related-work-title">{escape(_PRODUCT_HEADINGS[f.slug,other])}</span>
+        <span class="related-work-duration">{escape(other_duration or DURATION_ON_REQUEST)}</span></span>
+        <strong>{format_price(cost)}</strong></a></li>''')
+    return f'''<article class="dc-detail dc-container dc-product atelier-workshop" data-work-media="{media_style}">
 <nav class="dc-crumbs" aria-label="Навигация по каталогу"><a href="../../index.html#products">Каталог</a>
 <span aria-hidden="true">/</span><a href="../index.html">{f.title}</a></nav>
-<div class="dc-detail-grid"><figure class="dc-product-figure" data-gallery>{cover}<figcaption>{caption}</figcaption></figure>
-<div class="dc-detail-copy"><h1>{escape(_PRODUCT_HEADINGS[f.slug,slug])}</h1>
+<div class="dc-detail-grid workshop-spread"><div class="dc-detail-copy"><h1>{escape(_PRODUCT_HEADINGS[f.slug,slug])}</h1>
 <p class="dc-summary">{escape(desc)}</p>
-<div class="product-meta"><strong>{format_price(price)}</strong>{duration_markup}{group_price_note(f,slug)}</div>
-<section class="workshop-booking" id="booking" aria-label="Запись на занятие">{booking_actions(item[2])}</section></div></div>
-<details class="dc-price-board"><summary>Посмотреть оригинальный прайс</summary><div class="dc-product-boards" data-gallery>{boards}</div></details><div class="dc-product-notes">
-<section class="dc-directory-group"><h2>Другие занятия</h2><ul>{siblings}</ul>
-<a class="dc-back" href="../../index.html#products">Полный каталог</a></section></div></article>'''
+<div class="product-meta"><strong>{format_price(price)}</strong><span>{escape(duration or DURATION_ON_REQUEST)}</span>{group_price_note(f,slug)}</div>
+<section class="workshop-booking" id="booking" aria-label="Запись на занятие">{booking_actions(title)}</section></div>
+<figure class="dc-product-figure" data-gallery>{cover}<figcaption>{caption}</figcaption></figure></div>
+<details class="dc-price-board"><summary>Посмотреть оригинальный прайс</summary><div class="dc-product-boards" data-gallery>{boards}</div></details>
+<div class="dc-product-notes"><section class="dc-directory-group"><div class="related-work-heading"><h2>Другие занятия</h2>
+<a class="dc-back" href="../../index.html#products">Полный каталог</a></div><ul>{''.join(related)}</ul></section></div></article>'''
 
 
 CSS = """

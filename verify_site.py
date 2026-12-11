@@ -90,10 +90,21 @@ def verify(root):
             assert len(doc.select('#works .archive-grid figure'))==22,url
         if ru=='/catalog/':
             assert len(doc.select('a.offer-choice'))==12,url
+            for listing in doc.select('.collection-piece'):
+                detail=docs[listing.select_one('.offer-choice')['href']]
+                book=listing.select_one('a.choice-book')
+                assert book['href']==detail.select_one('#booking .telegram-book')['href'],url
+                assert listing.select_one('.pick-meta strong').get_text()==detail.select_one('.product-meta strong').get_text(),url
             filters={el['data-filter'] for el in doc.select('[data-offer-filter] [data-filter]')}
             assert {'oil','acrylic','texture','pearl','resin','fluid','intuitive','candles','events'}<=filters,url
-        if ru in ('/catalog/candles/','/catalog/candles/m/'):
+        if ru in ('/catalog/','/catalog/candles/m/'):
             assert doc.select_one('img[src="/media/workshops/scented-candle.png"]') and '@li.candle' in doc.main.get_text(),url
+        if ru=='/catalog/candles/':
+            assert doc.select_one('img[src="/media/works/06.webp"]'),url
+        if ru=='/contacts/':
+            frame=doc.select_one('#map iframe[data-yandex-map][title]')
+            assert frame and urlsplit(frame['src']).path=='/map-widget/v1/',url
+            assert parse_qs(urlsplit(frame['src']).query)['lang']==[lang+'_RU'],url
         if ru=='/catalog/candles/dessert-s/':
             assert doc.select_one('img[src="/media/works/13.webp"]'),url
         if ru in ('/catalog/acrylic/','/catalog/acrylic/m/','/catalog/acrylic/l/'):

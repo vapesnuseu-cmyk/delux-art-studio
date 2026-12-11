@@ -1,0 +1,85 @@
+/* Workshop pieces are displayed at the same scale within each collection. */
+.dc-shop.dc-section {
+  --collection-wine:#502a36;--collection-rule:#dacdbd;--collection-paper:#fbf7f0;
+  padding-block:clamp(25px,4vw,60px) clamp(40px,6vw,88px);background:var(--collection-paper);
+}
+.dc-shop .shop-header {
+  display:flex;align-items:end;justify-content:space-between;gap:14px 36px;
+  margin:0;padding:0 0 clamp(16px,2.4vw,34px);border:0;border-bottom:1px solid var(--collection-rule);
+  border-radius:0;background:transparent;box-shadow:none;
+}
+.dc-shop .shop-header h1 {
+  max-width:none;color:#40282e;
+  font:500 clamp(43px,5.9vw,88px)/.98 var(--serif);letter-spacing:-.05em;
+}
+.dc-shop .shop-header h1 i {color:#946453;white-space:nowrap}
+.dc-shop .shop-filter {display:flex;align-items:center;gap:9px;color:#624e47;font:500 14px/1.3 "Segoe UI",sans-serif}
+.dc-shop .shop-filter[hidden] {display:none}
+.dc-shop .shop-filter select {min-height:44px;max-width:100%;padding:7px 10px;color:#452935;border:1px solid #c5b29f;
+  border-radius:7px;background:#fffbf5;font:500 15px/1.2 "Segoe UI",sans-serif;cursor:pointer}
+.dc-shop .choice-grid {display:block}
+.dc-shop .choice-group {margin:0;padding:clamp(21px,2.8vw,42px) 0 0;border:0}
+.dc-shop .choice-group + .choice-group {margin-top:clamp(24px,3.8vw,56px);border-top:1px solid var(--collection-rule)}
+.dc-shop .choice-group h2 {margin:0 0 clamp(13px,1.8vw,25px);font:500 clamp(29px,3.1vw,48px)/1.06 var(--serif);letter-spacing:-.038em}
+.dc-shop .choice-group h2 a {color:#4b3036}
+.dc-shop .choice-group h2 span {font:400 .52em/1 Georgia,serif;color:#896d60}
+.dc-shop .choice-group ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(19px,2.3vw,34px);margin:0}
+.dc-shop .collection-piece {min-width:0}
+.dc-shop .offer-choice {display:block;padding:0;border:0}
+.dc-shop .choice-image {
+  position:relative;display:block;width:100%;height:auto;aspect-ratio:1.55;overflow:hidden;
+  border:0;border-radius:12px;outline:0;background:linear-gradient(125deg,#ede9dd,#ded5c5)
+}
+.dc-shop .choice-image img {position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;object-fit:contain}
+.dc-shop .choice-image img.dc-native-art {object-fit:scale-down;padding:6%;filter:drop-shadow(3px 4px 3px #4e322c45)}
+.dc-shop .piece-candles-m img {object-fit:cover;padding:0;object-position:50% 49%;filter:none}
+.dc-shop .piece-candles-dessert-s {background:#ddc8ad url("media/atelier-daylight.webp") center 54% / cover}
+.dc-shop .piece-candles-dessert-m {background:#d4afa2 url("media/atelier-light.webp") center 59% / cover}
+.dc-shop .piece-candles-dessert-s img,.dc-shop .piece-candles-dessert-m img {
+  width:67%;height:83%;left:17%;top:12%;filter:drop-shadow(1px 5px 3px #5435213d)
+}
+.dc-shop .choice-group[data-category~="intuitive"] .choice-image {background:linear-gradient(130deg,#efe8db,#d4d7c7)}
+.dc-shop .choice-group[data-category="events"] .choice-image img {object-fit:cover;object-position:50% 56%}
+.dc-shop .choice-text {padding:12px 0 0}
+.dc-shop .choice-text h3 {margin:0;color:#452b32;font:500 clamp(23px,2.05vw,34px)/1.07 var(--serif);letter-spacing:-.025em;overflow-wrap:anywhere}
+.dc-shop .choice-text .pick-meta {margin:7px 0 0;gap:3px 11px;align-items:baseline;color:#66534c}
+.dc-shop .choice-text .pick-meta strong {font:650 clamp(16px,1.2vw,20px)/1.35 "Segoe UI",sans-serif;color:var(--collection-wine)}
+.dc-shop .choice-text .pick-meta span {font-size:14px}
+.dc-shop .choice-book,.dc-shop .dc-technique-note .textlink {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+  margin-top:9px;padding:8px 15px;border:1px solid #7d545c;border-radius:7px;
+  color:#542c37;background:#fffaf4;font:600 14px/1.25 "Segoe UI",sans-serif;text-align:center;text-decoration:none;
+}
+.dc-shop .choice-book:hover,.dc-shop .choice-book:focus-visible,
+.dc-shop .dc-technique-note .textlink:hover,.dc-shop .dc-technique-note .textlink:focus-visible {background:#542c37;color:#fff9ef}
+.dc-shop .piece-outcome {max-width:39ch;color:#695a52;margin:10px 0 0;font:400 15px/1.42 "Segoe UI",sans-serif}
+.dc-shop .dc-techniques {border-top:1px solid var(--collection-rule);padding-top:clamp(23px,3vw,44px)}
+.dc-shop .dc-techniques h2 {color:#4b3036}
+.dc-shop .dc-technique-grid {align-items:stretch}
+.dc-shop .dc-technique-note {align-items:center}
+@media(max-width:850px) {
+  .dc-shop .choice-group ul {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dc-shop .shop-header {align-items:start;flex-direction:column}
+}
+@media(max-width:640px) {
+  .dc-shop.dc-section {padding-top:17px}
+  .dc-shop .shop-header {gap:10px;padding:0 0 12px}
+  .dc-shop .shop-header h1 {font-size:clamp(38px,9vw,56px)}
+  .dc-shop .shop-filter {gap:8px;font-size:13px}
+  .dc-shop .shop-filter select {min-width:0;width:min(204px,57vw);font-size:16px}
+  .dc-shop .choice-group {padding-top:15px}
+  .dc-shop .choice-group h2 {font-size:clamp(26px,6.6vw,34px);margin-bottom:12px}
+  .dc-shop .choice-group ul {gap:25px 12px}
+  .dc-shop .choice-image {aspect-ratio:1.24;border-radius:8px}
+  .dc-shop .choice-text {padding-top:8px}
+  .dc-shop .choice-text h3 {font-size:clamp(21px,5.1vw,26px)}
+  .dc-shop .choice-text .pick-meta {margin-top:5px;gap:1px 5px}
+  .dc-shop .choice-text .pick-meta strong {font-size:15px}
+  .dc-shop .choice-text .pick-meta span {font-size:12px;padding-left:5px}
+  .dc-shop .choice-book {gap:5px;width:100%;margin-top:7px;padding:7px 5px;font-size:13px}
+  .dc-shop .piece-outcome {font-size:13px;line-height:1.36;margin-top:8px}
+  .dc-shop .dc-technique-note {grid-template-columns:minmax(70px,28%) minmax(0,1fr);gap:12px}
+}
+@media(max-width:360px) {
+  .dc-shop .choice-book span[aria-hidden] {display:none}
+}

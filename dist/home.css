@@ -38,6 +38,11 @@
 .studio-channels a:hover,.studio-channels a:focus-visible {background:#fff;text-decoration:underline;text-underline-offset:.2em}
 .contact-page {padding-bottom:clamp(40px,7vw,80px)}
 .contact-page .contact-info h2 {font:500 clamp(28px,3.4vw,42px)/1.12 var(--serif);margin:0 0 16px}
+.contact-page #map {min-width:0;scroll-margin-top:calc(var(--mast-height,74px) + 12px)}
+.contact-page .studio-location-map {
+  display:block;width:100%;height:clamp(245px,29vw,350px);margin-top:14px;
+  border:1px solid #d5c6b8;border-radius:12px;background:#f1e9df;
+}
 .contact-page #social {scroll-margin-top:100px}
 .reel-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0;margin:0}
 .reel-links li {border-bottom:1px solid var(--line)}
