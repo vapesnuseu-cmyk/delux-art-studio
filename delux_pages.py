@@ -3,7 +3,7 @@ from html import escape
 from urllib.parse import quote
 
 from delux_common import shell
-from delux_channels import links as social_links
+from delux_channels import links as social_links, booking_actions
 from delux_works import COLLECTIONS, SUPPLIED_PAINTINGS, frames, frame_for, photo_for, supplied_photo
 from delux_profile import detail as founder_profile
 
@@ -84,12 +84,13 @@ def gallery(media):
 
 def contacts(media):
     route='https://yandex.ru/maps/?text='+quote(ADDRESS)
-    return f'''<div class="container contact-page">{crumbs('Контакты')}<header class="journal-mast"><h1>Контакты</h1>
-    <p class="journal-lede">Позвоните или напишите Камиле, чтобы выбрать мастер-класс и узнать свободные даты.</p></header>
+    return f'''<div class="container contact-page">{crumbs('Контакты')}<header class="journal-mast" id="booking"><h1>Запись в студию</h1>
+    <p class="journal-lede">Назовите Камиле занятие и удобный день. Она подскажет свободное время и подтвердит запись.</p>
+    {booking_actions()}<p class="booking-number">+7 999 477-99-93</p></header>
     <section class="contact-info"><div><h2>Как нас найти</h2><address>{ADDRESS}</address>
     <a class="textlink" href="{route}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a></div>
-    <div><h2>Связаться со студией</h2><a class="contact-phone" href="tel:+79994779993">+7 999 477-99-93</a>
-    <div id="social">{social_links()}</div></div></section></div>'''
+    <div id="social"><h2>Соцсети студии</h2>{social_links(exclude=('Telegram',))}</div></section>
+    <button type="button" class="textlink form-trigger booking-demo" data-inquiry>Посмотреть пример формы записи</button></div>'''
 
 def build(out,media):
     for slug,title,content in [('studio','О студии',studio(media)),('kamila','Об основательнице',kamila(media)),('gallery','Галерея работ и мастерской',gallery(media)),('contacts','Контакты',contacts(media))]:

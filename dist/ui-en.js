@@ -168,18 +168,15 @@
       dialog.className = 'delux-dialog delux-inquiry delux-booking'
       dialog.innerHTML = closeButton() + `
         <p class="delux-dialog-label">Delux Art Studio</p>
-        <h2 id="delux-dialog-title">Workshop enquiry</h2>
-        <p class="booking-preview" id="booking-note">This is a form preview. Your details are not sent or saved. To book, <a href="tel:+79994779993">call the studio</a>.</p>
+        <h2 id="delux-dialog-title">Booking form preview</h2>
+        <p class="booking-preview" id="booking-note">This is a preview. To book, message the studio on Telegram or call.</p>
         <form method="dialog" autocomplete="off" aria-describedby="booking-note">
           <label>Name<input id="booking-person" type="text" maxlength="100" placeholder="Your name"></label>
           <label>Phone<input type="tel" inputmode="tel" maxlength="30" placeholder="+7 999 000-00-00"></label>
           <label class="booking-wide">Workshop<select id="booking-workshop"><option value="">Choose a workshop</option></select></label>
           <label class="booking-wide">Preferred date <small>optional</small><input type="date"></label>
           <button type="button" class="booking-send booking-wide" disabled>Send enquiry</button>
-        </form>
-        <div class="booking-contacts"><p>To book, contact Kamila Ramazanova, the studio founder.</p>
-          <a href="tel:+79994779993">+7 999 477-99-93</a>
-          <a href="https://www.instagram.com/delux_art_studio/" target="_blank" rel="noopener noreferrer">@delux_art_studio</a></div>`
+        </form>`
       const selected = trigger.dataset.inquiry?.trim() || document.querySelector('.dc-detail .dc-detail-copy h1')?.textContent.trim()
       const select = dialog.querySelector('#booking-workshop')
       for (const [category, products] of Object.entries(offerings)) {

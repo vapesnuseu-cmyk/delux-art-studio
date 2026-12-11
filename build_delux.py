@@ -20,7 +20,7 @@ media={m['id']:m for m in json.loads((ROOT/'delux_media.json').read_text('utf-8-
 def photo(i, caption, cls=''):
     return studio_photo(media,i,caption,cls,context='work')
 
-hero='''<div class="hero-wrap"><section class="hero container"><div class="hero-copy"><p class="eyebrow"><span class="dash"></span> МОСКВА · УЛИЦА КРУПСКОЙ, 5</p><h1>Творческие<br><i>мастер-классы</i></h1><p class="hero-lede">Сделайте десертную свечу за 1 600 ₽ или напишите картину акрилом от 2 000 ₽. Мы встречаемся за общим столом в мастерской.</p><div class="hero-actions"><a class="primary" href="catalog/index.html#products">Посмотреть цены на занятия</a></div></div>
+hero='''<div class="hero-wrap"><section class="hero container"><div class="hero-copy"><p class="eyebrow"><span class="dash"></span> МОСКВА · КРУПСКОЙ, 5</p><h1>Мастер-классы</h1><p class="hero-lede">Сделайте свечу или напишите картину в студии. Занятия от 1 600 ₽.</p><div class="hero-actions"><a class="primary" href="catalog/index.html#products">Посмотреть цены на занятия</a></div></div>
 <figure class="hero-art"><div class="hero-crop"><img class="studio-hero-photo" src="media/05.webp" fetchpriority="high" alt="Общий деревянный стол и красные стулья в Delux Art Studio"></div></figure></section></div>'''
 gallery=f'''<section id="gallery" class="workgallery" data-home-page="gallery/index.html"><div class="container"><div class="section-intro"><h2>Примеры работ</h2><a class="textlink" href="gallery/index.html#works">Смотреть все работы</a></div><div class="home-work-samples" data-gallery>
 {photo(3,'Картина с жемчугом')}{photo(13,'Десертная свеча')}{photo(16,'Флюид-арт')}</div></div></section>'''

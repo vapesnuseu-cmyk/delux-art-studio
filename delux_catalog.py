@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 from pathlib import Path
 from html import escape
+from delux_channels import booking_actions
+from delux_channels import urls
 from delux_works import MEDIA, SUPPLIED_PAINTINGS, supplied_photo, supplied_image, photo_for, build_assets
 
 ABSTRACT = supplied_image('right-brain-abstract')
@@ -27,31 +29,31 @@ FORMATS = (
     Format("candles", "Ароматические свечи", "candles", SCENTED, SCENTED[1],
            "Сделайте ароматическую свечу в баночке. Для десертной свечи можно выбрать лаконичный декор или любые украшения.",
            "1 600", (20,), (
-               ("Свечи M", "2 000", "Одна аромасвеча в баночке, любые украшения.", "1,5 часа"),
-               ("Десертные свечи S", "1 600", "Одна аромасвеча в баночке, минимум украшений.", "1,5 часа"),
-               ("Десертные свечи M", "2 300", "Одна аромасвеча в баночке, любые украшения.", "2 часа"),
+               ("Свечи M", "2 000", "Сделайте одну ароматическую свечу в баночке и украсьте её по своему вкусу.", "1,5 часа"),
+               ("Десертные свечи S", "1 600", "Сделайте ароматическую свечу-десерт в баночке с простым декором.", "1,5 часа"),
+               ("Десертные свечи M", "2 300", "Оформите одну свечу в баночке как десерт и выберите любые украшения.", "2 часа"),
            )),
     Format("acrylic", "Живопись акрилом", "painting", ACRYLIC, ACRYLIC[1],
            "Напишите картину акрилом на холсте 30 × 40. В формате L вы можете выбрать любой сюжет для своей работы.",
            "2 000", (21,), (
-               ("Акрил M", "2 000", "Холст на картоне 30 × 40, более сложный сюжет.", "2 часа"),
-               ("Акрил L", "2 500", "Холст на подрамнике 30 × 40, любой сюжет.", "3 часа"),
+               ("Акрил M", "2 000", "Напишите детальный сюжет акрилом на холсте 30 × 40 см на картонной основе.", "2 часа"),
+               ("Акрил L", "2 500", "Выберите свой сюжет и напишите его акрилом на холсте 30 × 40 см на подрамнике.", "3 часа"),
            )),
     Format("intuitive-painting", "Правополушарное рисование", "painting", ABSTRACT, ABSTRACT[1],
            "Для картины можно выбрать прямоугольный или квадратный холст. В будни студия также проводит индивидуальные занятия.",
            "2 000", (26,), (
-               ("Правополушарие M", "2 000", "Холст 30 × 40 на картоне.", "1,5 часа"),
-               ("Правополушарие L", "2 500", "Холст 30 × 40 или 40 × 40 на подрамнике.", "2 часа"),
-               ("Правополушарие PRO", "9 000", "Индивидуальный мастер-класс на условиях формата L. Занятие проходит в будний день.", ""),
+               ("Правополушарие M", "2 000", "Нарисуйте картину на холсте 30 × 40 см на картонной основе.", "1,5 часа"),
+               ("Правополушарие L", "2 500", "Нарисуйте картину на подрамнике. Выберите холст 30 × 40 или 40 × 40 см.", "2 часа"),
+               ("Правополушарие PRO", "9 000", "Нарисуйте картину на холсте 30 × 40 или 40 × 40 см на подрамнике. Занятие индивидуальное, в будний день.", ""),
            )),
     Format("art-events", "Арт-вечеринки", "events", 7,
            "Мастерская с общим столом и праздничными украшениями",
            "Студия принимает компании друзей, пары и детские группы. Для вечеринки, девичника и детского праздника мастерскую закрывают для вашей компании.",
            "2 700", (22,), (
-               ("Арт-вечеринка", "3 000", "Компания от 6 человек. Закрытая студия.", "3 часа"),
-               ("Свидание", "8 500", "Индивидуальный мастер-класс для пары со свечами и вином.", ""),
-               ("Девичник", "2 800", "Компания от 8 человек. Закрытая студия.", "2 часа"),
-               ("Детский праздник", "2 700", "Компания до 6 детей. Закрытая студия.", "2 часа"),
+               ("Арт-вечеринка", "3 000", "Проведите творческую вечеринку в мастерской. Студия только для вашей группы от 6 человек.", "3 часа"),
+               ("Свидание", "8 500", "Приходите вдвоём на индивидуальный творческий мастер-класс со свечами и вином.", ""),
+               ("Девичник", "2 800", "Устройте творческий девичник для компании от 8 человек. Студия будет только для вас.", "2 часа"),
+               ("Детский праздник", "2 700", "Соберите до 6 детей на творческое занятие. На время праздника студия будет только для вашей группы.", "2 часа"),
            )),
 )
 
@@ -65,15 +67,15 @@ CATEGORIES = {
 # are not present on the published workshop price boards.
 TECHNIQUES = {
     'oil': ('painting oil', 'oil-lemons',
-            'На картине маслом жёлтые лимоны выделяются среди зелёных листьев и розовых цветов. Сюжет занятия можно обсудить с мастерской.'),
+            'Напишите картину маслом. В подборке мастерской — натюрморт с лимонами.'),
     'texture': ('painting texture', 'textured-mountains',
-                'В горном пейзаже рельефные слои краски повторяют линии хребтов. Внизу видны ели и светлая река.'),
+                'Создайте картину с объёмной фактурой. На фото горы написаны рельефными мазками.'),
     'pearl': ('painting pearl', 3,
-              'В картине «Ночное небо» ряды белых бусин образуют волны на тёмно-синем холсте. Это пример картины с жемчугом.'),
+              'Украсьте картину жемчугом. На холсте «Ночное небо» ряды бусин складываются в волны.'),
     'resin': ('resin', 12,
-              'В подборке мастерской есть бирюзовое кольцо из эпоксидной смолы с волнистым краем и золотистыми блёстками.'),
+              'Создайте декоративную работу из эпоксидной смолы. На фото — бирюзовое кольцо с золотистыми блёстками.'),
     'fluid': ('fluid', 16,
-              'На синей фигурке медведя видны розовые и фиолетовые разводы. Это работа студии в технике флюид-арт.'),
+              'Покройте фигурку текучей краской. На фото видно, как цвета смешиваются на фигурке медвежонка.'),
 }
 FORMAT_FILTERS = {'acrylic':'painting acrylic', 'intuitive-painting':'painting intuitive',
                   'candles':'candles', 'art-events':'events'}
@@ -96,9 +98,9 @@ _FORMAT_HEADINGS = {
     'art-events': 'Арт-вечеринки и творческие свидания',
 }
 _PRODUCT_HEADINGS = {
-    ('candles', 'm'): 'Мастер-класс по ароматическим свечам M',
-    ('candles', 'dessert-s'): 'Мастер-класс по десертным свечам S',
-    ('candles', 'dessert-m'): 'Мастер-класс по десертным свечам M',
+    ('candles', 'm'): 'Ароматическая свеча M',
+    ('candles', 'dessert-s'): 'Десертная свеча S',
+    ('candles', 'dessert-m'): 'Десертная свеча M',
     ('acrylic', 'm'): 'Живопись акрилом M',
     ('acrylic', 'l'): 'Живопись акрилом L',
     ('intuitive-painting', 'm'): 'Правополушарное рисование M',
@@ -120,7 +122,10 @@ def _technique_photo(photo,prefix):
 
 
 def _items(fmt):
-    for (slug, cover), (title, price, desc, duration) in zip(ITEMS[fmt.slug],fmt.offers,strict=True):
+    rows = zip(ITEMS[fmt.slug], fmt.offers, strict=True)
+    if fmt.slug == 'candles':
+        rows = sorted(rows, key=lambda row: int(''.join(row[1][1].split())))
+    for (slug, cover), (title, price, desc, duration) in rows:
         yield slug, cover, title, price, desc, duration
 
 
@@ -128,16 +133,21 @@ def _items(fmt):
 PICKS = {
     'candles': ('dessert-s', 'Сделать десертную свечу'),
     'acrylic': ('m', 'Написать картину акрилом'),
-    'intuitive-painting': ('m', 'Попробовать правополушарное рисование'),
+    'intuitive-painting': ('m', 'Нарисовать картину по интуиции'),
     'art-events': ('party', 'Устроить арт-вечеринку'),
 }
 EXPLANATIONS = {
     'candles': 'Сделайте одну ароматическую свечу в баночке.',
     'acrylic': 'Напишите картину акрилом на холсте 30 × 40.',
     'intuitive-painting': 'Нарисуйте картину на холсте в технике правополушарного рисования.',
-    'art-events': 'Выберите творческую встречу для двоих или своей компании.',
+    'art-events': 'Для групп студия уточнит программу и полную стоимость при записи.',
 }
 DURATION_ON_REQUEST = 'Длительность уточняется при записи'
+
+def group_price_note(fmt, slug):
+    if fmt.slug == 'art-events' and slug != 'date':
+        return '<small class="group-price-note">Итоговую цену для группы уточнит студия.</small>'
+    return ''
 
 def home_section():
     cards = []
@@ -146,17 +156,17 @@ def home_section():
         _, cover, _, price, description, duration = next(item for item in _items(fmt) if item[0] == slug)
         cards.append(f'''<a class="pick-card" href="catalog/{fmt.slug}/{slug}/index.html">
         <div class="dc-card-media">{_view(fmt,cover,'').img()}</div><div class="pick-info"><h3>{headline}</h3>
-        <p>{escape(description)}</p><div class="pick-meta"><strong>{format_price(price)}</strong><span>{duration}</span></div></div></a>''')
+        <p>{escape(description)}</p><div class="pick-meta"><strong>{format_price(price)}</strong><span>{duration}</span>{group_price_note(fmt,slug)}</div></div></a>''')
     return f'''<section data-catalog id="formats" class="dc-section home-picks"><span id="catalog"></span><div class="dc-container">
-    <div class="pick-heading"><h2>Что вы хотите сделать?</h2><a class="textlink" href="catalog/index.html#products">Все занятия и цены</a></div>
-    <div class="pick-grid">{''.join(cards)}</div></div></section>'''
+    <div class="pick-heading"><h2>Что вы хотите сделать?</h2></div>
+    <div class="pick-grid">{''.join(cards)}</div><a class="textlink pick-more" href="catalog/index.html#products">Все занятия и цены</a></div></section>'''
 
 def _technique_details():
     cards=[]
     for key, (tags, photo, description) in TECHNIQUES.items():
         image=_technique_photo(photo,'../').link(f'Рассмотреть пример техники «{CATEGORIES[key]}»', 'dc-technique-sample', show_label=False)
         cards.append(f'''<article data-category="{tags}" id="technique-{key}" class="dc-technique-note"><figure data-gallery>{image}</figure><div><h3>{CATEGORIES[key]}</h3>
-        <p>{escape(description)}</p><a class="textlink" href="../contacts/index.html">Уточнить стоимость и дату</a></div></article>''')
+        <p>{escape(description)}</p><a class="textlink" data-booking-workshop="{escape(CATEGORIES[key],quote=True)}" href="{escape(urls['tg-contact'],quote=True)}">Узнать цену в Telegram</a></div></article>''')
     return f'''<section id="techniques" class="dc-techniques" data-result-section aria-labelledby="technique-title">
     <h2 id="technique-title">Занятия по запросу</h2><p>Стоимость и продолжительность этих занятий подскажет студия.</p>
     <div class="dc-technique-grid">{''.join(cards)}</div></section>'''
@@ -168,8 +178,8 @@ def catalog_page():
         for slug, cover, title, price, description, duration in _items(fmt):
             photo=_view(fmt,cover,'../').img()
             rows.append(f'''<li><a class="offer-choice" href="{fmt.slug}/{slug}/index.html">
-            <div class="choice-image">{photo}</div><div class="choice-text"><h3>{escape(title)}</h3><p>{escape(description)}</p>
-            <div class="pick-meta"><strong>{format_price(price)}</strong><span>{duration or DURATION_ON_REQUEST}</span></div></div>
+            <div class="choice-image">{photo}</div><div class="choice-text"><h3>{escape(_PRODUCT_HEADINGS[fmt.slug,slug])}</h3><p>{escape(description)}</p>
+            <div class="pick-meta"><strong>{format_price(price)}</strong><span>{duration or DURATION_ON_REQUEST}</span>{group_price_note(fmt,slug)}</div></div>
             <span class="choice-arrow" aria-hidden="true">↗</span></a></li>''')
         credit = f'<small class="offer-credit">{SCENTED_CREDIT}</small>' if fmt.cover == SCENTED else ''
         groups.append(f'''<section data-category="{FORMAT_FILTERS[fmt.slug]}" class="choice-group">
@@ -190,8 +200,8 @@ def detail(f):
     rows = []
     for slug, _, title, price, description, duration in _items(f):
         meta = f'<span class="dc-duration">{duration}</span>' if duration else ''
-        rows.append(f'''<li class="dc-offer"><a class="dc-offer-link" href="{slug}/index.html"><div class="dc-offer-title"><h3>{title}</h3><span>{format_price(price)}</span></div>
-<p>{description}</p>{meta}<span class="dc-view">Подробнее о занятии</span></a></li>''')
+        rows.append(f'''<li class="dc-offer"><a class="dc-offer-link" href="{slug}/index.html"><div class="dc-offer-title"><h3>{escape(_PRODUCT_HEADINGS[f.slug,slug])}</h3><span>{format_price(price)}</span></div>
+<p>{description}</p>{meta}{group_price_note(f,slug)}<span class="dc-view">Подробнее о занятии</span></a></li>''')
     boards = "".join(
         f'<a href="../../media/{i:02}.webp"><img loading="lazy" decoding="async" src="../../media/{i:02}.webp" alt="Прайс студии — {f.title}, лист {n+1}"></a>'
         for n,i in enumerate(f.boards))
@@ -227,8 +237,8 @@ def product(f, item):
 <div class="dc-detail-grid"><figure class="dc-product-figure" data-gallery>{cover}<figcaption>{caption}</figcaption></figure>
 <div class="dc-detail-copy"><h1>{escape(_PRODUCT_HEADINGS[f.slug,slug])}</h1>
 <p class="dc-summary">{escape(desc)}</p>
-<div class="product-meta"><strong>{format_price(price)}</strong>{duration_markup}</div>
-<div class="hero-actions"><a class="dc-cta" href="tel:+79994779993">Уточнить дату по телефону</a><button type="button" class="textlink form-trigger" data-inquiry="{title}">Форма записи</button></div></div></div>
+<div class="product-meta"><strong>{format_price(price)}</strong>{duration_markup}{group_price_note(f,slug)}</div>
+<section class="workshop-booking" id="booking" aria-label="Запись на занятие">{booking_actions(item[2])}</section></div></div>
 <details class="dc-price-board"><summary>Посмотреть оригинальный прайс</summary><div class="dc-product-boards" data-gallery>{boards}</div></details><div class="dc-product-notes">
 <section class="dc-directory-group"><h2>Другие занятия</h2><ul>{siblings}</ul>
 <a class="dc-back" href="../../index.html#products">Полный каталог</a></section></div></article>'''

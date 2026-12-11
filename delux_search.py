@@ -9,6 +9,7 @@ import re
 from bs4 import BeautifulSoup, Comment
 from PIL import Image
 from delux_search_copy import metadata
+from delux_channels import telegram_booking_url
 from delux_search_media import optimize
 from delux_search_schema import schema
 
@@ -49,12 +50,11 @@ def english_js(out,d):
     extra={
       'Делюкс Арт':'Delux Art', 'Рассмотреть фото «':'View photo “','»':'”',
       'Закрыть меню':'Close menu','Открыть меню':'Open menu','Закрыть окно':'Close dialog',
-      'Количество показанных форматов — ':'Workshops shown: ', 'Запись на мастер-класс':'Workshop enquiry',
-      'Предварительный просмотр формы. Данные не отправляются и не сохраняются. Для записи ':'This is a form preview. Your details are not sent or saved. To book, ',
+      'Количество показанных форматов — ':'Workshops shown: ', 'Пример формы записи':'Booking form preview',
+      'Форма работает в режиме просмотра. Записаться можно через Telegram или по телефону.':'This is a preview. To book, message the studio on Telegram or call.',
       'позвоните в студию':'call the studio','Как к вам обращаться?':'Your name','Имя':'Name','Телефон':'Phone',
       'Мастер-класс':'Workshop','Выберите мастер-класс':'Choose a workshop','Желаемая дата':'Preferred date',
       'необязательно':'optional','Отправить заявку':'Send enquiry',
-      'Для записи свяжитесь с основательницей студии Камилой Рамазановой.':'To book, contact Kamila Ramazanova, the studio founder.',
       'формат не выбран':'format not selected','Работа студии':'Studio artwork',
       'Галерея студии':'Studio gallery','Предыдущее фото':'Previous photo','Следующее фото':'Next photo'}
     sheet={**d,**extra}
@@ -121,7 +121,13 @@ def compile_page(route,lang,out,src,routes,d,diary):
         if route=='blog/index.html':
             h=doc.body.find('h1');h.clear();h.append('Studio ');i=doc.new_tag('i');i.string='journal';h.append(i)
         book=doc.select_one('.mast-inner .book')
-        book.string='Book';book['aria-label']='Open the workshop enquiry form'
+        book.string='Book';book['aria-label']='Contact the studio to book'
+    for action in doc.select('a[data-booking-workshop]'):
+        workshop = action['data-booking-workshop']
+        if lang == 'en':
+            workshop = translated(workshop,d)
+        action['href'] = telegram_booking_url(workshop,lang)
+        action['data-booking-workshop'] = workshop
     for el in doc.find_all(True):
         for key in ('href','src','poster'):
             if not el.has_attr(key):continue

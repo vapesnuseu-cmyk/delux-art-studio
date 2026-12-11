@@ -1,7 +1,7 @@
 """Crawl the built studio website, including bilingual pages, gallery order and video captions."""
 from argparse import ArgumentParser
 from pathlib import Path
-from urllib.parse import urlsplit, urljoin, unquote
+from urllib.parse import parse_qs, urlsplit, urljoin, unquote
 from xml.etree import ElementTree as ET
 import re
 import json
@@ -37,10 +37,25 @@ def verify(root):
         image=doc.select_one('meta[property="og:image"]')['content'].removeprefix(ORIGIN+'/')
         assert (root/image).is_file(),(url,image)
         graph=json.loads(doc.select_one('script[type="application/ld+json"]').string)['@graph']
+        booking = doc.select_one('#booking')
+        target = urlsplit(urljoin(ORIGIN+url,doc.select_one('header a.book')['href']))
+        contact_path = '/en/contacts/' if lang=='en' else '/contacts/'
+        assert target.fragment=='booking' and target.path==(url if booking else contact_path),url
+        if booking:
+            assert booking.select_one('a[href="tel:+79994779993"]') and booking.select_one('a.telegram-book'),url
+        for link in doc.select('a[data-booking-workshop]'):
+            name=link['data-booking-workshop']
+            dest=urlsplit(link['href'])
+            assert dest.netloc=='t.me' and dest.path.rstrip('/')=='/delux_art_studio',url
+            if name:
+                assert name in parse_qs(dest.query)['text'][0],url
         assert any(n['@type']=='WebPage' and n['url']==ORIGIN+url and n['inLanguage']==lang for n in graph),url
         for n in graph:
             if n['@type']=='Offer':
                 assert n['priceCurrency']=='RUB' and int(n['price'])>0 and '₽' in doc.main.get_text(),url
+                price=doc.select_one('.product-meta strong').get_text()
+                assert int(''.join(re.findall(r'\d',price)))==int(n['price']),url
+                assert booking and booking.select_one('a.telegram-book')['data-booking-workshop'],url
                 assert ru!='/catalog/interior/l/',url
                 offers+=1
         for node in doc.select('body [href], [src], [poster], [srcset], link[rel=stylesheet],link[rel=icon]'):
