@@ -8,7 +8,6 @@ from delux_works import COLLECTIONS, SUPPLIED_PAINTINGS, frames, frame_for, phot
 from delux_profile import detail as founder_profile
 
 INTRO = 'Привет, я Камила! Мне 18 лет, и я изучаю дизайн и архитектуру в университете. С детства люблю рисовать и делать что-то своими руками. Я открыла Delux Art Studio в Москве. Приходите ко мне в мастерскую — будем творить вместе!'
-PROFILE = 'https://www.instagram.com/delux_art_studio/'
 ADDRESS = 'Москва, улица Крупской, 5'
 WORKS = ((25,'Зимние сюжеты в рамках'),(3,'Картина с жемчугом «Ночное небо»'),(23,'Рельефные картины'),
          (12,'Эпоксидная смола'),(16,'Флюид-арт'),(13,'Десертная свеча с ягодами'),
@@ -85,12 +84,12 @@ def gallery(media):
 
 def contacts(media):
     route='https://yandex.ru/maps/?text='+quote(ADDRESS)
-    image=photo(media,5,'Delux Art Studio · Москва','contact-photo',prefix='../',eager=True)
-    return f'''<div class="page-tint"><div class="container">{crumbs('Контакты')}<section class="page-split contacts-top"><div class="page-copy">
-    <p class="eyebrow"><span class="dash"></span> КОНТАКТЫ</p><h1>До встречи<br><i>в студии</i></h1><p class="page-lede">Позвоните или напишите Камиле, чтобы выбрать мастер-класс и узнать свободные даты.</p></div><div data-gallery>{image}</div></section></div></div>
-    <section class="container sub-section contact-info"><div><p class="eyebrow"><span class="dash"></span> МОСКВА</p><h2>Как нас <i>найти</i></h2><address>{ADDRESS}</address><a class="textlink" href="{route}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a></div>
-    <dl><div><dt>Телефон</dt><dd><a href="tel:+79994779993">+7 999 477-99-93</a></dd></div><div><dt>Соцсети студии</dt><dd>{social_links()}</dd></div></dl></section>
-    <section class="container booking-info"><div><h2>Запись на <i>занятие</i></h2><p>В предварительной версии можно посмотреть форму записи. Для реального бронирования свяжитесь со студией по телефону или в Instagram.</p></div><button class="primary" type="button" data-inquiry>Открыть форму записи</button></section>'''
+    return f'''<div class="container contact-page">{crumbs('Контакты')}<header class="journal-mast"><h1>Контакты</h1>
+    <p class="journal-lede">Позвоните или напишите Камиле, чтобы выбрать мастер-класс и узнать свободные даты.</p></header>
+    <section class="contact-info"><div><h2>Как нас найти</h2><address>{ADDRESS}</address>
+    <a class="textlink" href="{route}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a></div>
+    <div><h2>Связаться со студией</h2><a class="contact-phone" href="tel:+79994779993">+7 999 477-99-93</a>
+    <div id="social">{social_links()}</div></div></section></div>'''
 
 def build(out,media):
     for slug,title,content in [('studio','О студии',studio(media)),('kamila','Об основательнице',kamila(media)),('gallery','Галерея работ и мастерской',gallery(media)),('contacts','Контакты',contacts(media))]:

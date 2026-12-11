@@ -173,3 +173,27 @@ body:has(.journal) {background-image:radial-gradient(ellipse at 87% 1%,#eadaca66
   .profile-detail .section-crumbs{padding-top:0}.profile-detail .profile-story{margin-top:24px}
 }
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){.studio-album-label,.studio-album-controls{background:var(--ivory);backdrop-filter:none}}
+
+/* The full collections live on their own pages. Home gives each a compact preview. */
+.home-opening .hero{padding-block:clamp(24px,4vw,56px)}
+.home-opening,.home-features .home-spread{min-height:0}
+.home-features .home-spread{padding-block:clamp(28px,4.5vw,64px)}
+.studio-spread .spread-photo{height:clamp(240px,32vw,420px)}
+.home-features .profile-layout{--profile-width:clamp(190px,23vw,300px)}
+.home-work-samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,24px)}
+.home-work-samples figure{margin:0;min-width:0}
+.home-work-samples .work-original{overflow:hidden;border-radius:16px;background:#f3ece3}
+.home-work-samples img{display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:contain;padding:12px}
+.home-work-samples figcaption{font:italic clamp(15px,1.3vw,20px)/1.3 var(--serif);margin-top:8px}
+.home-work-samples .work-original-hint{display:none}
+@media(max-width:700px){
+  .home-work-samples img{aspect-ratio:.96;padding:5px}
+  .home-work-samples .work-original{border-radius:11px}
+  .home-features .founder-profile-card{display:grid;grid-template-columns:minmax(90px,32%) 1fr;gap:6px 16px;align-items:center}
+  .home-features .founder-profile-card .profile-photo{grid-row:1 / 3}
+  .home-features .profile-role,.home-features .profile-name{margin:0}
+  .home-features .profile-name{align-self:end;font-size:22px}
+  .home-features .profile-role{align-self:start;font-size:15px}
+  .home-features .profile-rule{display:none}
+  .home-features .spread-layout{gap:16px}
+}

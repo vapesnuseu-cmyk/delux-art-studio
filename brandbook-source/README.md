@@ -1,6 +1,6 @@
 # Delux Art Studio SVG brand book
 
-In the release checkout, open `dist/brandbook/index.html`. When the downloaded kit is extracted, open `index.html` to read the 15 illustrated pages. Use the navigation buttons, arrow keys or chapter list. `Delux-Art-Studio-Brandbook.svg` contains the entire book in one vertical SVG. Each file in `pages/` is also a self-contained, editable SVG.
+In the release checkout, open `brandbook-source/archive/index.html`. When the downloaded kit is extracted, open `index.html` to read the 15 illustrated pages. Use the navigation buttons, arrow keys or chapter list. `Delux-Art-Studio-Brandbook.svg` contains the entire book in one vertical SVG. Each file in `pages/` is also a self-contained, editable SVG.
 
 ## Artwork
 

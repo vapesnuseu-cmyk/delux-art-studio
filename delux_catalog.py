@@ -24,14 +24,6 @@ class Format:
 
 
 FORMATS = (
-    Format("interior", "Интерьерная живопись", "painting", 23,
-           "Серия светлых рельефных картин с золотыми деталями",
-           "Создайте картину для дома. Выберите более сложный сюжет на холсте на картоне или напишите свой сюжет на холсте на подрамнике.",
-           "2 000", (17, 19), (
-               ("Интерьерная M", "2 000", "Холст на картоне 30 × 40, более сложный сюжет.", "2 часа"),
-               ("Интерьерная L", "2 500 / 2 600", "Холст на подрамнике 30 × 40, любой сюжет. В двух прайсах студии указаны разные цены. Уточните стоимость при записи.", "3 часа"),
-               ("Интерьерная PRO", "9 000", "Индивидуальный мастер-класс на условиях формата L. Занятие проходит в будний день.", ""),
-           )),
     Format("candles", "Ароматические свечи", "candles", SCENTED, SCENTED[1],
            "Сделайте ароматическую свечу в баночке. Для десертной свечи можно выбрать лаконичный декор или любые украшения.",
            "1 600", (20,), (
@@ -70,7 +62,7 @@ CATEGORIES = {
 }
 
 # These are studio-confirmed techniques. Their separate prices and durations
-# are not present on the five published workshop price boards.
+# are not present on the published workshop price boards.
 TECHNIQUES = {
     'oil': ('painting oil', 'oil-lemons',
             'На картине маслом жёлтые лимоны выделяются среди зелёных листьев и розовых цветов. Сюжет занятия можно обсудить с мастерской.'),
@@ -83,12 +75,11 @@ TECHNIQUES = {
     'fluid': ('fluid', 16,
               'На синей фигурке медведя видны розовые и фиолетовые разводы. Это работа студии в технике флюид-арт.'),
 }
-FORMAT_FILTERS = {'interior':'painting', 'acrylic':'painting acrylic', 'intuitive-painting':'painting intuitive',
+FORMAT_FILTERS = {'acrylic':'painting acrylic', 'intuitive-painting':'painting intuitive',
                   'candles':'candles', 'art-events':'events'}
 
 # Media are examples from the supplied studio collection, not guaranteed outcomes.
 ITEMS = {
-    "interior": (("m", 23), ("l", 25), ("pro", 23)),
     "candles": (("m", SCENTED), ("dessert-s", 13), ("dessert-m", 15)),
     "acrylic": (("m", ACRYLIC), ("l", ACRYLIC)),
     "intuitive-painting": (("m", ABSTRACT), ("l", ABSTRACT), ("pro", ABSTRACT)),
@@ -105,9 +96,6 @@ _FORMAT_HEADINGS = {
     'art-events': 'Арт-вечеринки и творческие свидания',
 }
 _PRODUCT_HEADINGS = {
-    ('interior', 'm'): 'Интерьерная живопись M',
-    ('interior', 'l'): 'Интерьерная живопись L',
-    ('interior', 'pro'): 'Индивидуальная интерьерная живопись PRO',
     ('candles', 'm'): 'Мастер-класс по ароматическим свечам M',
     ('candles', 'dessert-s'): 'Мастер-класс по десертным свечам S',
     ('candles', 'dessert-m'): 'Мастер-класс по десертным свечам M',
@@ -136,72 +124,63 @@ def _items(fmt):
         yield slug, cover, title, price, desc, duration
 
 
-def _directory():
-    groups = []
-    for f in FORMATS:
-        rows = "".join(f'<li><a href="{f.slug}/{slug}/index.html"><span>{title}</span><strong>{format_price(price)}</strong></a></li>'
-                       for slug, _, title, price, _, _ in _items(f))
-        groups.append(f'<section class="dc-directory-group"><h3>{f.title}</h3><ul>{rows}</ul></section>')
-    return f'''<section id="products" class="dc-directory dc-container" aria-labelledby="products-title">
-<p class="dc-eyebrow">Прайс студии</p><h2 id="products-title">Все мастер-классы</h2>
-<div class="dc-directory-grid">{''.join(groups)}</div></section>'''
+# Every homepage example links to the exact workshop whose price and duration it shows.
+PICKS = {
+    'candles': ('dessert-s', 'Сделать десертную свечу'),
+    'acrylic': ('m', 'Написать картину акрилом'),
+    'intuitive-painting': ('m', 'Попробовать правополушарное рисование'),
+    'art-events': ('party', 'Устроить арт-вечеринку'),
+}
+EXPLANATIONS = {
+    'candles': 'Сделайте одну ароматическую свечу в баночке.',
+    'acrylic': 'Напишите картину акрилом на холсте 30 × 40.',
+    'intuitive-painting': 'Нарисуйте картину на холсте в технике правополушарного рисования.',
+    'art-events': 'Выберите творческую встречу для двоих или своей компании.',
+}
+DURATION_ON_REQUEST = 'Длительность уточняется при записи'
 
+def home_section():
+    cards = []
+    for fmt in FORMATS:
+        slug, headline = PICKS[fmt.slug]
+        _, cover, _, price, description, duration = next(item for item in _items(fmt) if item[0] == slug)
+        cards.append(f'''<a class="pick-card" href="catalog/{fmt.slug}/{slug}/index.html">
+        <div class="dc-card-media">{_view(fmt,cover,'').img()}</div><div class="pick-info"><h3>{headline}</h3>
+        <p>{escape(description)}</p><div class="pick-meta"><strong>{format_price(price)}</strong><span>{duration}</span></div></div></a>''')
+    return f'''<section data-catalog id="formats" class="dc-section home-picks"><span id="catalog"></span><div class="dc-container">
+    <div class="pick-heading"><h2>Что вы хотите сделать?</h2><a class="textlink" href="catalog/index.html#products">Все занятия и цены</a></div>
+    <div class="pick-grid">{''.join(cards)}</div></div></section>'''
 
 def _technique_details():
     cards=[]
-    for key, (_, photo, description) in TECHNIQUES.items():
-        image=_technique_photo(photo,'../').link(f'Рассмотреть пример техники «{CATEGORIES[key]}»', 'dc-technique-sample', show_label=True)
-        cards.append(f'''<article id="technique-{key}" class="dc-technique-note"><figure data-gallery>{image}</figure><div><h3>{CATEGORIES[key]}</h3>
-<p>{escape(description)}</p><a class="textlink" href="../contacts/index.html">Уточнить стоимость и дату</a></div></article>''')
-    return f'''<section id="techniques" class="dc-container dc-techniques" aria-labelledby="technique-title">
-<p class="dc-eyebrow">Материалы и техники</p><h2 id="technique-title">Занятия по запросу</h2>
-<p>Для этих техник отдельная цена и длительность в прайсе не указаны. Уточните их в мастерской перед записью.</p>
-<div class="dc-technique-grid">{''.join(cards)}</div></section>'''
+    for key, (tags, photo, description) in TECHNIQUES.items():
+        image=_technique_photo(photo,'../').link(f'Рассмотреть пример техники «{CATEGORIES[key]}»', 'dc-technique-sample', show_label=False)
+        cards.append(f'''<article data-category="{tags}" id="technique-{key}" class="dc-technique-note"><figure data-gallery>{image}</figure><div><h3>{CATEGORIES[key]}</h3>
+        <p>{escape(description)}</p><a class="textlink" href="../contacts/index.html">Уточнить стоимость и дату</a></div></article>''')
+    return f'''<section id="techniques" class="dc-techniques" data-result-section aria-labelledby="technique-title">
+    <h2 id="technique-title">Занятия по запросу</h2><p>Стоимость и продолжительность этих занятий подскажет студия.</p>
+    <div class="dc-technique-grid">{''.join(cards)}</div></section>'''
 
-
-def _card(href, tags, label, title, visual, price):
-    return f'''<article class="dc-card" data-category="{tags}"><a href="{escape(href,quote=True)}" class="dc-card-link">
-<div class="dc-card-media">{visual}</div><div class="dc-card-foot"><div class="dc-card-category">{escape(label)}</div>
-<h3>{escape(title)}</h3><span class="dc-price">{escape(price)}</span><span class="dc-card-detail">Подробнее</span></div></a></article>'''
-
-
-def _section(index=False):
-    root = "../" if index else ""
-    catalog = "" if index else "catalog/"
-    filters = "".join(
-        f'<button type="button" class="dc-filter" data-filter="{key}" aria-pressed="{str(key=="all").lower()}">{name}</button>'
-        for key,name in CATEGORIES.items())
-    cards = []
-    for f in FORMATS:
-        href = f'{catalog}{f.slug}/index.html'
-        visual=_view(f,f.cover,root).img()
-        if f.cover == SCENTED:
-            visual+='<span class="dc-photo-credit">Фото @li.candle</span>'
-        cards.append(_card(href, FORMAT_FILTERS[f.slug], CATEGORIES[f.category], f.title,
-                           visual, 'от '+format_price(f.minimum)))
-        if f.slug=='candles':
-            slug,cover,title,price,_,duration=next(i for i in _items(f) if i[0]=='dessert-s')
-            cards.append(_card(f'{catalog}{f.slug}/{slug}/index.html','candles',CATEGORIES['candles'],title,
-                               _view(f,cover,root).img(),f'{format_price(price)} · {duration}'))
-    for key, (tags, photo, _) in TECHNIQUES.items():
-        visual=_technique_photo(photo,root).img()
-        href=('' if index else 'catalog/index.html')+'#technique-'+key
-        cards.append(_card(href,tags,'Техника',CATEGORIES[key],visual,'Стоимость по запросу'))
-    heading = "h1" if index else "h2"
-    heading_text = "Мастер-классы в Москве" if index else "Выберите формат"
-    overline = "Каталог мастерской" if index else "Мастер-классы"
-    action = ('<a class="dc-index-action" href="#products">Все мастер-классы и цены</a>' if index else
-              '<a class="dc-index-action" href="catalog/index.html#products">Полный каталог и цены</a>')
-    return f'''<section data-catalog id="formats" class="dc-section"><span id="catalog"></span><div class="dc-container">
-<div class="dc-intro"><div><p class="dc-eyebrow">{overline}</p><{heading}>{heading_text}</{heading}></div>
-<p class="dc-intro-note">Живопись, ароматические свечи и творческие встречи в мастерской.</p></div>
-<div class="dc-filters" aria-label="Фильтр мастер-классов" role="group">{filters}</div>
-<div class="dc-grid">{''.join(cards)}</div>{action}</div></section>'''
-
-
-def home_section():
-    return _section()
-
+def catalog_page():
+    groups=[]
+    for fmt in FORMATS:
+        rows=[]
+        for slug, cover, title, price, description, duration in _items(fmt):
+            photo=_view(fmt,cover,'../').img()
+            rows.append(f'''<li><a class="offer-choice" href="{fmt.slug}/{slug}/index.html">
+            <div class="choice-image">{photo}</div><div class="choice-text"><h3>{escape(title)}</h3><p>{escape(description)}</p>
+            <div class="pick-meta"><strong>{format_price(price)}</strong><span>{duration or DURATION_ON_REQUEST}</span></div></div>
+            <span class="choice-arrow" aria-hidden="true">↗</span></a></li>''')
+        credit = f'<small class="offer-credit">{SCENTED_CREDIT}</small>' if fmt.cover == SCENTED else ''
+        groups.append(f'''<section data-category="{FORMAT_FILTERS[fmt.slug]}" class="choice-group">
+        <h2><a href="{fmt.slug}/index.html">{fmt.title}</a></h2><p>{EXPLANATIONS[fmt.slug]}</p>
+        <ul>{''.join(rows)}</ul>{credit}</section>''')
+    options=''.join(f'<option data-filter="{key}" value="{key}">{name}</option>' for key,name in CATEGORIES.items())
+    return f'''<div id="formats" class="dc-section dc-shop" data-catalog><div class="dc-container" id="catalog">
+    <header id="products" class="shop-header"><h1>Мастер-классы в Москве</h1>
+    <p>Выберите занятие в мастерской на улице Крупской, 5.</p>
+    <label class="shop-filter" hidden>Вид занятия <select data-offer-filter>{options}</select></label></header>
+    <div class="choice-grid" data-result-section>{''.join(groups)}</div>{_technique_details()}</div></div>'''
 
 def detail(f):
     view = _view(f, f.cover, '../../')
@@ -220,10 +199,10 @@ def detail(f):
 <nav class="dc-crumbs" aria-label="Навигация по каталогу"><a href="../../index.html">Главная</a>
 <span aria-hidden="true">/</span><a href="../index.html">Мастер-классы</a></nav>
 <div class="dc-detail-grid">{cover}
-<div class="dc-detail-copy"><p class="dc-eyebrow">{CATEGORIES[f.category]}</p><h1>{escape(_FORMAT_HEADINGS.get(f.slug,f.title))}</h1>
+<div class="dc-detail-copy"><h1>{escape(_FORMAT_HEADINGS.get(f.slug,f.title))}</h1>
 <p class="dc-summary">{f.intro}</p><p class="dc-detail-from">от {format_price(f.minimum)}</p>
-<button type="button" class="dc-cta" data-inquiry="{escape(f.title)}">Записаться в студию</button></div></div>
-<div class="dc-offer-group"><div><p class="dc-eyebrow">Прайс студии</p><h2>Варианты участия</h2></div>
+<a class="dc-cta" href="#variants">Сравнить варианты</a></div></div>
+<div class="dc-offer-group" id="variants"><div><h2>Варианты участия</h2></div>
 <ul class="dc-offers">{''.join(rows)}</ul></div>
 <details class="dc-price-board"><summary>Посмотреть оригинальный прайс</summary><div>{boards}</div></details>
 <a class="dc-back" href="../index.html">Все мастер-классы</a></section>'''
@@ -235,7 +214,7 @@ def product(f, item):
     view = _view(f, photo, '../../../')
     cover = view.link(f'Открыть оригинал фотографии «{item[2]}»', 'dc-detail-media', eager=True, show_label=True)
     caption = SCENTED_CREDIT if photo == SCENTED else ('Пример работы в этой технике' if view.native_crop else 'Из коллекции студии')
-    duration_markup = f'<p class="dc-product-duration">{duration}</p>' if duration else ''
+    duration_markup = f'<span>{duration or DURATION_ON_REQUEST}</span>'
     boards = "".join(
         f'<figure><a href="../../../media/{i:02}.webp" data-lightbox><img loading="lazy" decoding="async" src="../../../media/{i:02}.webp" alt="{escape(MEDIA[i]["alt"])}"></a></figure>'
         for i in f.boards)
@@ -246,13 +225,12 @@ def product(f, item):
 <nav class="dc-crumbs" aria-label="Навигация по каталогу"><a href="../../index.html#products">Каталог</a>
 <span aria-hidden="true">/</span><a href="../index.html">{f.title}</a></nav>
 <div class="dc-detail-grid"><figure class="dc-product-figure" data-gallery>{cover}<figcaption>{caption}</figcaption></figure>
-<div class="dc-detail-copy"><p class="dc-eyebrow">{title}</p><h1>{escape(_PRODUCT_HEADINGS[f.slug,slug])}</h1>
-{duration_markup}<p class="dc-summary">{escape(desc)}</p>
-<p class="dc-product-price"><span>Стоимость по прайсу</span>{format_price(price)}</p>
-<button type="button" class="dc-cta" data-inquiry="{title}">Уточнить дату и записаться</button></div></div>
-<div class="dc-product-notes"><section><p class="dc-eyebrow">Делюкс Арт</p><h2>Прайс студии</h2>
-<div class="dc-product-boards" data-gallery>{boards}</div></section>
-<section class="dc-directory-group"><p class="dc-eyebrow">В этом направлении</p><h2>Другие занятия</h2><ul>{siblings}</ul>
+<div class="dc-detail-copy"><h1>{escape(_PRODUCT_HEADINGS[f.slug,slug])}</h1>
+<p class="dc-summary">{escape(desc)}</p>
+<div class="product-meta"><strong>{format_price(price)}</strong>{duration_markup}</div>
+<div class="hero-actions"><a class="dc-cta" href="tel:+79994779993">Уточнить дату по телефону</a><button type="button" class="textlink form-trigger" data-inquiry="{title}">Форма записи</button></div></div></div>
+<details class="dc-price-board"><summary>Посмотреть оригинальный прайс</summary><div class="dc-product-boards" data-gallery>{boards}</div></details><div class="dc-product-notes">
+<section class="dc-directory-group"><h2>Другие занятия</h2><ul>{siblings}</ul>
 <a class="dc-back" href="../../index.html#products">Полный каталог</a></section></div></article>'''
 
 
@@ -358,6 +336,53 @@ CSS = """
 @media(max-width:850px){.dc-section .dc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.dc-section .dc-grid,.dc-technique-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.dc-technique-note{grid-template-columns:minmax(0,1fr)}.dc-technique-sample{max-width:180px;aspect-ratio:1.04}}
+/* Keep each published option and its decision information together. */
+.home-picks,.dc-shop{padding-block:clamp(34px,5vw,68px)}
+.pick-heading,.shop-header{margin-bottom:20px}
+.pick-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pick-heading h2,.shop-header h1,.dc-techniques h2{margin:0;font:500 clamp(34px,4.4vw,60px)/1.04 var(--serif);letter-spacing:-.04em}
+.pick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,22px)}
+.pick-card,.choice-group,.dc-technique-note{color:var(--ink);border:1px solid var(--line);border-radius:18px;background:#fffaf4}
+.pick-card{overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.pick-card .dc-card-media{aspect-ratio:1.75}
+.pick-info{padding:clamp(12px,1.6vw,20px);display:flex;flex:1;flex-direction:column}
+.pick-info h3,.choice-group h2,.offer-choice h3{margin:0;font:500 clamp(23px,2.1vw,33px)/1.12 var(--serif);letter-spacing:-.025em}
+.pick-info p,.choice-group>p,.choice-text p,.shop-header p{margin:7px 0 12px;color:var(--muted);line-height:1.42}
+.pick-meta,.product-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px;font-variant-numeric:tabular-nums}
+.pick-meta{margin-top:auto}.pick-meta strong,.product-meta strong{white-space:nowrap;color:var(--ink)}
+.pick-meta span,.product-meta span,.offer-credit{font-size:.875rem;color:var(--muted)}
+.pick-card:hover h3,.offer-choice:hover h3,.choice-group>h2 a:hover{text-decoration:underline;text-underline-offset:.18em}
+.shop-filter{display:flex;align-items:center;gap:10px;font-weight:600;flex-wrap:wrap}
+.shop-filter select{max-width:100%;min-height:44px;background:#fffaf4;border:1px solid #ba9f88;border-radius:12px;padding:8px 11px;font:inherit;color:var(--ink)}
+.shop-filter[hidden],[data-result-section][hidden],[data-category][hidden]{display:none!important}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,30px);align-items:start}
+.choice-group{padding:clamp(14px,2vw,26px);min-width:0}
+.choice-group>h2 a{text-decoration:underline;text-decoration-color:#c3ab97;text-underline-offset:.16em}
+.choice-group>p{margin-bottom:14px}
+.choice-group ul{list-style:none;padding:0;margin:0}
+.offer-choice{display:grid;grid-template-columns:64px minmax(0,1fr) 1rem;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0;color:inherit;text-decoration:none}
+.choice-image{border-radius:9px;overflow:hidden;background:#f3ece3;height:70px}
+.choice-image img{width:100%;height:100%;object-fit:contain}.choice-image img:not(.dc-native-art):not(.delux-work-image){object-fit:cover}
+.choice-text h3{font-size:clamp(20px,1.6vw,25px)}.choice-text p{font-size:.9rem;margin:4px 0}
+.choice-arrow{font-weight:600;color:#805d4f}.offer-credit{display:block;margin-top:8px}
+.dc-shop .dc-techniques{padding:clamp(26px,4vw,60px) 0 0}
+.dc-technique-grid{margin-top:16px}.dc-technique-note{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:14px}
+.dc-technique-note .dc-technique-sample{aspect-ratio:3/4}.dc-technique-note .dc-technique-sample img{padding:2px}
+.dc-technique-note h3{font-size:clamp(23px,1.9vw,30px)}
+.dc-detail .dc-detail-grid{gap:clamp(20px,4vw,52px)}.dc-detail .dc-detail-media{max-height:395px}
+.dc-detail .dc-offer-group{margin:clamp(26px,4vw,56px) 0 20px}
+.dc-product-notes{display:block;padding:0;max-width:770px}
+.product-meta{margin:16px 0 20px}.product-meta strong{font:500 32px/1.1 var(--serif)}
+.dc-detail-copy .hero-actions{margin-top:14px;gap:14px}.form-trigger{background:transparent;cursor:pointer;border:0;border-bottom:1px solid var(--line);padding:8px 0}
+@media(max-width:850px){.pick-grid{grid-template-columns:1fr 1fr}.choice-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.pick-grid{gap:10px}.pick-info{padding:11px}.pick-info h3{font-size:22px;overflow-wrap:break-word}
+.pick-info p{font-size:.86rem}.pick-meta{gap:3px 8px}.pick-meta span{font-size:.8rem}
+.dc-detail-grid .dc-detail-copy{grid-row:1}.dc-detail .dc-detail-media{max-height:210px}
+.choice-image{height:60px}.offer-choice{grid-template-columns:46px minmax(0,1fr) .8rem;gap:10px}
+.dc-shop .dc-technique-grid{grid-template-columns:minmax(0,1fr)}
+.dc-shop .dc-technique-note{grid-template-columns:68px minmax(0,1fr);gap:10px}}
+@media(max-width:370px){.pick-grid{grid-template-columns:1fr}.pick-card{display:grid;grid-template-columns:75px minmax(0,1fr)}.pick-card .dc-card-media{aspect-ratio:auto;height:100%}.pick-info p{margin:4px 0 6px}}
+
 """
 
 
@@ -368,7 +393,7 @@ def build(out: Path):
     dest = out / "catalog"
     dest.mkdir(parents=True, exist_ok=True)
     (out/"catalog.css").write_text(CSS,encoding="utf-8")
-    (dest/"index.html").write_text(shell("Мастер-классы",_section(index=True)+_technique_details()+_directory(),depth=1,section="catalog"),encoding="utf-8")
+    (dest/"index.html").write_text(shell("Мастер-классы",catalog_page(),depth=1,section="catalog"),encoding="utf-8")
     for f in FORMATS:
         folder = dest/f.slug
         folder.mkdir(exist_ok=True)

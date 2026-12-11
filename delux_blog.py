@@ -61,8 +61,7 @@ def index():
       <p class="journal-lede">О материалах, работах и встречах за общим столом.</p></header>
       {diary_feature()}
       {series('../')}<section class="journal-more" aria-labelledby="more-stories"><h2 id="more-stories">Ещё в блоге</h2><div class="journal-grid">{cards}</div></section>
-      <aside class="journal-read-next"><p class="journal-label">Профиль мастерской</p><h2><a href="istochniki/index.html">Студия в соцсетях</a></h2>
-      <p>Профиль Delux Art Studio, подборка роликов и контакты мастерской.</p><a class="textlink" href="istochniki/index.html">Открыть подборку</a></aside></div>'''
+      <p class="section-actions"><a class="textlink" href="istochniki/index.html">Ролики студии в Instagram</a></p></div>'''
 
 def article(story):
     view=story_view(story, '../../')

@@ -116,39 +116,32 @@
       window.addEventListener('resize', menuPosition, {passive:true})
       window.addEventListener('scroll', menuPosition, {passive:true})
     }
-    for (const catalog of document.querySelectorAll('[data-catalog]')) {
-      const inside = selector => [...catalog.querySelectorAll(selector)].filter(el => el.closest('[data-catalog]') === catalog)
-      const buttons = inside('[data-filter]')
-      const cards = inside('[data-category]')
-      if (!buttons.length) continue
+    const filterSelect = document.querySelector('[data-offer-filter]')
+    if (filterSelect) {
+      const catalog = filterSelect.closest('[data-catalog]')
+      const cards = [...catalog.querySelectorAll('[data-category]')]
+      const sections = catalog.querySelectorAll('[data-result-section]')
+      filterSelect.closest('label').hidden = false
       const status = document.createElement('span')
       status.className = 'delux-sr-only'
       status.setAttribute('role','status')
-      catalog.append(status)
-      function filter(value, announce) {
-        let count = 0
-        for (const item of cards) {
-          const tags = item.dataset.category.split(/[\s,]+/)
-          item.hidden = value !== 'all' && !tags.includes(value)
-          if (!item.hidden) count++
+      filterSelect.after(status)
+      const applyFilter = () => {
+        const value = filterSelect.value
+        for (const card of cards) {
+          card.hidden = value !== 'all' && !card.dataset.category.split(' ').includes(value)
         }
-        for (const b of buttons) {
-          b.setAttribute('aria-pressed', String(b.dataset.filter === value))
-          b.classList.toggle('is-active', b.dataset.filter === value)
+        for (const section of sections) {
+          section.hidden = !section.querySelector('[data-category]:not([hidden])')
         }
-        if (announce) status.textContent = 'Workshops shown: ' + count
+        status.textContent = 'Workshops shown: ' + cards.filter(card => !card.hidden).length
       }
-      filter(buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.filter || 'all',false)
-      buttons.forEach(b => b.addEventListener('click', e => { e.preventDefault(); filter(b.dataset.filter,true) }))
-      buttons.forEach((b, index) => b.addEventListener('keydown', e => {
-        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
-        const next = {ArrowRight: (index + 1) % buttons.length, ArrowLeft: (index + buttons.length - 1) % buttons.length,
-                      Home: 0, End: buttons.length - 1}[e.key]
-        if (next === undefined) return
-        e.preventDefault()
-        buttons[next].focus()
-        filter(buttons[next].dataset.filter,true)
-      }))
+      filterSelect.addEventListener('change', applyFilter)
+      window.addEventListener('pageshow', applyFilter)
+      window.addEventListener('hashchange', () => {
+        filterSelect.value = 'all'
+        applyFilter()
+      })
     }
 
     const dialog = document.createElement('dialog')
@@ -165,7 +158,6 @@
       dialog.querySelector(first)?.focus({preventScroll:true})
     }
     const offerings = {
-      'Interior painting':['Painting for the Home M','Painting for the Home L','Painting for the Home PRO'],
       'Scented candles':['Scented Candles M','Dessert Candles S','Dessert Candles M'],
       'Acrylic painting':['Acrylic M','Acrylic L'],
       'Right-brain painting':['Intuitive Painting M','Intuitive Painting L','Intuitive Painting PRO'],

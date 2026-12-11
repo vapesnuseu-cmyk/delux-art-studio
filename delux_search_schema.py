@@ -10,7 +10,6 @@ from delux_channels import facts, urls
 SECTIONS = {
     'catalog': 'Мастер-классы', 'gallery': 'Галерея', 'studio': 'О студии',
     'kamila': 'Об основательнице', 'blog': 'Блог мастерской', 'contacts': 'Контакты',
-    'brandbook': 'Брендбук',
 }
 
 

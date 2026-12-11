@@ -42,7 +42,6 @@ def target(raw,route,lang,routes):
     dest=posixpath.normpath(posixpath.join(posixpath.dirname(route),u.path)).lstrip('/')
     normalized=dest if dest.endswith('index.html') else dest.rstrip('/')+'/index.html'
     if normalized in routes:path=urlpath(normalized,lang)
-    elif normalized=='brandbook/index.html':path='/brandbook/'
     else:path='/'+dest
     return urlunsplit(('', '',path,u.query,u.fragment))
 
@@ -224,6 +223,12 @@ def write_search_files(out):
     for path in sorted(out.rglob('index.html')):
         request='/'+path.relative_to(out).as_posix()
         config['redirects'].append({'source':request,'destination':request.removesuffix('index.html'),'permanent':True})
-    for pattern in ('/brandbook/','/brandbook/:path*','/blog/istochniki/facts.json','/media/works/Delux-Art-Transparent-Works.zip'):
+    for locale in ('/', '/en/'):
+        catalog = locale + 'catalog/'
+        for variant in ('', 'm/', 'l/', 'pro/'):
+            old_page = catalog + 'interior/' + variant
+            for source in (old_page, old_page + 'index.html'):
+                config['redirects'].append({'source':source,'destination':catalog,'permanent':True})
+    for pattern in ('/blog/istochniki/facts.json','/media/works/Delux-Art-Transparent-Works.zip'):
         config['headers'].append({'source':pattern,'headers':[{'key':'X-Robots-Tag','value':'noindex, follow'}]})
     (out.parent/'vercel.json').write_text(json.dumps(config,indent=2)+'\n','utf-8')

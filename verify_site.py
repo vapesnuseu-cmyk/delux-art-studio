@@ -64,13 +64,18 @@ def verify(root):
             assert film is not None and film.findtext('v:content_loc',namespaces=NS)==ORIGIN+v.source['src'],url
             assert film.findtext('v:thumbnail_loc',namespaces=NS)==ORIGIN+v['poster'],url
             seen_films.add(v.source['src'])
-        if ru in ('/','/gallery/'):
+        if ru=='/':
+            assert len(doc.select('#album [data-album-list] a'))==6,url
+            assert doc.select_one('#faq > details:not([open])'),url
+            assert not doc.select('.studio-channels'),url
+        if ru=='/gallery/':
             album=[img['src'] for img in doc.select('#album .room-archive img')]
             assert album==[f'/media/{n:02}.webp' for n in (5,7,9,10,11,14)],(url,album)
         if ru=='/gallery/':
             assert len(doc.select('#works .archive-grid figure'))==22,url
-        if ru in ('/','/catalog/'):
-            filters={el['data-filter'] for el in doc.select('.dc-filters [data-filter]')}
+        if ru=='/catalog/':
+            assert len(doc.select('a.offer-choice'))==12,url
+            filters={el['data-filter'] for el in doc.select('[data-offer-filter] [data-filter]')}
             assert {'oil','acrylic','texture','pearl','resin','fluid','intuitive','candles','events'}<=filters,url
         if ru in ('/catalog/candles/','/catalog/candles/m/'):
             assert doc.select_one('img[src="/media/workshops/scented-candle.png"]') and '@li.candle' in doc.main.get_text(),url
@@ -82,11 +87,13 @@ def verify(root):
         for code in ('','en/'):
             front=docs['/'+code];blog=docs['/'+code+'blog/']
             for page in [url for url,doc in docs.items() if doc.video and doc.html['lang']==front.html['lang']]:
-                assert front.select_one('a[href="'+page+'"]') and blog.select_one('a[href="'+page+'"]'),page
-    assert offers==28,offers
+                assert blog.select_one('a[href="'+page+'"]'),page
+    assert offers==24,offers
     cfg=json.loads((root.parent/'vercel.json').read_text('utf8'))
     assert all(h['key'].lower()!='x-robots-tag' for rule in cfg['headers'] if rule['source']=='/(.*)' for h in rule['headers'])
-    assert 'noindex' in BeautifulSoup((root/'brandbook/index.html').read_text('utf8'),'html.parser').select_one('meta[name=robots]')['content']
+    assert not (root/'brandbook').exists()
+    assert not any('/catalog/interior/' in url for url in real)
+    assert not any(doc.select('a[href*="/brandbook"]') for doc in docs.values())
     return {'pages':len(real),'offers_per_language':offers//2,'unique_films':len(seen_films),'album_photos':6}
 
 if __name__=='__main__':
