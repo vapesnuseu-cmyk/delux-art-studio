@@ -4,6 +4,7 @@ from pathlib import Path
 from html import escape
 from delux_channels import booking_actions
 from delux_channels import urls
+import delux_figurines
 from delux_works import MEDIA, SCENTED_KEY, SUPPLIED_PAINTINGS, supplied_photo, supplied_image, photo_for, build_assets
 
 ABSTRACT = supplied_image('right-brain-abstract')
@@ -26,10 +27,9 @@ class Format:
 
 FORMATS = (
     Format("candles", "Ароматические свечи", "candles", SCENTED, SCENTED[1],
-           "Сделайте ароматическую свечу в баночке. Для десертной свечи можно выбрать лаконичный декор или любые украшения.",
-           "1 600", (20,), (
+           "Сделайте ароматическую свечу в баночке или оформите её как десерт.",
+           "2 000", (), (
                ("Свечи M", "2 000", "Сделайте одну ароматическую свечу в баночке и украсьте её по своему вкусу.", "1,5 часа"),
-               ("Десертные свечи S", "1 600", "Сделайте ароматическую свечу-десерт в баночке с простым декором.", "1,5 часа"),
                ("Десертные свечи M", "2 300", "Оформите одну свечу в баночке как десерт и выберите любые украшения.", "2 часа"),
            )),
     Format("acrylic", "Живопись акрилом", "painting", ACRYLIC, ACRYLIC[1],
@@ -63,8 +63,6 @@ CATEGORIES = {
     'seasonal':'Сезонные мастер-классы',
 }
 
-# These are studio-confirmed techniques. Their separate prices and durations
-# are not present on the published workshop price boards.
 TECHNIQUES = {
     'oil': ('painting oil', 'oil-lemons',
             'Напишите картину маслом. В подборке мастерской — натюрморт с лимонами.'),
@@ -77,12 +75,24 @@ TECHNIQUES = {
     'fluid': ('fluid', 16,
               'Покройте фигурку текучей краской. На фото видно, как цвета смешиваются на фигурке медвежонка.'),
 }
+TECHNIQUE_RATES = {
+    'oil': (('M', '2 500'), ('L', '3 000')),
+    'texture': (('M', '2 500'), ('L', '3 000')),
+    'pearl': (('M', '2 500'), ('L', '3 000')),
+    'resin': (('M', '2 000'), ('L', '2 500')),
+    'fluid': (('M', '2 000'),),
+}
+FLUID_SURCHARGE = 'За некоторые фигурки предусмотрена доплата.'
+
+def technique_booking_name(key, size):
+    return f'{CATEGORIES[key]} {size}'
+
 FORMAT_FILTERS = {'acrylic':'painting acrylic', 'intuitive-painting':'painting intuitive',
                   'candles':'candles', 'art-events':'events'}
 
 # Media are examples from the supplied studio collection, not guaranteed outcomes.
 ITEMS = {
-    "candles": (("m", SCENTED), ("dessert-s", 13), ("dessert-m", 15)),
+    "candles": (("m", SCENTED), ("dessert-m", 15)),
     "acrylic": (("m", ACRYLIC), ("l", ACRYLIC)),
     "intuitive-painting": (("m", ABSTRACT), ("l", ABSTRACT), ("pro", ABSTRACT)),
     "art-events": (("party", 7), ("date", 9), ("bachelorette", 5), ("kids", 8)),
@@ -99,7 +109,6 @@ _FORMAT_HEADINGS = {
 }
 _PRODUCT_HEADINGS = {
     ('candles', 'm'): 'Ароматическая свеча M',
-    ('candles', 'dessert-s'): 'Десертная свеча S',
     ('candles', 'dessert-m'): 'Десертная свеча M',
     ('acrylic', 'm'): 'Живопись акрилом M',
     ('acrylic', 'l'): 'Живопись акрилом L',
@@ -151,18 +160,42 @@ def group_price_note(fmt, slug):
 
 def featured_candle():
     candles = next(fmt for fmt in FORMATS if fmt.slug == 'candles')
-    slug, cover, _, price, _, duration = next(item for item in _items(candles) if item[0] == 'dessert-s')
+    slug, cover, _, price, _, duration = next(item for item in _items(candles) if item[0] == 'dessert-m')
     return f'''<a class="atelier-feature pick-card" href="catalog/candles/{slug}/index.html">
     <span class="atelier-print"><span class="atelier-object">{_view(candles,cover,'').img(eager=True)}</span></span>
-    <span class="atelier-caption"><span class="atelier-name">Десертная свеча</span>
+    <span class="atelier-caption"><span class="atelier-name">{_PRODUCT_HEADINGS['candles',slug]}</span>
     <span class="pick-meta"><strong>{format_price(price)}</strong><span>{duration}</span></span>
     <span class="atelier-open" aria-hidden="true">↗</span></span></a>'''
 
 def seasonal_note():
     return '''<aside class="seasonal-note" data-category="seasonal" aria-labelledby="seasonal-title">
     <div><h2 id="seasonal-title">Сезонные мастер-классы</h2>
-    <p>Темы, даты, стоимость и все подробности уточняйте в директе студии.</p></div>
+    <p>Всю информацию о сезонных мастер-классах, включая даты и стоимость, уточняйте в директе студии.</p></div>
     <a class="textlink" href="https://ig.me/m/delux_art_studio" target="_blank" rel="noopener noreferrer">Написать в директ <span aria-hidden="true">↗</span></a></aside>'''
+
+
+def workshop_prices():
+    def row(href, title, price):
+        return f'<li><a href="{href}"><span>{escape(title)}</span><strong>{format_price(price)}</strong></a></li>'
+
+    def group(title, rows, note=''):
+        footnote = f'<p>{note}</p>' if note else ''
+        return f'<div><h3>{title}</h3><ul>{"".join(rows)}</ul>{footnote}</div>'
+
+    groups = []
+    for fmt in FORMATS:
+        rows = []
+        for slug, _, _, price, _, _ in _items(fmt):
+            title = _PRODUCT_HEADINGS[fmt.slug, slug]
+            rows.append(row(f'catalog/{fmt.slug}/{slug}/index.html', title, price))
+        note = 'Итоговую стоимость вечеринки, девичника и детского праздника студия уточнит при записи.' if fmt.slug == 'art-events' else ''
+        groups.append(group(fmt.title, rows, note))
+    for heading, techniques in (('Живопись и декоративные картины', ('oil','texture','pearl')), ('Смола и флюид-арт', ('resin','fluid'))):
+        rows = [row('catalog/index.html#technique-' + key + '-' + size.lower(), technique_booking_name(key,size), price)
+                for key in techniques for size,price in TECHNIQUE_RATES[key]]
+        groups.append(group(heading, rows, FLUID_SURCHARGE if 'fluid' in techniques else ''))
+    return f'''<details class="workshop-prices" id="workshop-prices"><summary>Цены на мастер-классы</summary>
+    <div class="workshop-price-groups">{"".join(groups)}</div></details>'''
 
 
 def home_section():
@@ -175,16 +208,27 @@ def home_section():
         <div class="pick-meta"><strong>{format_price(price)}</strong><span>{duration}</span>{group_price_note(fmt,slug)}</div></div></a>''')
     return f'''<section data-catalog id="formats" class="dc-section home-picks"><span id="catalog"></span><div class="dc-container">
     <div class="pick-heading"><h2>Мастер-классы</h2><a class="textlink pick-more" href="catalog/index.html#products">Весь каталог <span aria-hidden="true">→</span></a></div>
-    <div class="pick-grid">{''.join(cards)}</div>{seasonal_note()}</div></section>'''
+    <div class="pick-grid">{''.join(cards)}</div>{workshop_prices()}{seasonal_note()}</div></section>'''
 
 def _technique_details():
     cards=[]
     for key, (tags, photo, description) in TECHNIQUES.items():
         image=_technique_photo(photo,'../').link(f'Рассмотреть пример техники «{CATEGORIES[key]}»', 'dc-technique-sample', show_label=False)
-        cards.append(f'''<article data-category="{tags}" id="technique-{key}" class="dc-technique-note"><figure data-gallery>{image}</figure><div><h3>{CATEGORIES[key]}</h3>
-        <p>{escape(description)}</p><a class="textlink" data-booking-workshop="{escape(CATEGORIES[key],quote=True)}" href="{escape(urls['tg-contact'],quote=True)}">Узнать цену в Telegram</a></div></article>''')
+        heading = f'technique-{key}-title'
+        rows = []
+        for size, price in TECHNIQUE_RATES[key]:
+            anchor = f'technique-{key}-{size.lower()}'
+            name = escape(technique_booking_name(key, size), quote=True)
+            rows.append(f'''<li id="{anchor}"><span id="{anchor}-size">{size}</span>
+            <strong>{format_price(price)}</strong>
+            <a class="choice-book" id="{anchor}-book" aria-labelledby="{anchor}-book {heading} {anchor}-size"
+             data-booking-workshop="{name}" href="{escape(urls['tg-contact'],quote=True)}">Записаться в Telegram</a></li>''')
+        surcharge = f'<p class="technique-surcharge">{FLUID_SURCHARGE}</p>' if key == 'fluid' else ''
+        designs = delux_figurines.gallery() if key == 'fluid' else ''
+        cards.append(f'''<article data-category="{tags}" id="technique-{key}" class="dc-technique-note"><figure data-gallery>{image}</figure><div><h3 id="{heading}">{CATEGORIES[key]}</h3>
+        <p>{escape(description)}</p></div><div class="technique-prices"><ul>{''.join(rows)}</ul>{surcharge}</div>{designs}</article>''')
     return f'''<section id="techniques" class="dc-techniques" data-result-section aria-labelledby="technique-title">
-    <h2 id="technique-title">Занятия по запросу</h2><p>Стоимость и продолжительность этих занятий подскажет студия.</p>
+    <h2 id="technique-title">Материалы и техники</h2>
     <div class="dc-technique-grid">{''.join(cards)}</div></section>'''
 
 def catalog_page():
@@ -192,7 +236,7 @@ def catalog_page():
     for fmt in FORMATS:
         rows=[]
         for slug, cover, title, price, description, duration in _items(fmt):
-            photo=_view(fmt,cover,'../').img(eager=(fmt.slug=='candles' and slug=='dessert-s'))
+            photo=_view(fmt,cover,'../').img(eager=(fmt.slug=='candles' and slug=='m'))
             rows.append(f'''<li class="collection-piece">
             <a class="offer-choice" href="{fmt.slug}/{slug}/index.html">
             <div class="choice-image piece-{fmt.slug}-{slug}">{photo}</div>
@@ -536,6 +580,7 @@ def build(out: Path):
     from delux_common import shell
     out = Path(out)
     build_assets(out)
+    delux_figurines.build_assets(out)
     dest = out / "catalog"
     dest.mkdir(parents=True, exist_ok=True)
     (out/"catalog.css").write_text(CSS,encoding="utf-8")

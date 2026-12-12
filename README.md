@@ -1,6 +1,6 @@
 # Delux Art Studio
 
-Russian and English studio websites built from Delux Art Studio's artwork, photographs, price cards and opening diaries. The studio, founder, gallery, contacts, catalogue, 12 priced offerings and blog have their own pages. The booking form is a demonstration. It never submits or stores visitor details.
+Russian and English studio websites built from Delux Art Studio's artwork, photographs, price cards and opening diaries. The catalogue lists 20 priced options, including nine sizes across five techniques. The flyer QR points to Kamila’s contact card at `/links/`. The booking form is a demonstration. It never submits or stores visitor details.
 
 ## Open locally
 

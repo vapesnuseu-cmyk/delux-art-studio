@@ -84,15 +84,32 @@ def verify(root):
             assert doc.select_one('#faq > details:not([open])'),url
             assert not doc.select('.studio-channels'),url
             assert len(doc.select('.workshop-benefits li svg[aria-hidden=true]'))==5,url
+            prices=doc.select('#workshop-prices li a')
+            assert len(prices)==20 and len({a['href'] for a in prices})==20,url
+            for entry in prices:
+                loc=urlsplit(entry['href'])
+                dest=docs[loc.path]
+                rate=dest.find(id=loc.fragment).strong if loc.fragment else dest.select_one('.product-meta strong')
+                assert rate.get_text()==entry.strong.get_text(),(url,entry['href'])
         if ru in ('/','/catalog/'):
             assert len(doc.select('.seasonal-note a[href="https://ig.me/m/delux_art_studio"]'))==1,url
+        if ru=='/links/':
+            profile=doc.select_one('article.profile-links')
+            prefix='/en/' if lang=='en' else '/'
+            assert profile.select_one('.profile-links-site')['href']==prefix,url
+            assert profile.select_one(f'a[href="{prefix}kamila/"]'),url
+            assert [a['href'] for a in profile.select('.profile-links-phones a')]==['tel:+79804673380','tel:+79994779993'],url
+            assert {a['data-platform'] for a in profile.select('a[data-platform]')}=={'Instagram','Telegram','VK','MAX'},url
         if ru=='/gallery/':
             album=[img['src'] for img in doc.select('#album .room-archive img')]
             assert album==[f'/media/{n:02}.webp' for n in (5,7,9,10,11,14)],(url,album)
         if ru=='/gallery/':
-            assert len(doc.select('#works .archive-grid figure'))==22,url
+            assert len(doc.select('#works .archive-grid figure'))==10,url
+            assert not doc.select('#works [href*="/frames/"], #works [href$="/04.webp"], #works [href$="/23.webp"], #works [href$="/25.webp"], #works [download]'),url
         if ru=='/catalog/':
-            assert len(doc.select('a.offer-choice'))==12,url
+            assert len(doc.select('a.offer-choice'))==11,url
+            assert len(doc.select('.technique-prices [data-booking-workshop]'))==9,url
+            assert len(doc.select('#fluid-figurines [data-lightbox]'))==6,url
             for listing in doc.select('.collection-piece'):
                 detail=docs[listing.select_one('.offer-choice')['href']]
                 book=listing.select_one('a.choice-book')
@@ -104,7 +121,7 @@ def verify(root):
             limit=r'up to (?:8|eight)\b' if lang=='en' else r'до 8\b'
             assert re.search(limit,doc.main.get_text(' ',strip=True),re.I),url
             assert not doc.select_one('a[href$="/22.webp"]'),url
-        if ru in ('/', '/catalog/', '/catalog/candles/', '/catalog/candles/m/', '/catalog/candles/dessert-s/', '/catalog/candles/dessert-m/'):
+        if ru in ('/', '/catalog/', '/catalog/candles/', '/catalog/candles/m/', '/catalog/candles/dessert-m/'):
             candle = '/media/workshops/orange-cinnamon-candles'
             shot = doc.select_one(f'img[src="{candle}.webp"]')
             assert shot and shot['alt'] and (shot['width'], shot['height']) == ('1280', '1169'),url
@@ -121,8 +138,7 @@ def verify(root):
             params=parse_qs(src.query)
             assert params['lang']==[lang+'_RU'] and params['whatshere[point]']==params['ll'],url
             assert section.select_one('a[href^="https://yandex.ru/maps/213/moscow/house/"]'),url
-        if ru=='/catalog/candles/dessert-s/':
-            assert doc.select_one('img[src="/media/works/13.webp"]'),url
+        assert ru!='/catalog/candles/dessert-s/' and not doc.select('a[href*="/dessert-s/"]'),url
         if ru in ('/catalog/acrylic/','/catalog/acrylic/m/','/catalog/acrylic/l/'):
             assert doc.select_one('img[src="/media/workshops/acrylic-rabbit.png"]'),url
     if '/en/' in docs:
@@ -130,7 +146,7 @@ def verify(root):
             front=docs['/'+code];blog=docs['/'+code+'blog/']
             for page in [url for url,doc in docs.items() if doc.video and doc.html['lang']==front.html['lang']]:
                 assert blog.select_one('a[href="'+page+'"]'),page
-    assert offers==24,offers
+    assert offers==22,offers
     cfg=json.loads((root.parent/'vercel.json').read_text('utf8'))
     assert all(h['key'].lower()!='x-robots-tag' for rule in cfg['headers'] if rule['source']=='/(.*)' for h in rule['headers'])
     assert not (root/'brandbook').exists()

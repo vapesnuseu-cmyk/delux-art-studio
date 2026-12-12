@@ -9,7 +9,7 @@ from delux_channels import facts, urls
 
 SECTIONS = {
     'catalog': 'Мастер-классы', 'gallery': 'Галерея', 'studio': 'О студии',
-    'kamila': 'Об основательнице', 'blog': 'Блог мастерской', 'contacts': 'Контакты',
+    'kamila': 'Об основательнице', 'links': 'Сайт и соцсети студии', 'blog': 'Блог мастерской', 'contacts': 'Контакты',
 }
 
 
@@ -38,6 +38,27 @@ def _ref(url):
 
 def _value(meta, name):
     return meta.get(name) if isinstance(meta, Mapping) else getattr(meta, name, None)
+
+def _catalog_offers(canonical, workshops, business_id):
+    from delux_catalog import FLUID_SURCHARGE, TECHNIQUE_RATES, technique_booking_name
+
+    offers = []
+    for (category, slug), (title, amount, _) in workshops.items():
+        url = urljoin(canonical, f'{category}/{slug}/')
+        offers.append({'@type': 'Offer', '@id': url + '#offer', 'url': url, 'name': title,
+                       'price': ''.join(amount.split()), 'priceCurrency': 'RUB',
+                       'itemOffered': _ref(url + '#service'), 'seller': _ref(business_id)})
+    for key, rates in TECHNIQUE_RATES.items():
+        for size, amount in rates:
+            url = canonical + f'#technique-{key}-{size.lower()}'
+            offer = {'@type': 'Offer', 'url': url, 'name': technique_booking_name(key, size),
+                     'price': ''.join(str(amount).split()), 'priceCurrency': 'RUB',
+                     'seller': _ref(business_id)}
+            if key == 'fluid':
+                offer['description'] = FLUID_SURCHARGE
+            offers.append(offer)
+    return {'@type': 'OfferCatalog', '@id': canonical + '#offers',
+            'name': 'Мастер-классы', 'numberOfItems': len(offers), 'itemListElement': offers}
 
 
 def schema(route, canonical, meta, origin):
@@ -93,8 +114,14 @@ def schema(route, canonical, meta, origin):
     graph = [website, business, founder, page]
     if not path or path == ['studio'] or path == ['contacts']:
         page['mainEntity'] = _ref(business_id)
-    elif path == ['kamila']:
+    elif path in (['kamila'], ['links']):
         page['mainEntity'] = _ref(founder_id)
+        if path == ['links']:
+            founder['telephone'] = re.sub(r'[^+0-9]', '', supplied['founder_phone_display'])
+    elif path == ['catalog']:
+        catalog = _catalog_offers(canonical, workshops, business_id)
+        page['mainEntity'] = _ref(catalog['@id'])
+        graph.append(catalog)
 
     if path:
         labels = [('Главная', home)]

@@ -19,6 +19,20 @@ CYR=re.compile(r'[А-Яа-яЁё]')
 LOCALES=('ru','en')
 PUBLIC_ROBOTS='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
 
+# Former public pages are removed from static output and retain a permanent redirect.
+RETIRED_ROUTES = {
+    'catalog/interior/': 'catalog/',
+    'catalog/interior/m/': 'catalog/',
+    'catalog/interior/l/': 'catalog/',
+    'catalog/interior/pro/': 'catalog/',
+    'catalog/candles/dessert-s/': 'catalog/candles/',
+}
+
+def remove_retired_pages(out):
+    for locale in ('', 'en'):
+        for route in RETIRED_ROUTES:
+            (out / locale / route / 'index.html').unlink(missing_ok=True)
+
 def urlpath(route,lang):
     return ('/en/' if lang=='en' else '/')+route.removesuffix('index.html')
 
@@ -193,6 +207,7 @@ def compile_page(route,lang,out,src,routes,d,diary):
 def compile_site(out):
     from delux_diaries import entries
     out=Path(out);d=read_dictionary()
+    remove_retired_pages(out)
     diaries={'blog/'+r['slug']+'/index.html':r for r in entries()}
     routes={p.relative_to(out).as_posix() for p in out.rglob('index.html') if p.relative_to(out).parts[0] not in ('en','brandbook')}
     original={}
@@ -232,11 +247,10 @@ def write_search_files(out):
         request='/'+path.relative_to(out).as_posix()
         config['redirects'].append({'source':request,'destination':request.removesuffix('index.html'),'permanent':True})
     for locale in ('/', '/en/'):
-        catalog = locale + 'catalog/'
-        for variant in ('', 'm/', 'l/', 'pro/'):
-            old_page = catalog + 'interior/' + variant
-            for source in (old_page, old_page + 'index.html'):
-                config['redirects'].append({'source':source,'destination':catalog,'permanent':True})
+        for old_route, destination in RETIRED_ROUTES.items():
+            for suffix in ('', 'index.html'):
+                config['redirects'].append({'source':locale + old_route + suffix,
+                                            'destination':locale + destination,'permanent':True})
     for pattern in ('/blog/istochniki/facts.json','/media/works/Delux-Art-Transparent-Works.zip'):
         config['headers'].append({'source':pattern,'headers':[{'key':'X-Robots-Tag','value':'noindex, follow'}]})
     (out.parent/'vercel.json').write_text(json.dumps(config,indent=2)+'\n','utf-8')

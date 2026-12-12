@@ -33,9 +33,8 @@
 .dc-shop .choice-image img {position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;object-fit:contain}
 .dc-shop .choice-image img.dc-native-art {object-fit:scale-down;padding:6%;filter:drop-shadow(3px 4px 3px #4e322c45)}
 .dc-shop .choice-image.piece-candles-m img {object-fit:contain;padding:0;filter:none}
-.dc-shop .piece-candles-dessert-s {background:#ddc8ad url("media/atelier-daylight.webp") center 54% / cover}
 .dc-shop .piece-candles-dessert-m {background:#d4afa2 url("media/atelier-light.webp") center 59% / cover}
-.dc-shop .piece-candles-dessert-s img,.dc-shop .piece-candles-dessert-m img {
+.dc-shop .piece-candles-dessert-m img {
   width:67%;height:83%;left:17%;top:12%;filter:drop-shadow(1px 5px 3px #5435213d)
 }
 .dc-shop .choice-group[data-category~="intuitive"] .choice-image {background:linear-gradient(130deg,#efe8db,#d4d7c7)}
@@ -57,6 +56,24 @@
 .dc-shop .dc-techniques h2 {color:#4b3036}
 .dc-shop .dc-technique-grid {align-items:stretch}
 .dc-shop .dc-technique-note {align-items:center}
+.dc-shop .technique-prices {grid-column:1/-1;align-self:end}
+.dc-shop .technique-prices ul {list-style:none;padding:0;margin:0}
+.dc-shop .technique-prices li {
+  display:grid;grid-template-columns:1.75rem minmax(0,1fr) auto;align-items:center;gap:6px;
+  padding:7px 0;border-top:1px solid var(--collection-rule);scroll-margin-top:calc(var(--mast-height,74px) + 10px);
+}
+.dc-shop .technique-prices li:target {border-color:#9c735a}
+.dc-shop .technique-prices li>span {color:#624e47;font-weight:600}
+.dc-shop .technique-prices strong {color:var(--collection-wine);font-variant-numeric:tabular-nums}
+.dc-shop .technique-prices .choice-book {width:auto;margin:0}
+.dc-shop .technique-prices .technique-surcharge {margin:3px 0 0;color:#624e47;font-size:14px;line-height:1.4}
+.fluid-figurines {grid-column:1/-1;min-width:0;scroll-margin-top:calc(var(--mast-height,74px) + 10px)}
+.fluid-figurines h4 {margin:0 0 10px;color:#452b32;font:500 clamp(20px,1.8vw,25px)/1.15 var(--serif)}
+.fluid-figurines ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px;margin:0;padding:0;list-style:none}
+.fluid-figurines a {display:grid;align-content:start;gap:5px;height:100%;min-height:44px;color:#59453e;font:500 13px/1.3 "Segoe UI",sans-serif}
+.fluid-figurines img {display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:contain;background:#f1e8dc;border-radius:9px}
+.fluid-figurines a:is(:hover,:focus-visible) span {text-decoration:underline;text-underline-offset:.2em}
+.fluid-figurines span {overflow-wrap:anywhere}
 @media(max-width:850px) {
   .dc-shop .choice-group ul {grid-template-columns:repeat(2,minmax(0,1fr))}
   .dc-shop .shop-header {align-items:start;flex-direction:column}

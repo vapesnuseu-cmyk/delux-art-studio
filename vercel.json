@@ -111,11 +111,6 @@
       "permanent": true
     },
     {
-      "source": "/catalog/candles/dessert-s/index.html",
-      "destination": "/catalog/candles/dessert-s/",
-      "permanent": true
-    },
-    {
       "source": "/catalog/candles/index.html",
       "destination": "/catalog/candles/",
       "permanent": true
@@ -256,11 +251,6 @@
       "permanent": true
     },
     {
-      "source": "/en/catalog/candles/dessert-s/index.html",
-      "destination": "/en/catalog/candles/dessert-s/",
-      "permanent": true
-    },
-    {
       "source": "/en/catalog/candles/index.html",
       "destination": "/en/catalog/candles/",
       "permanent": true
@@ -316,6 +306,11 @@
       "permanent": true
     },
     {
+      "source": "/en/links/index.html",
+      "destination": "/en/links/",
+      "permanent": true
+    },
+    {
       "source": "/en/studio/index.html",
       "destination": "/en/studio/",
       "permanent": true
@@ -333,6 +328,11 @@
     {
       "source": "/kamila/index.html",
       "destination": "/kamila/",
+      "permanent": true
+    },
+    {
+      "source": "/links/index.html",
+      "destination": "/links/",
       "permanent": true
     },
     {
@@ -381,6 +381,16 @@
       "permanent": true
     },
     {
+      "source": "/catalog/candles/dessert-s/",
+      "destination": "/catalog/candles/",
+      "permanent": true
+    },
+    {
+      "source": "/catalog/candles/dessert-s/index.html",
+      "destination": "/catalog/candles/",
+      "permanent": true
+    },
+    {
       "source": "/en/catalog/interior/",
       "destination": "/en/catalog/",
       "permanent": true
@@ -418,6 +428,16 @@
     {
       "source": "/en/catalog/interior/pro/index.html",
       "destination": "/en/catalog/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/candles/dessert-s/",
+      "destination": "/en/catalog/candles/",
+      "permanent": true
+    },
+    {
+      "source": "/en/catalog/candles/dessert-s/index.html",
+      "destination": "/en/catalog/candles/",
       "permanent": true
     }
   ],

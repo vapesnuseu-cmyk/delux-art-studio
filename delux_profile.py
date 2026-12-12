@@ -1,4 +1,7 @@
 """Kamila's portrait and byline for the homepage and her own studio profile."""
+from html import escape
+from delux_channels import channels, urls
+
 NAME='Камила Рамазанова'
 ROLE='Основательница Delux Art Studio'
 TEACHING='Всё началось с моего первого опыта преподавания живописи.'
@@ -25,4 +28,22 @@ def detail(crumbs):
     <p>{TEACHING} Когда я увидела счастливые лица учеников, которые искренне радовались своим результатам и благодарили за занятия, я поняла — это моё. Мне захотелось создать особенный творческий уголок, где каждый сможет расслабиться, отвлечься от суеты и получить море положительных эмоций.</p>
     <p>У меня два диплома об окончании художественных школ, а сейчас я получаю высшее образование по специальности «архитектор-дизайнер».</p>
     <p>Добро пожаловать в мою студию Deluxe Art — место, где рождается вдохновение! ✨</p>
-    <div class="hero-actions"><a class="primary" href="../studio/index.html">Заглянуть в мастерскую</a><a class="textlink" href="../contacts/index.html">Связаться со мной</a></div></section></div></div>'''
+    <div class="hero-actions"><a class="primary" href="../studio/index.html">Заглянуть в мастерскую</a><a class="textlink" href="../contacts/index.html">Связаться со мной</a>
+    <a class="textlink" href="../links/index.html">Студия в соцсетях</a></div></section></div></div>'''
+
+
+def profile_links():
+    social = ''.join(
+        f'<li><a href="{escape(urls[source], quote=True)}" data-platform="{label}">{label}<span aria-hidden="true">↗</span></a></li>'
+        for label, source, _ in channels
+    )
+    return f'''<article class="profile-links"><div class="profile-links-inner">
+    <header class="profile-links-heading"><img src="../media/founder.webp" width="876" height="1280" alt="{NAME}" fetchpriority="high">
+    <div><p>{ROLE}</p><h1>{NAME}</h1></div></header>
+    <div class="profile-links-intro"><p>Привет! Я учусь на архитектора-дизайнера и веду мастер-классы в Москве. Когда я начала преподавать живопись, мне захотелось открыть свою студию. Так появилась Delux Art.</p>
+    <a class="textlink" href="../kamila/index.html">Моя история <span aria-hidden="true">→</span></a></div>
+    <nav class="profile-links-nav" aria-label="Сайт и соцсети студии">
+    <a class="profile-links-site" href="../index.html">Сайт Delux Art Studio <span aria-hidden="true">→</span></a>
+    <ul>{social}</ul></nav>
+    <dl class="profile-links-phones"><div><dt>Телефон студии</dt><dd><a href="tel:+79804673380">+7 980 467-33-80</a></dd></div>
+    <div><dt>Личный номер Камилы</dt><dd><a href="tel:+79994779993">+7 999 477-99-93</a></dd></div></dl></div></article>'''

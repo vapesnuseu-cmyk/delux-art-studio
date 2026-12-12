@@ -158,7 +158,7 @@
       dialog.querySelector(first)?.focus({preventScroll:true})
     }
     const offerings = {
-      'Scented candles':['Scented Candles M','Dessert Candles S','Dessert Candles M'],
+      'Scented candles':['Scented Candles M','Dessert Candles M'],
       'Acrylic painting':['Acrylic M','Acrylic L'],
       'Right-brain painting':['Intuitive Painting M','Intuitive Painting L','Intuitive Painting PRO'],
       'Art parties':['Art party','Creative date','Hen party','Children’s party']

@@ -4,15 +4,16 @@ from urllib.parse import urlencode
 
 from delux_common import shell
 from delux_channels import links as social_links, booking_actions
-from delux_works import COLLECTIONS, SUPPLIED_PAINTINGS, frames, frame_for, photo_for, supplied_photo
+from delux_works import SUPPLIED_PAINTINGS, frames, frame_for, photo_for, supplied_photo
 from delux_profile import detail as founder_profile
+from delux_profile import profile_links
 
 INTRO = 'Привет, я Камила! Мне 18 лет, и я изучаю дизайн и архитектуру в университете. С детства люблю рисовать и делать что-то своими руками. Я открыла Delux Art Studio в Москве. Приходите ко мне в мастерскую — будем творить вместе!'
 ADDRESS = 'Москва, улица Крупской, 5'
 YANDEX_BUILDING_URL = 'https://yandex.ru/maps/213/moscow/house/Z04YcwVnQUIBQFtvfXp5cH5qYQ==/'
-WORKS = ((25,'Зимние сюжеты в рамках'),(3,'Картина с жемчугом «Ночное небо»'),(23,'Рельефные картины'),
+WORKS = ((3,'Картина с жемчугом «Ночное небо»'),
          (12,'Эпоксидная смола'),(16,'Флюид-арт'),(13,'Десертная свеча с ягодами'),
-         (15,'Шоколадная свеча'),(6,'Две десертные свечи'),(4,'Праздничная открытка'))
+         (15,'Шоколадная свеча'),(6,'Две десертные свечи'))
 ROOMS = ((5,'Стол для занятий'),(7,'Зал мастерской'),
          (9,'Столик в вечернем свете'),(10,'Уголок с диваном'),(11,'Свет на кирпичной стене'),
          (14,'Вход в мастерскую'))
@@ -72,15 +73,12 @@ def kamila(media):
     return founder_profile(crumbs)
 
 def gallery(media):
-    # Keep both framing collections individually browsable and show the group photographs separately.
-    works_list=[(i,t) for i,t in WORKS if i not in COLLECTIONS]
-    works_list.extend((item['id'],item['title']) for item in frames().values())
+    works_list=list(WORKS)
     works_list.extend((key,painting[0]) for key,painting in SUPPLIED_PAINTINGS.items())
     works=''.join(photo(media,i,t,prefix='../',eager=n==0,context='work') for n,(i,t) in enumerate(works_list))
-    originals=''.join(f'<a class="textlink" data-lightbox data-description="{escape(media[i]["alt"],quote=True)}" href="../{escape(media[i]["src"],quote=True)}">{label}</a>' for i,label in ((23,'Пять золотистых рельефов'),(25,'Шесть зимних сюжетов')))
     rooms=''.join(photo(media,i,t,prefix='../') for i,t in ROOMS)
     return f'''<div class="page-tint"><div class="container">{crumbs('Галерея')}<header class="page-intro"><p class="eyebrow"><span class="dash"></span> ФОТОГРАФИИ СТУДИИ</p><h1>Создано <i>руками</i></h1><p class="page-lede">Рельеф на холсте, цветной акрил и десертные свечи. Откройте фотографию, чтобы рассмотреть фактуру и детали.</p><div class="page-jump"><a class="textlink" href="#works">Работы</a><a class="textlink" href="#album">Альбом мастерской</a></div></header></div></div>
-    <section id="works" class="container sub-section archive-section"><h2>Работы <i>студии</i></h2><div class="archive-grid" data-gallery>{works}</div><aside class="work-collection-sources" aria-label="Исходные фотографии подборок"><p>Исходные фотографии подборок</p><div data-gallery>{originals}</div></aside><a class="textlink section-link" href="../media/works/Delux-Art-Transparent-Works.zip" download>Скачать работы без фона · PNG</a></section>
+    <section id="works" class="container sub-section archive-section"><h2>Работы <i>студии</i></h2><div class="archive-grid" data-gallery>{works}</div></section>
     <section id="album" class="album-section"><div class="container sub-section"><p class="eyebrow"><span class="dash"></span> ЗА КАДРОМ</p><div class="section-intro"><h2>Альбом <i>мастерской</i></h2><p>Зал, свет и небольшие детали, которые создают настроение в студии.</p></div><div class="archive-grid room-archive" data-gallery>{rooms}</div></div></section>'''
 
 def studio_map():
@@ -103,7 +101,7 @@ def contacts(media):
     <button type="button" class="textlink form-trigger booking-demo" data-inquiry>Посмотреть пример формы записи</button></div>'''
 
 def build(out,media):
-    for slug,title,content in [('studio','О студии',studio(media)),('kamila','Об основательнице',kamila(media)),('gallery','Галерея работ и мастерской',gallery(media)),('contacts','Контакты',contacts(media))]:
+    for slug,title,content in [('studio','О студии',studio(media)),('kamila','Об основательнице',kamila(media)),('links','Сайт и соцсети студии',profile_links()),('gallery','Галерея работ и мастерской',gallery(media)),('contacts','Контакты',contacts(media))]:
         target=out/slug/'index.html'
         target.parent.mkdir(parents=True,exist_ok=True)
         target.write_text(shell(title,content,depth=1,section=slug),encoding='utf-8')
