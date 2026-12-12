@@ -8,7 +8,6 @@ from delux_works import SUPPLIED_PAINTINGS, frames, frame_for, photo_for, suppli
 from delux_profile import detail as founder_profile
 from delux_profile import profile_links
 
-INTRO = 'Привет, я Камила! Мне 18 лет, и я изучаю дизайн и архитектуру в университете. С детства люблю рисовать и делать что-то своими руками. Я открыла Delux Art Studio в Москве. Приходите ко мне в мастерскую — будем творить вместе!'
 ADDRESS = 'Москва, улица Крупской, 5'
 YANDEX_BUILDING_URL = 'https://yandex.ru/maps/213/moscow/house/Z04YcwVnQUIBQFtvfXp5cH5qYQ==/'
 WORKS = ((3,'Картина с жемчугом «Ночное небо»'),
