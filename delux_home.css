@@ -1,7 +1,6 @@
 .home-journal,
 .home-faq {padding-block:clamp(24px,4vw,48px)}
 .home-journal-heading,
-.home-contact-inner,
 .home-contact-actions,
 .studio-footer-inner {display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
 .home-journal-heading {margin-bottom:16px}
@@ -39,17 +38,17 @@
 .contact-page {padding-bottom:clamp(40px,7vw,80px)}
 .contact-page .contact-info h2 {font:500 clamp(28px,3.4vw,42px)/1.12 var(--serif);margin:0 0 16px}
 .contact-page #map {min-width:0;scroll-margin-top:calc(var(--mast-height,74px) + 12px)}
-.contact-page .studio-location-map {
-  display:block;width:100%;height:clamp(245px,29vw,350px);margin-top:14px;
+.studio-location-map {
+  display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:clamp(245px,29vw,350px);
   border:1px solid #d5c6b8;border-radius:12px;background:#f1e9df;
 }
+.contact-page .studio-location-map {margin-top:14px}
 .contact-page #social {scroll-margin-top:100px}
 .reel-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0;margin:0}
 .reel-links li {border-bottom:1px solid var(--line)}
 .reel-links a {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 14px 0;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:640px) {
-  .home-contact-inner,.home-contact-actions {align-items:flex-start}
-  .home-contact-inner {flex-direction:column}
+  .home-contact-actions {align-items:flex-start}
   .studio-footer-inner {justify-content:start;gap:4px 16px}
   .studio-footer-inner .wordmark {flex-basis:100%}
   .reel-links {grid-template-columns:1fr}
@@ -126,14 +125,13 @@
 .home-picks .pick-card:nth-child(3) .dc-card-media {background:linear-gradient(130deg,#e5e6da,#c8caba)}
 .home-picks .pick-card .dc-card-media img {position:absolute;inset:0;height:100%;width:100%;max-height:none;object-fit:cover;background:transparent}
 .home-picks .pick-card .dc-card-media img.dc-native-art {object-fit:contain;padding:7% 9%;filter:drop-shadow(3px 5px 4px #4e322c49)}
-.home-picks .pick-card:nth-child(2) .dc-card-media img {padding:0;object-fit:cover;object-position:50% 56%;filter:none}
+.home-picks .pick-card[href*="catalog/candles/m/"] .dc-card-media img {padding:0;object-fit:contain;filter:none}
 .home-picks .pick-card:nth-child(4) .dc-card-media img {object-position:50% 59%}
 .home-picks .pick-card .pick-info {display:flex;flex-direction:column;justify-content:flex-start;align-items:start;gap:7px;min-height:0;padding:13px 0 10px;border-bottom:1px solid #ded2c3}
 .home-picks .pick-info h3 {font-size:clamp(22px,1.9vw,30px);line-height:1.08;letter-spacing:-.026em}
 .home-picks .pick-meta {gap:2px 6px;margin:0;align-items:baseline}
 .home-picks .pick-meta strong {font-size:15px;color:#4b2835}
 .home-picks .pick-meta span {font-size:13px}
-.pick-credit {position:absolute;bottom:4px;right:5px;padding:1px 4px;border-radius:4px;background:#fff9efe8;color:#503b32;font:10px/1.4 "Segoe UI",sans-serif}
 @media(min-width:681px) and (max-width:960px) {
   .atelier-layout {grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:23px}
   .atelier-copy h1 {font-size:clamp(48px,6.5vw,65px)}

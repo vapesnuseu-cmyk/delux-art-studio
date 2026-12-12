@@ -123,14 +123,28 @@
 .home-faq .home-faq-fold>summary { min-height:60px; }
 .home-faq .home-faq-fold>summary h2 { font-size:clamp(24px,2.45vw,36px); color:#4d3436; }
 .home-contact { color:#fff0da; background:#43232d; padding-block:clamp(32px,4.4vw,65px); }
-.home-contact .home-contact-inner { align-items:center; }
+.home-contact .home-contact-inner { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:center; gap:clamp(24px,5vw,80px); }
 .home-contact h2 { color:#fff0df; font-size:clamp(32px,4.3vw,59px); }
 .home-contact address { color:#ebd4c7; }
-.home-contact .home-contact-actions { display:grid; justify-items:start; gap:6px; }
+.home-contact .home-contact-actions { display:grid; justify-items:start; gap:6px; margin-top:clamp(18px,2.4vw,36px); }
 .home-contact .home-contact-actions>a:first-child {
   padding:0; font:500 clamp(27px,3.2vw,49px)/1.05 var(--serif); color:#fff1df; letter-spacing:-.035em;
 }
 .home-contact .textlink { padding:2px 0; color:#efdac8; border-color:#ba9886; }
+.workshop-benefits { padding-block:clamp(28px,4vw,58px); background:#f6eee3; color:#462832; }
+.workshop-benefits h2 { margin:0 0 clamp(16px,2.4vw,32px); font:500 clamp(31px,4vw,52px)/1.07 var(--serif); letter-spacing:-.035em; }
+.workshop-benefits ul { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(14px,2.4vw,38px); margin:0; padding:0; list-style:none; }
+.workshop-benefits li { display:grid; align-content:start; justify-items:start; gap:10px; padding-top:14px; border-top:1px solid #d5c4b4; font:500 clamp(15px,1.35vw,18px)/1.4 "Segoe UI",sans-serif; }
+.workshop-benefits svg { stroke:#885d45; fill:none; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+.seasonal-note { display:flex; align-items:center; justify-content:space-between; gap:12px 30px; flex-wrap:wrap; margin-top:clamp(24px,3vw,42px); padding:clamp(16px,2.1vw,27px); border-radius:14px; background:#f1e7da; color:#492e35; }
+.seasonal-note h2 { margin:0; font:500 clamp(24px,2.6vw,36px)/1.1 var(--serif); letter-spacing:-.025em; }
+.seasonal-note p { margin:5px 0 0; max-width:56ch; color:#63534f; font:400 15px/1.45 "Segoe UI",sans-serif; }
+.seasonal-note .textlink { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin:0; }
+@media(max-width:760px) {
+  .workshop-benefits ul { grid-template-columns:minmax(0,1fr); gap:0; }
+  .workshop-benefits li { grid-template-columns:24px minmax(0,1fr); align-items:center; column-gap:14px; padding:10px 0; }
+  .seasonal-note { gap:3px; }
+}
 body:has(.atelier-gallery) .studio-footer { background:#331922; color:#fff2de; padding-block:16px; }
 body:has(.atelier-gallery) .studio-footer-inner>a { color:#f0d9ca; }
 body:has(.atelier-gallery) .studio-footer .wordmark { color:#ffefdd; }
@@ -169,6 +183,6 @@ body:has(.atelier-gallery) .studio-footer .wordmark { color:#ffefdd; }
   .home-journal .home-diary-title strong { font-size:clamp(23px,5.5vw,31px); }
   .home-journal .home-diary-title small { font-size:10px; letter-spacing:.05em; }
   .home-journal .home-diary-arrow { display:none; }
-  .home-contact .home-contact-inner { align-items:flex-start; flex-direction:column; gap:16px; }
+  .home-contact .home-contact-inner { grid-template-columns:minmax(0,1fr); gap:18px; }
   .home-contact .home-contact-actions { gap:2px; }
 }

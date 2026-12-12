@@ -9,6 +9,7 @@ from delux_profile import detail as founder_profile
 
 INTRO = 'Привет, я Камила! Мне 18 лет, и я изучаю дизайн и архитектуру в университете. С детства люблю рисовать и делать что-то своими руками. Я открыла Delux Art Studio в Москве. Приходите ко мне в мастерскую — будем творить вместе!'
 ADDRESS = 'Москва, улица Крупской, 5'
+YANDEX_BUILDING_URL = 'https://yandex.ru/maps/213/moscow/house/Z04YcwVnQUIBQFtvfXp5cH5qYQ==/'
 WORKS = ((25,'Зимние сюжеты в рамках'),(3,'Картина с жемчугом «Ночное небо»'),(23,'Рельефные картины'),
          (12,'Эпоксидная смола'),(16,'Флюид-арт'),(13,'Десертная свеча с ягодами'),
          (15,'Шоколадная свеча'),(6,'Две десертные свечи'),(4,'Праздничная открытка'))
@@ -82,20 +83,22 @@ def gallery(media):
     <section id="works" class="container sub-section archive-section"><h2>Работы <i>студии</i></h2><div class="archive-grid" data-gallery>{works}</div><aside class="work-collection-sources" aria-label="Исходные фотографии подборок"><p>Исходные фотографии подборок</p><div data-gallery>{originals}</div></aside><a class="textlink section-link" href="../media/works/Delux-Art-Transparent-Works.zip" download>Скачать работы без фона · PNG</a></section>
     <section id="album" class="album-section"><div class="container sub-section"><p class="eyebrow"><span class="dash"></span> ЗА КАДРОМ</p><div class="section-intro"><h2>Альбом <i>мастерской</i></h2><p>Зал, свет и небольшие детали, которые создают настроение в студии.</p></div><div class="archive-grid room-archive" data-gallery>{rooms}</div></div></section>'''
 
-def contacts(media):
-    route = 'https://yandex.ru/maps/213/moscow/house/Z04YcwVnQUIBQFtvfXp5cH5qYQ==/'
+def studio_map():
     point = '37.527876,55.681295'
     widget = 'https://yandex.ru/map-widget/v1/?' + urlencode({
         'll': point, 'mode': 'whatshere', 'whatshere[point]': point,
         'whatshere[zoom]': '17', 'z': '17', 'lang': 'ru_RU',
     })
+    return f'''<iframe data-yandex-map class="studio-location-map" title="Яндекс Карты — {ADDRESS}" loading="lazy"
+      width="560" height="340" referrerpolicy="strict-origin-when-cross-origin" src="{escape(widget,quote=True)}"></iframe>'''
+
+def contacts(media):
     return f'''<div class="container contact-page">{crumbs('Контакты')}<header class="journal-mast" id="booking"><h1>Запись в студию</h1>
     <p class="journal-lede">Назовите Камиле занятие и удобный день. Она подскажет свободное время и подтвердит запись.</p>
     {booking_actions()}<p class="booking-number">+7 999 477-99-93</p></header>
     <section class="contact-info"><div id="map"><h2>Как нас найти</h2><address>{ADDRESS}</address>
-    <a class="textlink" href="{route}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>
-    <iframe data-yandex-map class="studio-location-map" title="Яндекс Карты — Москва, улица Крупской, 5" loading="lazy"
-      width="560" height="340" referrerpolicy="strict-origin-when-cross-origin" src="{escape(widget,quote=True)}"></iframe></div>
+    <a class="textlink" href="{YANDEX_BUILDING_URL}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>
+    {studio_map()}</div>
     <div id="social"><h2>Соцсети студии</h2>{social_links(exclude=('Telegram',))}</div></section>
     <button type="button" class="textlink form-trigger booking-demo" data-inquiry>Посмотреть пример формы записи</button></div>'''
 

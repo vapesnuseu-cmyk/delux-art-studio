@@ -83,6 +83,9 @@ def verify(root):
             assert len(doc.select('#album [data-album-list] a'))==6,url
             assert doc.select_one('#faq > details:not([open])'),url
             assert not doc.select('.studio-channels'),url
+            assert len(doc.select('.workshop-benefits li svg[aria-hidden=true]'))==5,url
+        if ru in ('/','/catalog/'):
+            assert len(doc.select('.seasonal-note a[href="https://ig.me/m/delux_art_studio"]'))==1,url
         if ru=='/gallery/':
             album=[img['src'] for img in doc.select('#album .room-archive img')]
             assert album==[f'/media/{n:02}.webp' for n in (5,7,9,10,11,14)],(url,album)
@@ -96,15 +99,28 @@ def verify(root):
                 assert book['href']==detail.select_one('#booking .telegram-book')['href'],url
                 assert listing.select_one('.pick-meta strong').get_text()==detail.select_one('.product-meta strong').get_text(),url
             filters={el['data-filter'] for el in doc.select('[data-offer-filter] [data-filter]')}
-            assert {'oil','acrylic','texture','pearl','resin','fluid','intuitive','candles','events'}<=filters,url
-        if ru in ('/catalog/','/catalog/candles/m/'):
-            assert doc.select_one('img[src="/media/workshops/scented-candle.png"]') and '@li.candle' in doc.main.get_text(),url
-        if ru=='/catalog/candles/':
-            assert doc.select_one('img[src="/media/works/06.webp"]'),url
-        if ru=='/contacts/':
-            frame=doc.select_one('#map iframe[data-yandex-map][title]')
-            assert frame and urlsplit(frame['src']).path=='/map-widget/v1/',url
-            assert parse_qs(urlsplit(frame['src']).query)['lang']==[lang+'_RU'],url
+            assert {'oil','acrylic','texture','pearl','resin','fluid','intuitive','candles','events','seasonal'}<=filters,url
+        if ru in ('/catalog/art-events/party/','/catalog/art-events/bachelorette/','/catalog/art-events/kids/'):
+            limit=r'up to (?:8|eight)\b' if lang=='en' else r'до 8\b'
+            assert re.search(limit,doc.main.get_text(' ',strip=True),re.I),url
+            assert not doc.select_one('a[href$="/22.webp"]'),url
+        if ru in ('/', '/catalog/', '/catalog/candles/', '/catalog/candles/m/', '/catalog/candles/dessert-s/', '/catalog/candles/dessert-m/'):
+            candle = '/media/workshops/orange-cinnamon-candles'
+            shot = doc.select_one(f'img[src="{candle}.webp"]')
+            assert shot and shot['alt'] and (shot['width'], shot['height']) == ('1280', '1169'),url
+            assert not doc.select('[src*="/scented-candle."], [href*="/scented-candle."]') and '@li.candle' not in doc.main.get_text(),url
+            if ru in ('/catalog/candles/', '/catalog/candles/m/'):
+                assert shot.parent.has_attr('data-lightbox') and shot.parent['href'] == candle+'.png',url
+                assert image == 'media/share/workshops/orange-cinnamon-candles.jpg',url
+        if ru in ('/','/contacts/'):
+            section=doc.select_one('#contacts' if ru=='/' else '#map')
+            frames=section.select('iframe[data-yandex-map][title]')
+            assert len(frames)==1 and frames[0]['loading']=='lazy',url
+            src=urlsplit(frames[0]['src'])
+            assert src.hostname=='yandex.ru' and src.path=='/map-widget/v1/',url
+            params=parse_qs(src.query)
+            assert params['lang']==[lang+'_RU'] and params['whatshere[point]']==params['ll'],url
+            assert section.select_one('a[href^="https://yandex.ru/maps/213/moscow/house/"]'),url
         if ru=='/catalog/candles/dessert-s/':
             assert doc.select_one('img[src="/media/works/13.webp"]'),url
         if ru in ('/catalog/acrylic/','/catalog/acrylic/m/','/catalog/acrylic/l/'):

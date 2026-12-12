@@ -33,10 +33,11 @@ SUPPLIED_PAINTINGS = {
     'right-brain-abstract': ('Абстракция · правополушарное рисование',
                              'Абстрактная картина для правополушарного рисования с крупными светлыми, бирюзовыми и красными мазками.', 232, 299),
 }
+SCENTED_KEY = 'orange-cinnamon-candles'
 SUPPLIED_REFERENCES = {
     **SUPPLIED_PAINTINGS,
-    'scented-candle': ('Ароматические свечи с пряностями',
-                       'Две свечи в стеклянных стаканах с дольками апельсина, корицей и бадьяном. Фото @li.candle.', 232, 317),
+    SCENTED_KEY: ('Ароматические свечи «Апельсин и корица»',
+                  'Две свечи Delux Art в стеклянных баночках с апельсином, корицей и бадьяном. На переднем плане горит фитиль.', 1280, 1169),
 }
 
 def supplied_image(key):
@@ -97,6 +98,8 @@ def frame_for(frame_id, prefix=''):
 def supplied_photo(key, prefix=''):
     path, alt = supplied_image(key)
     _,_,width,height = SUPPLIED_REFERENCES[key]
+    if key == SCENTED_KEY:
+        return Photo(prefix+path.removesuffix('.png')+'.webp',prefix+path,alt,alt,width,height,False,individual=True)
     return Photo(prefix+path,prefix+path,alt,alt,width,height,False,individual=True,native_crop=True)
 
 def photo_for(record, *, context, prefix=''):
@@ -139,6 +142,9 @@ def build_assets(out):
     workshop_dir.mkdir(parents=True,exist_ok=True)
     for key in SUPPLIED_REFERENCES:
         shutil.copyfile(ROOT/'media-source'/(key+'.png'),workshop_dir/(key+'.png'))
+    from PIL import Image
+    with Image.open(ROOT/'media-source'/(SCENTED_KEY+'.png')) as original:
+        original.save(workshop_dir/(SCENTED_KEY+'.webp'), 'WEBP', quality=92, method=6)
     for i in WORK_ALTS:
         export_webp(CUTOUTS / f'{i:02}.png', dest / f'{i:02}.webp')
     shutil.copyfile(ROOT / 'delux_works.css', Path(out) / 'works.css')

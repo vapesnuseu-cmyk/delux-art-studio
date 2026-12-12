@@ -1,6 +1,7 @@
 """Kamila's portrait and byline for the homepage and her own studio profile."""
 NAME='Камила Рамазанова'
-ROLE='Основательница Delux Art Studio. Изучаю дизайн и архитектуру в университете.'
+ROLE='Основательница Delux Art Studio'
+TEACHING='Всё началось с моего первого опыта преподавания живописи.'
 def card(prefix='',detail=False):
     tag='h1' if detail else 'p'
     src=prefix+'media/founder.webp'
@@ -13,12 +14,15 @@ def home():
     return f'''<section class="home-spread kamila-spread founder-profile" id="kamila" data-home-page="kamila/index.html" aria-labelledby="home-kamila-title">
     <div class="container profile-layout">
     <h2 class="profile-main-heading" id="home-kamila-title">ОБ ОСНОВАТЕЛЬНИЦЕ</h2>{card()}
-    <div class="profile-story"><p>Привет, я Камила! С детства люблю рисовать и делать что-то своими руками. Теперь у меня есть мастерская, куда я могу пригласить вас.</p>
+    <div class="profile-story"><p>{TEACHING}</p>
     <a class="textlink" href="kamila/index.html">Моя история <span aria-hidden="true">↗</span></a></div></div></section>'''
 
 def detail(crumbs):
     return f'''<div class="founder-profile profile-detail"><div class="container">{crumbs('Об основательнице')}</div>
     <div class="container profile-layout"><p class="profile-main-heading">ОБ ОСНОВАТЕЛЬНИЦЕ</p>{card('../',detail=True)}
-    <section class="profile-story"><h2>Привет, я Камила!</h2><p>Мне 18 лет, и я изучаю дизайн и архитектуру в университете. С детства люблю рисовать и делать что-то своими руками.</p>
-    <p>Я открыла Delux Art Studio в Москве. Приходите ко мне в мастерскую — будем творить вместе!</p>
+    <section class="profile-story"><h2>Привет!</h2>
+    <p>Я Камила, мне 18 лет, и с 16 лет я шла к своей главной мечте — открытию собственной арт-студии.</p>
+    <p>{TEACHING} Когда я увидела счастливые лица учеников, которые искренне радовались своим результатам и благодарили за занятия, я поняла — это моё. Мне захотелось создать особенный творческий уголок, где каждый сможет расслабиться, отвлечься от суеты и получить море положительных эмоций.</p>
+    <p>У меня два диплома об окончании художественных школ, а сейчас я получаю высшее образование по специальности «архитектор-дизайнер».</p>
+    <p>Добро пожаловать в мою студию Deluxe Art — место, где рождается вдохновение! ✨</p>
     <div class="hero-actions"><a class="primary" href="../studio/index.html">Заглянуть в мастерскую</a><a class="textlink" href="../contacts/index.html">Связаться со мной</a></div></section></div></div>'''

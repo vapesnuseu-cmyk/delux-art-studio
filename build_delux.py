@@ -8,7 +8,7 @@ from delux_common import shell
 from delux_profile import home as founder_home
 from delux_pages import photo as studio_photo, studio_album, build as build_pages
 from delux_blog import build as build_blog
-from delux_home import journal as home_journal, contact as home_contact
+from delux_home import benefits, journal as home_journal, contact as home_contact
 from delux_social import build as build_social
 from delux_video import build as build_video
 from delux_catalog import featured_candle, home_section, build as build_catalog
@@ -41,11 +41,11 @@ faqs='''<section class="home-faq container" id="faq" aria-labelledby="faq-title"
 <summary><h2 id="faq-title">Вопросы перед визитом</h2></summary><div class="questions">
 <details><summary>Как выбрать дату занятия?<span aria-hidden="true">+</span></summary><p>Позвоните Камиле или напишите ей через <a href="contacts/index.html#social">страницу контактов</a>. Назовите мастер-класс, который вам интересен, и студия предложит свободные даты.</p></details>
 <details><summary>Сколько длится мастер-класс?<span aria-hidden="true">+</span></summary><p>В прайсе указаны занятия от полутора до трёх часов. Длительность зависит от формата. Подробности есть на странице каждого мастер-класса.</p></details>
-<details><summary>Можно ли прийти компанией?<span aria-hidden="true">+</span></summary><p>Да. Для компаний есть арт-вечеринки, девичники и детские праздники. Условия и размер группы указаны в разделе <a href="catalog/art-events/index.html">«Арт-вечеринки»</a>.</p></details></div></details></section>'''
+<details><summary>Можно ли прийти компанией?<span aria-hidden="true">+</span></summary><p>Да. На арт-вечеринку или девичник можно прийти компанией до 8 человек. На детский праздник — до 8 детей. Цены и длительность — в разделе <a href="catalog/art-events/index.html">«Арт-вечеринки»</a>.</p></details></div></details></section>'''
 
 opening='<div class="home-opening">'+hero+'</div>'
 catalog_intro=home_section().replace('<section data-catalog','<section data-home-page="catalog/index.html" data-catalog',1)
-main=opening+catalog_intro+gallery+studio+home_journal()+faqs+home_contact()
+main=opening+catalog_intro+benefits()+gallery+studio+home_journal()+faqs+home_contact()
 (OUT/'index.html').write_text(shell('Творческие мастер-классы в Москве',main),encoding='utf-8')
 shutil.copyfile(ROOT/'delux_home.css',OUT/'home.css')
 (OUT/'media').mkdir(exist_ok=True)

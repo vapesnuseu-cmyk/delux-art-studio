@@ -4,12 +4,11 @@ from pathlib import Path
 from html import escape
 from delux_channels import booking_actions
 from delux_channels import urls
-from delux_works import MEDIA, SUPPLIED_PAINTINGS, supplied_photo, supplied_image, photo_for, build_assets
+from delux_works import MEDIA, SCENTED_KEY, SUPPLIED_PAINTINGS, supplied_photo, supplied_image, photo_for, build_assets
 
 ABSTRACT = supplied_image('right-brain-abstract')
 ACRYLIC = supplied_image('acrylic-rabbit')
-SCENTED = supplied_image('scented-candle')
-SCENTED_CREDIT = 'Предоставленный пример декора. Фото @li.candle.'
+SCENTED = supplied_image(SCENTED_KEY)
 
 
 @dataclass(frozen=True)
@@ -49,11 +48,11 @@ FORMATS = (
     Format("art-events", "Арт-вечеринки", "events", 7,
            "Мастерская с общим столом и праздничными украшениями",
            "Студия принимает компании друзей, пары и детские группы. Для вечеринки, девичника и детского праздника мастерскую закрывают для вашей компании.",
-           "2 700", (22,), (
-               ("Арт-вечеринка", "3 000", "Проведите творческую вечеринку в мастерской. Студия только для вашей группы от 6 человек.", "3 часа"),
+           "2 700", (), (
+               ("Арт-вечеринка", "3 000", "Соберите компанию до 8 человек на арт-вечеринку. Мастерская будет только для вас.", "3 часа"),
                ("Свидание", "8 500", "Приходите вдвоём на индивидуальный творческий мастер-класс со свечами и вином.", ""),
-               ("Девичник", "2 800", "Устройте творческий девичник для компании от 8 человек. Студия будет только для вас.", "2 часа"),
-               ("Детский праздник", "2 700", "Соберите до 6 детей на творческое занятие. На время праздника студия будет только для вашей группы.", "2 часа"),
+               ("Девичник", "2 800", "Устройте творческий девичник для компании до 8 человек. Студия будет только для вас.", "2 часа"),
+               ("Детский праздник", "2 700", "Соберите до 8 детей на творческое занятие. На время праздника студия будет только для вашей группы.", "2 часа"),
            )),
 )
 
@@ -61,6 +60,7 @@ CATEGORIES = {
     'all':'Все форматы', 'painting':'Живопись', 'oil':'Живопись маслом', 'acrylic':'Живопись акрилом',
     'texture':'Текстурная живопись', 'pearl':'Картина с жемчугом', 'resin':'Эпоксидная смола',
     'fluid':'Флюид-арт', 'intuitive':'Правополушарное рисование', 'candles':'Свечи', 'events':'Арт-вечеринки',
+    'seasonal':'Сезонные мастер-классы',
 }
 
 # These are studio-confirmed techniques. Their separate prices and durations
@@ -158,18 +158,24 @@ def featured_candle():
     <span class="pick-meta"><strong>{format_price(price)}</strong><span>{duration}</span></span>
     <span class="atelier-open" aria-hidden="true">↗</span></span></a>'''
 
+def seasonal_note():
+    return '''<aside class="seasonal-note" data-category="seasonal" aria-labelledby="seasonal-title">
+    <div><h2 id="seasonal-title">Сезонные мастер-классы</h2>
+    <p>Темы, даты, стоимость и все подробности уточняйте в директе студии.</p></div>
+    <a class="textlink" href="https://ig.me/m/delux_art_studio" target="_blank" rel="noopener noreferrer">Написать в директ <span aria-hidden="true">↗</span></a></aside>'''
+
+
 def home_section():
     cards = []
     for key, (slug, headline) in PICKS.items():
         fmt = next(f for f in FORMATS if f.slug == key)
         _, cover, _, price, _, duration = next(item for item in _items(fmt) if item[0] == slug)
-        credit = '<small class="pick-credit">Фото @li.candle</small>' if cover == SCENTED else ''
         cards.append(f'''<a class="pick-card" href="catalog/{fmt.slug}/{slug}/index.html">
-        <div class="dc-card-media">{_view(fmt,cover,'').img()}{credit}</div><div class="pick-info"><h3>{headline}</h3>
+        <div class="dc-card-media">{_view(fmt,cover,'').img()}</div><div class="pick-info"><h3>{headline}</h3>
         <div class="pick-meta"><strong>{format_price(price)}</strong><span>{duration}</span>{group_price_note(fmt,slug)}</div></div></a>''')
     return f'''<section data-catalog id="formats" class="dc-section home-picks"><span id="catalog"></span><div class="dc-container">
     <div class="pick-heading"><h2>Мастер-классы</h2><a class="textlink pick-more" href="catalog/index.html#products">Весь каталог <span aria-hidden="true">→</span></a></div>
-    <div class="pick-grid">{''.join(cards)}</div></div></section>'''
+    <div class="pick-grid">{''.join(cards)}</div>{seasonal_note()}</div></section>'''
 
 def _technique_details():
     cards=[]
@@ -187,10 +193,9 @@ def catalog_page():
         rows=[]
         for slug, cover, title, price, description, duration in _items(fmt):
             photo=_view(fmt,cover,'../').img(eager=(fmt.slug=='candles' and slug=='dessert-s'))
-            credit='<small class="pick-credit">Фото @li.candle</small>' if cover==SCENTED else ''
             rows.append(f'''<li class="collection-piece">
             <a class="offer-choice" href="{fmt.slug}/{slug}/index.html">
-            <div class="choice-image piece-{fmt.slug}-{slug}">{photo}{credit}</div>
+            <div class="choice-image piece-{fmt.slug}-{slug}">{photo}</div>
             <div class="choice-text"><h3>{escape(_PRODUCT_HEADINGS[fmt.slug,slug])}</h3>
             <div class="pick-meta"><strong>{format_price(price)}</strong><span>{duration or DURATION_ON_REQUEST}</span></div></div></a>
             {group_price_note(fmt,slug)}
@@ -203,16 +208,16 @@ def catalog_page():
     return f'''<div id="formats" class="dc-section dc-shop" data-catalog><div class="dc-container" id="catalog">
     <header id="products" class="shop-header"><h1>Мастер-классы <i>в Москве</i></h1>
     <label class="shop-filter" hidden>Вид занятия <select data-offer-filter>{options}</select></label></header>
-    <div class="choice-grid" data-result-section>{''.join(groups)}</div>{_technique_details()}</div></div>'''
+    <div class="choice-grid" data-result-section>{''.join(groups)}</div>{_technique_details()}{seasonal_note()}</div></div>'''
 
 def detail(f):
     introductions = {
         'candles': 'Залейте ароматическую свечу в баночке. Выберите украшения или сделайте декор в виде десерта.',
         'acrylic': 'Напишите картину 30 × 40 см. Выберите холст на картоне или на подрамнике.',
         'intuitive-painting': 'Нарисуйте картину на прямоугольном или квадратном холсте. Индивидуальные занятия проходят в будни.',
-        'art-events': 'Выберите творческую встречу для двоих, друзей или детей. Итоговую цену для группы уточнит студия.',
+        'art-events': 'Приходите вдвоём на творческое свидание или соберите до 8 человек на праздник. Итоговую цену для группы уточнит студия.',
     }
-    cover = _view(f, 6 if f.slug == 'candles' else f.cover, '../../')
+    cover = _view(f, f.cover, '../../')
     cover_link = cover.link(f'Открыть оригинал фотографии «{f.title}»', 'collection-image', eager=True, show_label=False)
     rows = []
     for slug, _, title, price, description, duration in _items(f):
@@ -224,6 +229,7 @@ def detail(f):
         f'<a href="../../media/{i:02}.webp" data-lightbox><img loading="lazy" decoding="async" src="../../media/{i:02}.webp" '
         f'width="{MEDIA[i]["width"]}" height="{MEDIA[i]["height"]}" alt="{escape(MEDIA[i]["alt"],quote=True)}"></a>'
         for i in f.boards)
+    price_board = f'<details class="dc-price-board collection-board"><summary>Посмотреть оригинальный прайс</summary><div data-gallery>{boards}</div></details>' if boards else ''
     return f'''<article class="workshop-collection collection-{f.slug} dc-container">
     <nav class="collection-breadcrumbs" aria-label="Навигация по каталогу"><a href="../../index.html">Главная</a>
     <span aria-hidden="true">/</span><a href="../index.html#products">Мастер-классы</a></nav>
@@ -234,7 +240,7 @@ def detail(f):
     <figure class="collection-plate" data-gallery>{cover_link}</figure></header>
     <section class="collection-options" id="variants" aria-labelledby="variant-heading">
     <h2 id="variant-heading">Варианты и запись</h2><ul>{''.join(rows)}</ul></section>
-    <details class="dc-price-board collection-board"><summary>Посмотреть оригинальный прайс</summary><div data-gallery>{boards}</div></details>
+    {price_board}
     </article>'''
 
 
@@ -244,7 +250,7 @@ def product(f, item):
     media_style = 'print'
     caption = 'Пример работы в этой технике'
     if photo == SCENTED:
-        caption = SCENTED_CREDIT
+        media_style, caption = 'photo', 'Свечи Delux Art «Апельсин и корица»'
     elif f.category == 'events':
         media_style, caption = 'room', 'Мастерская Delux Art Studio'
     elif view.cutout:
@@ -253,6 +259,7 @@ def product(f, item):
     boards = "".join(
         f'<figure><a href="../../../media/{i:02}.webp" data-lightbox><img loading="lazy" decoding="async" src="../../../media/{i:02}.webp" alt="{escape(MEDIA[i]["alt"])}"></a></figure>'
         for i in f.boards)
+    price_board = f'<details class="dc-price-board"><summary>Посмотреть оригинальный прайс</summary><div class="dc-product-boards" data-gallery>{boards}</div></details>' if boards else ''
     related = []
     for other, other_photo, _, cost, _, other_duration in _items(f):
         if other == slug:
@@ -272,7 +279,7 @@ def product(f, item):
 <div class="product-meta"><strong>{format_price(price)}</strong><span>{escape(duration or DURATION_ON_REQUEST)}</span>{group_price_note(f,slug)}</div>
 <section class="workshop-booking" id="booking" aria-label="Запись на занятие">{booking_actions(title)}</section></div>
 <figure class="dc-product-figure" data-gallery>{cover}<figcaption>{caption}</figcaption></figure></div>
-<details class="dc-price-board"><summary>Посмотреть оригинальный прайс</summary><div class="dc-product-boards" data-gallery>{boards}</div></details>
+{price_board}
 <div class="dc-product-notes"><section class="dc-directory-group"><div class="related-work-heading"><h2>Другие занятия</h2>
 <a class="dc-back" href="../../index.html#products">Полный каталог</a></div><ul>{''.join(related)}</ul></section></div></article>'''
 

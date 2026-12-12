@@ -189,9 +189,6 @@
       <image:loc>https://delux-art-studio.vercel.app/media/05.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/22.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/07.webp</image:loc>
     </image:image>
     <image:image>
@@ -208,9 +205,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://delux-art-studio.vercel.app/catalog/art-events/date/" />
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/09.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/22.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/07.webp</image:loc>
@@ -230,9 +224,6 @@
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/07.webp</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/22.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://delux-art-studio.vercel.app/catalog/art-events/kids/</loc>
@@ -241,9 +232,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://delux-art-studio.vercel.app/catalog/art-events/kids/" />
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/08.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/22.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/07.webp</image:loc>
@@ -262,9 +250,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://delux-art-studio.vercel.app/catalog/art-events/party/" />
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/07.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/22.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/09.webp</image:loc>
@@ -291,7 +276,7 @@
       <image:loc>https://delux-art-studio.vercel.app/media/works/13.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/workshops/scented-candle.png</image:loc>
+      <image:loc>https://delux-art-studio.vercel.app/media/workshops/orange-cinnamon-candles.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -306,7 +291,7 @@
       <image:loc>https://delux-art-studio.vercel.app/media/20.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/workshops/scented-candle.png</image:loc>
+      <image:loc>https://delux-art-studio.vercel.app/media/workshops/orange-cinnamon-candles.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/works/15.webp</image:loc>
@@ -318,7 +303,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://delux-art-studio.vercel.app/en/catalog/candles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://delux-art-studio.vercel.app/catalog/candles/" />
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/works/06.webp</image:loc>
+      <image:loc>https://delux-art-studio.vercel.app/media/workshops/orange-cinnamon-candles.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/20.webp</image:loc>
@@ -330,7 +315,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://delux-art-studio.vercel.app/en/catalog/candles/m/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://delux-art-studio.vercel.app/catalog/candles/m/" />
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/workshops/scented-candle.png</image:loc>
+      <image:loc>https://delux-art-studio.vercel.app/media/workshops/orange-cinnamon-candles.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/20.webp</image:loc>
@@ -351,7 +336,7 @@
       <image:loc>https://delux-art-studio.vercel.app/media/works/13.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/workshops/scented-candle.png</image:loc>
+      <image:loc>https://delux-art-studio.vercel.app/media/workshops/orange-cinnamon-candles.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/works/15.webp</image:loc>
@@ -546,7 +531,7 @@
       <image:loc>https://delux-art-studio.vercel.app/media/workshops/acrylic-rabbit.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/workshops/scented-candle.png</image:loc>
+      <image:loc>https://delux-art-studio.vercel.app/media/workshops/orange-cinnamon-candles.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/workshops/right-brain-abstract.png</image:loc>
@@ -777,9 +762,6 @@
       <image:loc>https://delux-art-studio.vercel.app/media/05.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/22.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/07.webp</image:loc>
     </image:image>
     <image:image>
@@ -796,9 +778,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://delux-art-studio.vercel.app/catalog/art-events/date/" />
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/09.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/22.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/07.webp</image:loc>
@@ -818,9 +797,6 @@
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/07.webp</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/22.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://delux-art-studio.vercel.app/en/catalog/art-events/kids/</loc>
@@ -829,9 +805,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://delux-art-studio.vercel.app/catalog/art-events/kids/" />
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/08.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/22.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/07.webp</image:loc>
@@ -850,9 +823,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://delux-art-studio.vercel.app/catalog/art-events/party/" />
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/07.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/22.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/09.webp</image:loc>
@@ -879,7 +849,7 @@
       <image:loc>https://delux-art-studio.vercel.app/media/works/13.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/workshops/scented-candle.png</image:loc>
+      <image:loc>https://delux-art-studio.vercel.app/media/workshops/orange-cinnamon-candles.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -894,7 +864,7 @@
       <image:loc>https://delux-art-studio.vercel.app/media/20.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/workshops/scented-candle.png</image:loc>
+      <image:loc>https://delux-art-studio.vercel.app/media/workshops/orange-cinnamon-candles.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/works/15.webp</image:loc>
@@ -906,7 +876,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://delux-art-studio.vercel.app/en/catalog/candles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://delux-art-studio.vercel.app/catalog/candles/" />
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/works/06.webp</image:loc>
+      <image:loc>https://delux-art-studio.vercel.app/media/workshops/orange-cinnamon-candles.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/20.webp</image:loc>
@@ -918,7 +888,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://delux-art-studio.vercel.app/en/catalog/candles/m/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://delux-art-studio.vercel.app/catalog/candles/m/" />
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/workshops/scented-candle.png</image:loc>
+      <image:loc>https://delux-art-studio.vercel.app/media/workshops/orange-cinnamon-candles.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/20.webp</image:loc>
@@ -939,7 +909,7 @@
       <image:loc>https://delux-art-studio.vercel.app/media/works/13.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/workshops/scented-candle.png</image:loc>
+      <image:loc>https://delux-art-studio.vercel.app/media/workshops/orange-cinnamon-candles.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/works/15.webp</image:loc>
@@ -1134,7 +1104,7 @@
       <image:loc>https://delux-art-studio.vercel.app/media/workshops/acrylic-rabbit.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://delux-art-studio.vercel.app/media/workshops/scented-candle.png</image:loc>
+      <image:loc>https://delux-art-studio.vercel.app/media/workshops/orange-cinnamon-candles.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://delux-art-studio.vercel.app/media/workshops/right-brain-abstract.png</image:loc>
